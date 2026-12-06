@@ -60,11 +60,7 @@ Configure it in `src/config/site.ts`:
 ```ts
 export const LIVE2D = {
   enabled: true,
-  models: [
-    'live2d/katou/model.json',
-    'live2d/mai/model.json',
-    'live2d/uiharu/model.json',
-  ],
+  models: ['live2d/mai/model.json'],
   // ...
 };
 ```

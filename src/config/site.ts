@@ -82,11 +82,7 @@ export const PLAYLIST: Track[] = [
 /** Live2D configuration. Model licenses belong to their owners. */
 export const LIVE2D = {
   enabled: true,
-  models: [
-    'live2d/katou/model.json',
-    'live2d/mai/model.json',
-    'live2d/uiharu/model.json',
-  ],
+  models: ['live2d/mai/model.json'],
   size: { width: 260, height: 300 },
   welcomeMessage: ['Hi there!', 'Welcome to MagnusOpus~'],
   messages: ['Take a little break', 'Stay hydrated~', 'The moon looks nice tonight...'],
