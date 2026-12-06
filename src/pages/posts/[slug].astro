@@ -1,4 +1,5 @@
 ---
+import 'katex/dist/katex.min.css';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Avatar from '../../components/Avatar.astro';
@@ -43,9 +44,6 @@ const versions = [
     ? { lang: 'vi' as const, entry: group.vi, Content: viRendered.Content, headings: viRendered.headings }
     : null,
 ].filter((v) => v !== null);
-
-const tldrEn = primary.data.tldrEn;
-const tldrVi = primary.data.tldrVi;
 
 const allPosts = await getPosts();
 const position = allPosts.findIndex((p) => postSlug(p) === group.slug);
@@ -124,47 +122,9 @@ const shareLink = encodeURIComponent(shareUrl);
       </header>
 
       {
-        (tldrEn || tldrVi) && (
-          <section class="post-tldr card" aria-label="TL;DR">
-            {tldrEn && (
-              <p>
-                <strong>TL;DR (EN):</strong> {tldrEn}
-              </p>
-            )}
-            {tldrVi && (
-              <p>
-                <strong>TL;DR (VI):</strong> {tldrVi}
-              </p>
-            )}
-          </section>
-        )
-      }
-
-      {
         versions.map((v) => (
           <div class="post-body prose card" data-lang-block={v.lang} hidden={v.lang !== defaultLang}>
             <v.Content />
-            {v.entry.data.vocab.length > 0 && (
-              <section class="post-vocab">
-                <h2>{v.lang === 'en' ? 'Vocabulary' : 'Từ vựng'}</h2>
-                <table>
-                  <thead>
-                    <tr>
-                      <th>English</th>
-                      <th>Tiếng Việt</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {v.entry.data.vocab.map((item) => (
-                      <tr>
-                        <td>{item.en}</td>
-                        <td>{item.vi}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </section>
-            )}
           </div>
         ))
       }
