@@ -89,7 +89,7 @@ $$
 
  Ba cặp số này đều là nghiệm của $2x+3y=5$, nên ba điểm tương ứng đều nằm trên đường thẳng đó.
 
-![image](/images/he-phuong-trinh-ma-tran/duong-thang-oxy.svg)
+![Đường thẳng trên mặt phẳng Oxy](/images/he-phuong-trinh-ma-tran/duong-thang-oxy.svg)
 
 ### Có tạo được nghiệm mới từ nghiệm cũ không?
 
@@ -107,7 +107,7 @@ $$
 
 
 
-![image](/images/he-phuong-trinh-ma-tran/tong-hai-nghiem.svg)
+![Tổng hai nghiệm](/images/he-phuong-trinh-ma-tran/tong-hai-nghiem.svg)
 
 $10\neq5$, nên $(5,0)$ không phải nghiệm. Vậy $10$ ở đâu ra? Để ý $10=5+5$, tức là 
 
@@ -129,7 +129,7 @@ $$
 
  Lần này $9$ không phải gấp đôi $5$ hay gấp đôi $4$. Nó đúng là tổng $5+4$. Vậy $10$ ở trên là $5+5$, và nếu quy luật này luôn đúng thì cộng hai nghiệm của $2x+3y=5$ sẽ luôn cho $5+5=10$, không bao giờ cho $5$.
 
-![image](/images/he-phuong-trinh-ma-tran/cong-hai-vector.svg)
+![Cộng hai vector](/images/he-phuong-trinh-ma-tran/cong-hai-vector.svg)
 
 Hình trên cho thấy tính chất này trông như thế nào. Mỗi đường nét đứt gom những điểm cho cùng một giá trị của $L$, và các đường $L=4$, $L=5$, $L=9$ song song với nhau. Đầu mút của $\vec{u}$ nằm trên đường $L=5$, đầu mút của $\vec{v}$ nằm trên đường $L=4$. Cộng hai vector theo quy tắc hình bình hành, đỉnh thứ tư của hình bình hành là đầu mút của $\vec{u}+\vec{v}$, và đỉnh ấy rơi đúng lên đường $L=9$, tức đường có giá trị $5+4$.
 
@@ -141,7 +141,7 @@ $$
 
 
 
-![image](/images/he-phuong-trinh-ma-tran/gap-doi.svg)
+![Gấp đôi nghiệm](/images/he-phuong-trinh-ma-tran/gap-doi.svg)
 
 Gấp đôi vector thì đầu mút đi xa gốc gấp đôi, và rơi lên đường $L=10$, gấp đôi đường $L=5$.
 
@@ -189,7 +189,7 @@ $$
 
  Hình dưới vẽ lại hai tính chất cho vector bất kỳ. Cộng hai vector thì đỉnh thứ tư của hình bình hành rơi lên đường có giá trị $L(\vec{u})+L(\vec{v})$. Nhân vector với $2$, với $3$ thì đầu mút rơi lên các đường có giá trị gấp $2$, gấp $3$ lần.
 
-![image](/images/he-phuong-trinh-ma-tran/hai-tinh-chat.svg)
+![Hai tính chất của nghiệm](/images/he-phuong-trinh-ma-tran/hai-tinh-chat.svg)
 
 Một hàm có hai tính chất này được gọi là **ánh xạ tuyến tính**, khái niệm trung tâm của cả môn học.
 
@@ -227,7 +227,7 @@ $$
 
  Mọi tổ hợp $\alpha\vec{u}+\beta\vec{v}$ của hai nghiệm vẫn là nghiệm. Đây là nguyên lý chồng chất (*superposition*). Trên hình, $2x+3y=0$ là đường thẳng qua gốc tọa độ. Cộng hai vector nằm trên nó, hay kéo một vector dài gấp ba, ta vẫn ở trên đường thẳng ấy.
 
-![image](/images/he-phuong-trinh-ma-tran/thuan-nhat-qua-goc.svg)
+![Hệ thuần nhất qua gốc tọa độ](/images/he-phuong-trinh-ma-tran/thuan-nhat-qua-goc.svg)
 
 Phương trình có vế phải khác $0$ không có tính chất này. Vì vậy, ở mục Định nghĩa, trường hợp vế phải bằng $0$ sẽ có tên riêng.
 
@@ -295,7 +295,7 @@ $$
 
 
 
-![image](/images/he-phuong-trinh-ma-tran/tu-hai-nghiem.svg)
+![Từ hai nghiệm ra mọi nghiệm](/images/he-phuong-trinh-ma-tran/tu-hai-nghiem.svg)
 
 Trên hình, $\vec{a}$ nằm trên đường $2x+3y=0$ đi qua gốc tọa độ. Đặt $\vec{a}$ nối tiếp vào đầu mút của $\vec{p}$ thì ta đi dọc theo đường $2x+3y=5$. Cho $t$ chạy qua mọi số thực, điểm $\vec{p}+t\vec{a}$ chạy khắp đường thẳng ấy.
 
@@ -311,7 +311,7 @@ $$
 
  và phương trình $L(x,y,z)=d$ là một mặt phẳng trong không gian, giống ba phương trình của bài bó lúa. Hình dưới là mặt phẳng $x+y+z=3$.
 
-![image](/images/he-phuong-trinh-ma-tran/mat-phang-oxyz.svg)
+![Mặt phẳng trong không gian Oxyz](/images/he-phuong-trinh-ma-tran/mat-phang-oxyz.svg)
 
 Chẳng hạn, với $L(x,y,z)=2x-y+3z$ thì 
 
@@ -507,7 +507,7 @@ Hai đường có thể:
 
 Tương ứng, hệ vô nghiệm, có một nghiệm, hoặc có vô số nghiệm.
 
-![image](/images/he-phuong-trinh-ma-tran/ba-kich-ban.svg)
+![Ba kịch bản nghiệm của một hệ](/images/he-phuong-trinh-ma-tran/ba-kich-ban.svg)
 
 Hai đường thẳng phân biệt có thể có đúng hai điểm chung không?
 
@@ -529,7 +529,7 @@ Ba mặt phẳng có nhiều cách nằm hơn hai đường thẳng.
 
 4.  Không có điểm chung nào. Có thể vì hai mặt phẳng song song với nhau. Nhưng cũng có thể không cặp nào song song mà hệ vẫn vô nghiệm, khi ba mặt phẳng cắt nhau từng đôi theo ba đường thẳng song song, tạo thành một hình lăng trụ.
 
-![image](/images/he-phuong-trinh-ma-tran/ba-mat-phang.svg)
+![Ba mặt phẳng](/images/he-phuong-trinh-ma-tran/ba-mat-phang.svg)
 
 Trường hợp lăng trụ không có ở hai chiều. Hai đường thẳng không song song thì chắc chắn cắt nhau, còn ba mặt phẳng không song song với nhau vẫn có thể không có điểm chung nào. Vì vậy với ba ẩn, xét riêng từng cặp phương trình không đủ để biết hệ có nghiệm hay không.
 
@@ -563,7 +563,7 @@ $$
 
  $y = \frac{4}{3}$, $x = \frac{7}{3}$: hai đường cắt nhau tại đúng điểm ấy.
 
-![image](/images/he-phuong-trinh-ma-tran/vd2-cat-nhau.svg)
+![Ví dụ 2: hai đường thẳng cắt nhau](/images/he-phuong-trinh-ma-tran/vd2-cat-nhau.svg)
 
 **Ví dụ 3.** Vô nghiệm 
 
@@ -605,7 +605,7 @@ $$
 
  Chúng có cùng hệ số góc $-1$ nhưng tung độ gốc khác nhau, nên song song và không có giao điểm.
 
-![image](/images/he-phuong-trinh-ma-tran/vd3-song-song.svg)
+![Ví dụ 3: hai đường thẳng song song](/images/he-phuong-trinh-ma-tran/vd3-song-song.svg)
 
 Khi dùng phép khử, chính sự mâu thuẫn này xuất hiện dưới dạng 
 
@@ -629,7 +629,7 @@ $$
 
  Ở đây điều đáng thấy không phải thao tác khử, mà là phương trình thứ hai vốn đã bằng $4$ lần phương trình thứ nhất: nhân $4x-2y=1$ với $4$ ta được đúng $16x-8y=4$. Vậy hai phương trình thực chất là cùng một điều kiện được viết hai lần. Bất kỳ điểm nào thỏa phương trình đầu cũng tự động thỏa phương trình sau, nên hai đường trùng nhau và hệ chỉ còn một phương trình với hai ẩn. Giải theo $x$: $x = \frac{1}{4} + \frac{1}{2}y$. Ở đây $y$ chưa bị chốt giá trị: chọn $y = t$ tùy ý thì $x = \frac{1}{4} + \frac{1}{2}t$. Nghiệm là $x = \frac{1}{4} + \frac{1}{2}t,\ y = t$ với $t\in\mathbb R$.
 
-![image](/images/he-phuong-trinh-ma-tran/vd4-trung-nhau.svg)
+![Ví dụ 4: hai đường thẳng trùng nhau](/images/he-phuong-trinh-ma-tran/vd4-trung-nhau.svg)
 
 Nếu vẫn lấy phương trình hai trừ bốn lần phương trình nhất, ta nhận được 
 

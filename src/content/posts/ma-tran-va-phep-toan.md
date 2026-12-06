@@ -71,7 +71,7 @@ Ma trận có số hàng bằng số cột gọi là **ma trận vuông** cấp 
 
 > **Ghi chú lịch sử.** Chữ "ma trận" do nhà toán học người Anh James Joseph Sylvester đặt ra năm 1850, trong bài *On a New Class of Theorems*. Trước đó, những bảng số kiểu này thường chỉ được xem như bảng hệ số để tính toán, chưa phải một đối tượng được nghiên cứu riêng.
 >
-> ![image](/images/ma-tran-va-phep-toan/sylvester.jpg)
+> ![Chân dung James Joseph Sylvester](/images/ma-tran-va-phep-toan/sylvester.jpg)
 >
 > *Ảnh chụp thế kỷ 19 của James Joseph Sylvester, ảnh từ Wikimedia Commons.*
 >
@@ -81,7 +81,7 @@ Ma trận có số hàng bằng số cột gọi là **ma trận vuông** cấp 
 >
 > Cayley được nhận vào đoàn luật sư năm 1849. Ông hành nghề suốt mười bốn năm, đồng thời công bố khoảng 250 công trình toán học.
 >
-> ![image](/images/ma-tran-va-phep-toan/cayley.jpg)
+> ![Chân dung Arthur Cayley](/images/ma-tran-va-phep-toan/cayley.jpg)
 >
 > *Tranh vẽ Arthur Cayley, trước năm 1883, của Herbert Rose Barraud, ảnh từ Wikimedia Commons.*
 >
@@ -215,7 +215,7 @@ $$
 
 Hình dưới vẽ đúng phép ghép ấy. Hàng $i$ của $A$ và cột $j$ của $B$ được tô, rồi hai dãy số ấy ghép với nhau theo từng chỉ số $k$. Ô $(i,j)$ của $AB$ là tổng của các tích thu được.
 
-![image](/images/ma-tran-va-phep-toan/nhan-hang-cot.svg)
+![Nhân hàng với cột](/images/ma-tran-va-phep-toan/nhan-hang-cot.svg)
 
 Với hai ma trận vừa xét, 
 
@@ -402,7 +402,7 @@ Hình dưới vẽ một số hạng của tổng ấy. Cột $k$ của $A$ và 
 
 > **Ghi chú lịch sử.** Nhiều sách giáo trình ghi công cho nhà toán học Đức Gotthold Eisenstein, cho rằng ông nghĩ ra phép nhân này khoảng năm 1844 để gom gọn thao tác thế biến trong hệ tuyến tính. Trang tiểu sử của Eisenstein trên MacTutor, cũng là nguồn được dẫn ở đây, không nhắc tới công trình nào về ma trận. Những đóng góp được ghi nhận của ông là lý thuyết dạng nhị phân và bậc ba, các định luật tương hỗ bậc cao hơn, và hàm elliptic. Ông mắc lao phổi năm 1852 khi mới 29 tuổi, và phần lớn đóng góp của ông thuộc về mười năm hoạt động đó.
 >
-> ![image](/images/ma-tran-va-phep-toan/eisenstein.jpg)
+> ![Chân dung Gotthold Eisenstein](/images/ma-tran-va-phep-toan/eisenstein.jpg)
 >
 > *Bản in Gotthold Eisenstein khoảng năm 1850, tác giả không rõ, ảnh từ Wikimedia Commons.*
 >
@@ -618,7 +618,7 @@ $$
 
 
 
-![image](/images/ma-tran-va-phep-toan/chuyen-vi.svg)
+![Ma trận chuyển vị](/images/ma-tran-va-phep-toan/chuyen-vi.svg)
 
 Phần tử ở hàng $i$, cột $j$ của $A^T$ là phần tử ở hàng $j$, cột $i$ của $A$. 
 

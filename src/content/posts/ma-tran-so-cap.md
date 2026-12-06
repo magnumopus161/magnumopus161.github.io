@@ -1,9 +1,9 @@
 ---
 title: "Gửi Tôi Của Năm Mười Sáu Tuổi: Giá Như Khi Ấy Đại Số Tuyến Tính Được Viết Thế Này. Kì 5 - Ma trận sơ cấp và cách tìm nghịch đảo"
 description: "Kì 5 chuỗi đại số tuyến tính cho THPT: một phép biến đổi hàng là một phép nhân ở bên trái, cả dãy biến đổi gộp thành một phép nhân, bốn điều kiện tương đương quyết định khả nghịch, và thuật toán tìm nghịch đảo bằng cách ghép ma trận đơn vị vào bên phải."
-date: 2026-09-27
+date: 2026-09-29
 category: "Đại số tuyến tính"
-tags: ["dai-so-tuyen-tinh","thpt","ma-tran","nghich-dao","khu-gauss"]
+tags: ["Đại số tuyến tính", "THPT", "Ma trận", "Nghịch đảo", "Khử Gauss"]
 draft: false
 ---
 Kì trước ta đã có ma trận nghịch đảo, với định nghĩa và công thức cho ma trận cỡ hai. Còn lại một chỗ chưa giải được. Với một ma trận lớn hơn, làm sao biết nó có khả nghịch hay không, và nếu có thì tính nghịch đảo bằng cách nào?
@@ -120,7 +120,7 @@ Giờ quay lại câu hỏi đầu bài. Làm sao biết một ma trận vuông 
 
 Ta chứng minh theo một vòng. Mỗi mũi tên trong hình dưới là một bước suy ra, và mũi tên cuối cùng đưa ta về lại điều kiện xuất phát.
 
-![image](/images/nghich-dao-ma-tran/dong-tuong-duong.svg)
+![Sơ đồ bốn điều kiện tương đương](/images/nghich-dao-ma-tran/dong-tuong-duong.svg)
 
 *(a) kéo theo (b).* Giả sử $A$ khả nghịch và $\mathbf{x}_0$ là một nghiệm của $A\mathbf{x}=0$. Nhân hai vế với $A^{-1}$. 
 

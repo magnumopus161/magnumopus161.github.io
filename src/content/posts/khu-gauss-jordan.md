@@ -1,7 +1,7 @@
 ---
 title: "Gửi Tôi Của Năm Mười Sáu Tuổi: Giá Như Khi Ấy Đại Số Tuyến Tính Được Viết Thế Này. Kì 2 - Khử Gauss–Jordan"
 description: "Kì 2 chuỗi đại số tuyến tính cho THPT: khử Gauss và Gauss-Jordan, dạng bậc thang, dạng bậc thang rút gọn, và cách đọc nghiệm của một hệ phương trình trực tiếp từ ma trận."
-date: 2026-09-18
+date: 2026-09-19
 category: "Đại số tuyến tính"
 tags: ["Đại số tuyến tính","Toán học"]
 draft: false

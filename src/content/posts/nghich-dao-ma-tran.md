@@ -1,7 +1,7 @@
 ---
 title: "Gửi Tôi Của Năm Mười Sáu Tuổi: Giá Như Khi Ấy Đại Số Tuyến Tính Được Viết Thế Này. Kì 4 - Ma trận nghịch đảo"
 description: "Kì 4 chuỗi đại số tuyến tính cho THPT: ma trận nghịch đảo là gì, khi nào một ma trận khả nghịch, công thức cho ma trận cỡ hai, và các tính chất của nghịch đảo."
-date: 2026-09-27
+date: 2026-09-28
 category: "Đại số tuyến tính"
 tags: ["Đại số tuyến tính","Toán học"]
 draft: false
@@ -229,7 +229,7 @@ $$
 
 Hình bình hành ấy có diện tích $|ad-bc|$. Chọn $(a,c)$ làm đáy thì chiều cao là phần hướng lên trục $Oy$ của cạnh $(b,d)$, và tích đáy với cao cho ra đúng $|ad-bc|$.
 
-![image](/images/nghich-dao-ma-tran/dien-tich-dinh-thuc.svg)
+![Định thức đo diện tích](/images/nghich-dao-ma-tran/dien-tich-dinh-thuc.svg)
 
 Với $A=\left[ \begin{array}{rr} 2 & 1\\ 0 & 1 \end{array} \right]$ thì $\det(A)=2$. Hình bình hành có cạnh $(2,0)$ và $(1,1)$, diện tích gấp $2$ lần ô vuông đơn vị.
 
