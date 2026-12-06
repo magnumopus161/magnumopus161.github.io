@@ -50,33 +50,34 @@ import { DEFAULT_HUE } from '../config/site';
 <script>
   import { DEFAULT_HUE } from '../config/site';
 
-  const root = document.documentElement;
   const KEY = 'magnusopus-settings';
-  const details = document.getElementById('display-settings') as HTMLDetailsElement | null;
 
-  const state = {
-    hue: Number(root.style.getPropertyValue('--hue')) || DEFAULT_HUE,
-    wallpaper: root.dataset.wallpaper ?? 'full',
-    layout: root.dataset.layout ?? 'list',
-    wide: root.classList.contains('wide'),
-  };
-
-  const persist = () => localStorage.setItem(KEY, JSON.stringify(state));
-
-  const hueInput = document.getElementById('hue-range') as HTMLInputElement | null;
-  const hueValue = document.querySelector<HTMLElement>('[data-hue-value]');
-
-  if (hueInput) {
-    hueInput.value = String(state.hue);
-    hueInput.addEventListener('input', () => {
-      state.hue = Number(hueInput.value);
-      root.style.setProperty('--hue', String(state.hue));
-      if (hueValue) hueValue.textContent = String(state.hue);
-      persist();
-    });
+  interface SettingsState {
+    hue: number;
+    wallpaper: string;
+    layout: string;
+    wide: boolean;
   }
 
-  const syncButtons = () => {
+  const readState = (): SettingsState => {
+    const root = document.documentElement;
+    return {
+      hue: Number(root.style.getPropertyValue('--hue')) || DEFAULT_HUE,
+      wallpaper: root.dataset.wallpaper ?? 'banner',
+      layout: root.dataset.layout ?? 'list',
+      wide: root.classList.contains('wide'),
+    };
+  };
+
+  const persist = (state: SettingsState) => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    } catch {
+      console.debug('MagnusOpus: could not save display settings');
+    }
+  };
+
+  const syncButtons = (state: SettingsState) => {
     document.querySelectorAll<HTMLButtonElement>('[data-wallpaper]').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(btn.dataset.wallpaper === state.wallpaper));
     });
@@ -85,42 +86,70 @@ import { DEFAULT_HUE } from '../config/site';
     });
   };
 
-  document.querySelectorAll<HTMLButtonElement>('[data-wallpaper]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.wallpaper = btn.dataset.wallpaper ?? 'full';
-      root.dataset.wallpaper = state.wallpaper;
-      syncButtons();
-      persist();
-    });
-  });
+  const syncControls = () => {
+    const state = readState();
+    const hueInput = document.getElementById('hue-range') as HTMLInputElement | null;
+    if (hueInput) hueInput.value = String(state.hue);
+    const hueValue = document.querySelector<HTMLElement>('[data-hue-value]');
+    if (hueValue) hueValue.textContent = String(state.hue);
+    const wideToggle = document.getElementById('wide-toggle') as HTMLInputElement | null;
+    if (wideToggle) wideToggle.checked = state.wide;
+    syncButtons(state);
+  };
 
-  document.querySelectorAll<HTMLButtonElement>('[data-layout]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.layout = btn.dataset.layout ?? 'list';
-      root.dataset.layout = state.layout;
-      syncButtons();
-      persist();
-    });
-  });
-
-  const wideToggle = document.getElementById('wide-toggle') as HTMLInputElement | null;
-  if (wideToggle) {
-    wideToggle.checked = state.wide;
-    wideToggle.addEventListener('change', () => {
-      state.wide = wideToggle.checked;
-      root.classList.toggle('wide', state.wide);
-      persist();
-    });
-  }
-
-  syncButtons();
-
-  if (details) {
+  const controlsWindow = window as Window & { __mnSettingsInit?: boolean };
+  if (!controlsWindow.__mnSettingsInit) {
+    controlsWindow.__mnSettingsInit = true;
     document.addEventListener('click', (event) => {
-      if (details.open && !details.contains(event.target as Node)) details.open = false;
+      const target = event.target as HTMLElement;
+      // Scope to the buttons: <html> itself carries data-wallpaper/data-layout,
+      // so a bare closest('[data-wallpaper]') would swallow every click.
+      const wallpaperBtn = target.closest<HTMLButtonElement>('button[data-wallpaper]');
+      if (wallpaperBtn) {
+        const state = { ...readState(), wallpaper: wallpaperBtn.dataset.wallpaper ?? 'banner' };
+        document.documentElement.dataset.wallpaper = state.wallpaper;
+        syncButtons(state);
+        persist(state);
+        return;
+      }
+      const layoutBtn = target.closest<HTMLButtonElement>('button[data-layout]');
+      if (layoutBtn) {
+        const state = { ...readState(), layout: layoutBtn.dataset.layout ?? 'list' };
+        document.documentElement.dataset.layout = state.layout;
+        syncButtons(state);
+        persist(state);
+      }
+    });
+    document.addEventListener('input', (event) => {
+      const target = event.target as HTMLInputElement;
+      if (target.id !== 'hue-range') return;
+      const hue = Number(target.value);
+      document.documentElement.style.setProperty('--hue', String(hue));
+      const hueValue = document.querySelector<HTMLElement>('[data-hue-value]');
+      if (hueValue) hueValue.textContent = String(hue);
+      persist({ ...readState(), hue });
+    });
+    document.addEventListener('change', (event) => {
+      const target = event.target as HTMLInputElement;
+      if (target.id !== 'wide-toggle') return;
+      document.documentElement.classList.toggle('wide', target.checked);
+      persist({ ...readState(), wide: target.checked });
+    });
+    document.addEventListener('astro:page-load', syncControls);
+  }
+  syncControls();
+
+  const settingsDocWindow = window as Window & { __mnSettingsDocInit?: boolean };
+  if (!settingsDocWindow.__mnSettingsDocInit) {
+    settingsDocWindow.__mnSettingsDocInit = true;
+    document.addEventListener('click', (event) => {
+      const current = document.getElementById('display-settings') as HTMLDetailsElement | null;
+      if (current?.open && !current.contains(event.target as Node)) current.open = false;
     });
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') details.open = false;
+      if (event.key !== 'Escape') return;
+      const current = document.getElementById('display-settings') as HTMLDetailsElement | null;
+      if (current) current.open = false;
     });
   }
 </script>

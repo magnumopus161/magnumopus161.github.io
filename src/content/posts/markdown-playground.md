@@ -4,6 +4,15 @@ description: A kitchen-sink post for testing typography, lists, tables, quotes, 
 date: 2026-12-06
 category: Musings
 tags: [Markdown]
+lang: en
+translationKey: markdown-playground
+tldrEn: "A kitchen-sink post that exercises every Markdown element the theme supports, handy for spotting what breaks when styles change."
+tldrVi: "Bài tổng hợp dùng để kiểm tra mọi phần tử Markdown mà giao diện hỗ trợ — tiện khi đổi màu hay cỡ chữ và muốn xem chỗ nào vỡ."
+vocab:
+  - { en: "kitchen-sink", vi: "tổng hợp đủ thứ" }
+  - { en: "typography", vi: "kiểu chữ" }
+  - { en: "blockquote", vi: "trích dẫn" }
+  - { en: "playground", vi: "sân chơi thử nghiệm" }
 ---
 
 Every element the theme supports, in one place. Handy when you change a color or a font size and want to see what breaks.

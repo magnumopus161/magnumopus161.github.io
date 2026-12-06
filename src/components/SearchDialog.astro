@@ -20,37 +20,47 @@
     title: string;
     description: string;
     category: string;
+    lang?: string;
     url: string;
   }
 
-  const dialog = document.getElementById('search-dialog') as HTMLDialogElement | null;
-  const input = dialog?.querySelector<HTMLInputElement>('[data-search-input]');
-  const results = dialog?.querySelector<HTMLUListElement>('[data-search-results]');
-  const hint = dialog?.querySelector<HTMLElement>('[data-search-hint]');
+  type SearchWindow = Window & {
+    __mnSearchInit?: boolean;
+    __mnSearchItems?: SearchItem[] | null;
+    __mnSearchLoading?: boolean;
+  };
+  const searchWindow = window as SearchWindow;
 
-  let items: SearchItem[] | null = null;
-  let loading = false;
+  const searchDialog = () =>
+    document.getElementById('search-dialog') as HTMLDialogElement | null;
+  const searchInput = () => document.querySelector<HTMLInputElement>('[data-search-input]');
+  const searchResults = () => document.querySelector<HTMLUListElement>('[data-search-results]');
+  const searchHint = () => document.querySelector<HTMLElement>('[data-search-hint]');
 
   const load = async () => {
-    if (items || loading) return;
-    loading = true;
+    if (searchWindow.__mnSearchItems || searchWindow.__mnSearchLoading) return;
+    searchWindow.__mnSearchLoading = true;
     try {
       const response = await fetch(`${import.meta.env.BASE_URL}search.json`);
-      items = (await response.json()) as SearchItem[];
+      searchWindow.__mnSearchItems = (await response.json()) as SearchItem[];
     } catch (err) {
+      const hint = searchHint();
       if (hint) hint.textContent = 'Could not load the search index.';
       console.error(err);
     } finally {
-      loading = false;
+      searchWindow.__mnSearchLoading = false;
     }
   };
 
   const render = () => {
+    const results = searchResults();
+    const hint = searchHint();
+    const items = searchWindow.__mnSearchItems ?? null;
     if (!results || !hint) return;
     results.innerHTML = '';
     if (!items) return;
 
-    const query = (input?.value ?? '').trim().toLowerCase();
+    const query = (searchInput()?.value ?? '').trim().toLowerCase();
     if (!query) {
       hint.textContent = `${items.length} posts. Type to search.`;
       return;
@@ -76,7 +86,7 @@
 
       const meta = document.createElement('span');
       meta.className = 'search-result__meta';
-      meta.textContent = item.category;
+      meta.textContent = item.lang === 'vi' ? `${item.category} · VI` : item.category;
 
       a.append(title, meta);
       li.append(a);
@@ -84,18 +94,28 @@
     });
   };
 
-  document.querySelectorAll('[data-search-open]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      dialog?.showModal();
-      await load();
-      if (hint && items) hint.textContent = `${items.length} posts. Type to search.`;
-      input?.focus();
+  if (!searchWindow.__mnSearchInit) {
+    searchWindow.__mnSearchInit = true;
+    document.addEventListener('click', async (event) => {
+      const target = event.target as HTMLElement;
+      if (target.closest('[data-search-close]')) {
+        searchDialog()?.close();
+        return;
+      }
+      if (target.closest('[data-search-open]')) {
+        const dialog = searchDialog();
+        dialog?.showModal();
+        await load();
+        const hint = searchHint();
+        const items = searchWindow.__mnSearchItems ?? null;
+        if (hint && items) hint.textContent = `${items.length} posts. Type to search.`;
+        searchInput()?.focus();
+        return;
+      }
+      if (target.id === 'search-dialog') searchDialog()?.close();
     });
-  });
-
-  input?.addEventListener('input', render);
-  dialog?.querySelector('[data-search-close]')?.addEventListener('click', () => dialog.close());
-  dialog?.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
-  });
+    document.addEventListener('input', (event) => {
+      if ((event.target as HTMLElement).matches('[data-search-input]')) render();
+    });
+  }
 </script>

@@ -5,6 +5,16 @@ date: 2026-09-27
 category: "Đại số tuyến tính"
 tags: ["Đại số tuyến tính","Toán học"]
 draft: false
+lang: vi
+translationKey: ma-tran-va-phep-toan
+tldrEn: "Matrices store rectangular data; they can be added entry-wise, scaled, and multiplied row-by-column, but matrix multiplication is not commutative."
+tldrVi: "Ma trận dùng để lưu dữ liệu dạng bảng; cộng theo từng phần tử, nhân với số vô hướng, và nhân hai ma trận theo quy tắc hàng–cột — nhưng phép nhân ma trận không có tính giao hoán."
+vocab:
+  - { en: "matrix", vi: "ma trận" }
+  - { en: "scalar multiplication", vi: "phép nhân với số vô hướng" }
+  - { en: "row-by-column", vi: "hàng–cột" }
+  - { en: "commutative", vi: "giao hoán" }
+  - { en: "transpose", vi: "chuyển vị" }
 ---
 Ở hai bài trước, ta đã dùng ma trận để giải hệ phương trình. Ngoài ra, ma trận còn có nhiều ứng dụng khác trong việc ghi chép và xử lý số liệu. Chẳng hạn, ta ghi số giờ tự học của một học sinh theo từng môn và từng ngày trong tuần vào bảng dưới đây.
 

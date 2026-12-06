@@ -4,10 +4,10 @@
  */
 export const SITE = {
   title: 'MagnusOpus',
-  tagline: 'Notes under the starry sky',
+  tagline: 'Final masterpiece in progress',
   description: 'A tiny blog by Magnus Opus - code, math and everything that glitters after dark.',
   author: 'Magnus Opus',
-  handle: '@magnusopus',
+  handle: '@magnumopus161',
   avatar: '/avatar.webp',
   quote: 'The rain remembers what the sky forgot to say.',
   locale: 'en',
@@ -36,9 +36,7 @@ export const NAV: NavItem[] = [
 export type SocialIcon = 'github' | 'twitter' | 'mail' | 'rss';
 
 export const SOCIALS: { label: string; href: string; icon: SocialIcon }[] = [
-  { label: 'GitHub', href: 'https://github.com', icon: 'github' },
-  { label: 'Twitter', href: 'https://twitter.com', icon: 'twitter' },
-  { label: 'Email', href: 'mailto:hello@example.com', icon: 'mail' },
+  { label: 'GitHub', href: 'https://github.com/magnumopus161', icon: 'github' },
   { label: 'RSS', href: 'rss.xml', icon: 'rss' },
 ];
 
@@ -81,7 +79,7 @@ export const PLAYLIST: Track[] = [
   },
 ];
 
-/** Live2D configuration (https://github.com/hacxy/l2d-widget). Model licenses belong to their owners. */
+/** Live2D configuration. Model licenses belong to their owners. */
 export const LIVE2D = {
   enabled: true,
   models: [

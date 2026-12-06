@@ -10,6 +10,7 @@ const modelUrls = models.map((path) => (/^https?:/i.test(path) ? path : url(path
   enabled && (
     <div
       class="live2d-root"
+      transition:persist="live2d"
       data-live2d
       data-models={JSON.stringify(modelUrls)}
       data-width={size.width}
@@ -23,10 +24,12 @@ const modelUrls = models.map((path) => (/^https?:/i.test(path) ? path : url(path
 
 <script>
   const root = document.querySelector<HTMLElement>('[data-live2d]');
+  const alreadyStarted = Boolean(root?.dataset.started);
+  if (root) root.dataset.started = '1';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const smallScreen = window.matchMedia('(max-width: 900px)').matches;
 
-  if (root && !reducedMotion && !smallScreen) {
+  if (root && !alreadyStarted && !reducedMotion && !smallScreen) {
     const modelPaths = JSON.parse(root.dataset.models ?? '[]') as string[];
     const welcome = JSON.parse(root.dataset.welcome ?? '[]') as string[];
     const messages = JSON.parse(root.dataset.messages ?? '[]') as string[];
@@ -34,6 +37,7 @@ const modelUrls = models.map((path) => (/^https?:/i.test(path) ? path : url(path
     const start = () =>
       import('l2d-widget')
       .then(({ createWidget }) => {
+        let modelIndex = 0;
         createWidget({
           model: modelPaths.map((path) => ({
             path,
@@ -52,7 +56,66 @@ const modelUrls = models.map((path) => (/^https?:/i.test(path) ? path : url(path
           primaryColor:
             getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() ||
             'oklch(0.7 0.14 240)',
+          menus: {
+            items: [
+              ...(modelPaths.length > 1
+                ? [
+                    {
+                      icon: 'mdi:shuffle-variant',
+                      label: 'Switch model',
+                      onClick: (widget: { switchModel: (index: number) => Promise<void> }) => {
+                        modelIndex = (modelIndex + 1) % modelPaths.length;
+                        void widget.switchModel(modelIndex);
+                      },
+                    },
+                  ]
+                : []),
+              {
+                icon: 'mdi:bed',
+                label: 'Sleep',
+                onClick: (widget: { sleep: () => void }) => widget.sleep(),
+              },
+            ],
+          },
         });
+
+        const scrubJapaneseText = (node: Node) => {
+          const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+          const textNodes: Text[] = [];
+          let current = walker.nextNode();
+          while (current) {
+            textNodes.push(current as Text);
+            current = walker.nextNode();
+          }
+          textNodes.forEach((textNode) => {
+            const parent = textNode.parentElement;
+            if (!parent || parent.style.writingMode !== 'vertical-rl') return;
+            if (!/[\u3040-\u30ff\u31f0-\u31ff\u4e00-\u9fff]/.test(textNode.textContent ?? '')) return;
+            const spinner = parent.parentElement?.querySelector<HTMLElement>(':scope > div');
+            textNode.textContent =
+              spinner && spinner.style.display !== 'none' ? 'Loading…' : 'Sleeping…';
+          });
+        };
+
+        scrubJapaneseText(document.body);
+
+        const scrubStatusSpan = (span: HTMLElement) => {
+          const textNode = span.firstChild;
+          if (!textNode || textNode.nodeType !== Node.TEXT_NODE) return;
+          if (!/[\u3040-\u30ff\u31f0-\u31ff\u4e00-\u9fff]/.test(textNode.textContent ?? '')) return;
+          const spinner = span.parentElement?.querySelector<HTMLElement>(':scope > div');
+          textNode.textContent =
+            spinner && spinner.style.display !== 'none' ? 'Loading…' : 'Sleeping…';
+        };
+
+        const statusSpan = [...document.querySelectorAll<HTMLElement>('span')].find(
+          (el) => el.style.writingMode === 'vertical-rl',
+        );
+        if (statusSpan) {
+          scrubStatusSpan(statusSpan);
+          const observer = new MutationObserver(() => scrubStatusSpan(statusSpan));
+          observer.observe(statusSpan, { subtree: true, childList: true, characterData: true });
+        }
       })
       .catch((err: unknown) => console.debug('Live2D failed to load:', err));
 

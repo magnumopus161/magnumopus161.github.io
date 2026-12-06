@@ -51,15 +51,34 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeC
 </aside>
 
 <script>
-  const announcement = document.querySelector<HTMLElement>('[data-announcement]');
-  const closeBtn = announcement?.querySelector<HTMLButtonElement>('[data-announcement-close]');
+  const syncAnnouncement = () => {
+    const announcement = document.querySelector<HTMLElement>('[data-announcement]');
+    if (!announcement) return;
+    let closed = false;
+    try {
+      closed = sessionStorage.getItem('magnusopus-announcement') === 'closed';
+    } catch {
+      closed = false;
+    }
+    announcement.hidden = closed;
+  };
 
-  if (announcement && sessionStorage.getItem('magnusopus-announcement') === 'closed') {
-    announcement.hidden = true;
+  syncAnnouncement();
+
+  const sidebarWindow = window as Window & { __mnAnnouncementInit?: boolean };
+  if (!sidebarWindow.__mnAnnouncementInit) {
+    sidebarWindow.__mnAnnouncementInit = true;
+    document.addEventListener('click', (event) => {
+      const btn = (event.target as HTMLElement).closest('[data-announcement-close]');
+      if (!btn) return;
+      const announcement = btn.closest<HTMLElement>('[data-announcement]');
+      if (announcement) announcement.hidden = true;
+      try {
+        sessionStorage.setItem('magnusopus-announcement', 'closed');
+      } catch {
+        console.debug('MagnusOpus: could not save announcement state');
+      }
+    });
+    document.addEventListener('astro:page-load', syncAnnouncement);
   }
-
-  closeBtn?.addEventListener('click', () => {
-    if (announcement) announcement.hidden = true;
-    sessionStorage.setItem('magnusopus-announcement', 'closed');
-  });
 </script>

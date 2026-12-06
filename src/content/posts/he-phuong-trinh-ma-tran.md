@@ -5,6 +5,17 @@ date: 2026-09-18
 category: "Đại số tuyến tính"
 tags: ["Đại số tuyến tính","Toán học"]
 draft: false
+lang: vi
+translationKey: he-phuong-trinh-ma-tran
+tldrEn: "A system of linear equations collects several linear equations sharing the same unknowns; geometrically, two lines in the plane either meet once, are parallel, or coincide."
+tldrVi: "Hệ phương trình tuyến tính gom nhiều phương trình tuyến tính chung các ẩn số; về hình học, hai đường thẳng trong mặt phẳng hoặc cắt nhau tại một điểm, song song, hoặc trùng nhau."
+vocab:
+  - { en: "system of linear equations", vi: "hệ phương trình tuyến tính" }
+  - { en: "solution", vi: "nghiệm" }
+  - { en: "geometric picture", vi: "hình ảnh hình học" }
+  - { en: "parallel", vi: "song song" }
+  - { en: "coincide", vi: "trùng nhau" }
+  - { en: "unknown", vi: "ẩn số" }
 ---
 Hệ hai phương trình hai ẩn là thứ ta đã quá quen thuộc từ những năm cấp hai:
 

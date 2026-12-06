@@ -4,6 +4,15 @@ description: Flowcharts, sequence, state and pie charts - written as text, rende
 date: 2026-12-05
 category: Guides
 tags: [Mermaid, Markdown]
+lang: en
+translationKey: diagrams-with-mermaid
+tldrEn: "Mermaid turns text descriptions into diagrams rendered in the browser — flowcharts, sequences, states and pies from plain code blocks."
+tldrVi: "Mermaid biến mô tả bằng chữ thành sơ đồ hiển thị trên trình duyệt — lưu đồ, trình tự, trạng thái và biểu đồ tròn từ các khối code thuần."
+vocab:
+  - { en: "flowchart", vi: "lưu đồ" }
+  - { en: "sequence diagram", vi: "sơ đồ trình tự" }
+  - { en: "state diagram", vi: "sơ đồ trạng thái" }
+  - { en: "render", vi: "hiển thị / kết xuất" }
 ---
 
 Mermaid turns a code block into a diagram: you type a description, it draws the picture. Perfect for technical posts where one image beats three paragraphs.

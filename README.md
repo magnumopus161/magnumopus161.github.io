@@ -49,7 +49,7 @@ npm run check    # strict TypeScript check
 - **Light/dark theme** following the system, with a manual toggle.
 - **Search** across posts (index generated at build time as `search.json`).
 - **Sidebar**: profile, announcement, post table of contents, stats, categories, music player.
-- **Live2D** via [l2d-widget](https://github.com/hacxy/l2d-widget), bottom-left (hidden on mobile and with reduced motion).
+- **Live2D** via the `l2d-widget` package, bottom-left (hidden on mobile and with reduced motion).
 - **Post page**: breadcrumb, meta, copy-link button, author card, license, previous/next post, related posts.
 - **Archive** with category filtering.
 
@@ -60,16 +60,20 @@ Configure it in `src/config/site.ts`:
 ```ts
 export const LIVE2D = {
   enabled: true,
-  model: 'https://model.hacxy.cn/cat-black/model.json',
+  models: [
+    'live2d/katou/model.json',
+    'live2d/mai/model.json',
+    'live2d/uiharu/model.json',
+  ],
   // ...
 };
 ```
 
-Point `model` at your own `model.json` / `model3.json` file. The widget is loaded dynamically from the `l2d-widget` package, so it does not slow down the first page load.
+Point `models` at your own `model.json` / `model3.json` files. The widget is loaded dynamically from the `l2d-widget` package, so it does not slow down the first page load.
 
 ### Music
 
-`PLAYLIST` in `src/config/site.ts` is a list of `{ title, artist, src }`. It ships with SoundHelix demo tracks - replace them with your own audio.
+`PLAYLIST` in `src/config/site.ts` is a list of `{ title, artist, videoId, url }`, played through the YouTube IFrame API (hidden player, custom controls, auto-advance). The player is a floating panel mounted once in the layout with `transition:persist` + ClientRouter, so playback continues across page changes. Change `videoId`/`url` to swap tracks.
 
 ## Writing a post
 
@@ -133,7 +137,7 @@ src/
 ## Credits
 
 - Fonts: Zen Maru Gothic, Quicksand, Be Vietnam Pro, JetBrains Mono (Google Fonts)
-- Live2D: [hacxy/l2d-widget](https://github.com/hacxy/l2d-widget)
+- Live2D: `l2d-widget` package
 - Avatar, wallpaper and post covers are inline SVG
 - Demo post "Markdown Mermaid" is imported from the [Mizuki](https://github.com/LyraVoid/Mizuki) theme repository, licensed under Apache-2.0
 

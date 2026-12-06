@@ -4,6 +4,16 @@ description: The first post - a little about this small house under the starry s
 date: 2026-11-12
 category: Musings
 tags: [Intro, Blog]
+lang: en
+translationKey: hello
+tldrEn: "MagnusOpus is a small personal blog for notes on math, code, and everyday ideas, gathered like scattered points of light on a dark background."
+tldrVi: "MagnusOpus là blog cá nhân nhỏ để lưu những ghi chú về toán, code và ý tưởng hằng ngày — như những đốm sáng rải rác trên nền tối."
+vocab:
+  - { en: "static site", vi: "trang tĩnh" }
+  - { en: "shooting star", vi: "sao băng" }
+  - { en: "great work (magnum opus)", vi: "kiệt tác" }
+  - { en: "scattered notes", vi: "những ghi chú rời rạc" }
+  - { en: "chip away at", vi: "tiếp tục làm từng chút một" }
 ---
 
 Hello! This is the first post on **MagnusOpus** - a small corner I built to keep the things I learn, read, and occasionally manage to think up before they drift away like shooting stars.

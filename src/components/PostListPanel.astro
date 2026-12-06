@@ -1,5 +1,5 @@
 ---
-import { formatDate, type Post } from '../lib/posts';
+import { formatDate, postSlug, type Post } from '../lib/posts';
 import { url } from '../lib/url';
 
 interface Props {
@@ -15,7 +15,7 @@ const { posts } = Astro.props;
     {
       posts.map((post) => (
         <li>
-          <a href={url(`posts/${post.id}/`)}>
+          <a href={url(`posts/${postSlug(post)}/`)}>
             <span class="post-list-panel__title">{post.data.title}</span>
             <span class="post-list-panel__meta">{formatDate(post.data.date)}</span>
           </a>

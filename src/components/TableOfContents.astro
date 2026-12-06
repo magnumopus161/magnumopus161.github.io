@@ -31,8 +31,13 @@ const items = headings.filter((heading) => heading.depth <= 3);
 }
 
 <script>
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
-  if (links.length > 0) {
+  document.querySelectorAll<HTMLElement>('.toc').forEach((toc) => {
+    const links = [...toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+    if (links.length === 0) return;
+
+    const lang = toc.closest<HTMLElement>('[data-lang-block]')?.dataset.langBlock ?? 'en';
+    const scope = document.querySelector<HTMLElement>(`.prose[data-lang-block="${lang}"]`);
+
     const byId = new Map<string, HTMLAnchorElement>();
     links.forEach((link) => {
       const id = link.getAttribute('href')?.slice(1);
@@ -40,7 +45,7 @@ const items = headings.filter((heading) => heading.depth <= 3);
     });
 
     const targets = [...byId.keys()]
-      .map((id) => document.getElementById(id))
+      .map((id) => scope?.querySelector<HTMLElement>(`[id="${CSS.escape(id)}"]`) ?? null)
       .filter((el): el is HTMLElement => el !== null);
 
     const observer = new IntersectionObserver(
@@ -55,5 +60,5 @@ const items = headings.filter((heading) => heading.depth <= 3);
     );
 
     targets.forEach((target) => observer.observe(target));
-  }
+  });
 </script>

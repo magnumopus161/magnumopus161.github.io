@@ -8,10 +8,51 @@ export interface TocHeading {
   text: string;
 }
 
-/** All published posts, newest first. */
-export async function getPosts(): Promise<Post[]> {
+export type PostLang = 'en' | 'vi';
+
+export interface PostGroup {
+  slug: string;
+  en?: Post;
+  vi?: Post;
+  primary: Post;
+}
+
+/** Shared URL slug for both language versions of a post. */
+export function postSlug(post: Post): string {
+  return post.data.translationKey ?? post.id.replace(/\.(en|vi)$/, '');
+}
+
+export function postLang(post: Post): PostLang {
+  return post.data.lang ?? (post.id.endsWith('.vi') ? 'vi' : 'en');
+}
+
+/** Every published entry (both language versions), newest first. */
+export async function getAllPosts(): Promise<Post[]> {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+}
+
+/** EN + VI versions grouped by shared slug; EN is primary when present. */
+export async function getPostGroups(): Promise<PostGroup[]> {
+  const posts = await getAllPosts();
+  const groups = new Map<string, PostGroup>();
+  for (const post of posts) {
+    const slug = postSlug(post);
+    const group = groups.get(slug) ?? { slug, primary: post };
+    if (postLang(post) === 'en') group.en = post;
+    else group.vi = post;
+    group.primary = group.en ?? group.vi ?? post;
+    groups.set(slug, group);
+  }
+  return [...groups.values()].sort(
+    (a, b) => b.primary.data.date.valueOf() - a.primary.data.date.valueOf(),
+  );
+}
+
+/** One entry per post (the primary language version), newest first. */
+export async function getPosts(): Promise<Post[]> {
+  const groups = await getPostGroups();
+  return groups.map((group) => group.primary);
 }
 
 /** Rough word count: strips code blocks, HTML tags and Markdown symbols. */

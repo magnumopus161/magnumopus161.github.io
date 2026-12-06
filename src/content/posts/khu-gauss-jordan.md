@@ -5,6 +5,17 @@ date: 2026-09-19
 category: "Đại số tuyến tính"
 tags: ["Đại số tuyến tính","Toán học"]
 draft: false
+lang: vi
+translationKey: khu-gauss-jordan
+tldrEn: "Elementary row operations systematically reduce a matrix to echelon form, from which the solution set of the system can be read off directly."
+tldrVi: "Các phép biến đổi hàng cơ bản đưa ma trận về dạng bậc thang một cách hệ thống, từ đó đọc trực tiếp tập nghiệm của hệ."
+vocab:
+  - { en: "Gauss-Jordan elimination", vi: "khử Gauss-Jordan" }
+  - { en: "row echelon form", vi: "dạng bậc thang" }
+  - { en: "reduced row echelon form", vi: "dạng bậc thang rút gọn" }
+  - { en: "pivot", vi: "phần tử chốt (trụ)" }
+  - { en: "leading entry", vi: "phần tử đầu hàng" }
+  - { en: "free variable", vi: "biến tự do" }
 ---
 Ở kỳ trước, chúng ta đã tìm hiểu về phương trình tuyến tính và hệ phương trình tuyến tính. Đặc biệt, ta đã biết cách biểu diễn một hệ phương trình bằng ma trận, rồi dùng ba phép biến đổi sơ cấp trên hàng để giải hệ.
 

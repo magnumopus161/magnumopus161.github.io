@@ -5,6 +5,16 @@ date: 2026-09-28
 category: "Đại số tuyến tính"
 tags: ["Đại số tuyến tính","Toán học"]
 draft: false
+lang: vi
+translationKey: nghich-dao-ma-tran
+tldrEn: "The inverse undoes matrix multiplication: A-inverse times A equals the identity. A square matrix has an inverse exactly when its determinant is non-zero."
+tldrVi: "Ma trận nghịch đảo đảo ngược phép nhân ma trận: A nghịch đảo nhân A bằng ma trận đơn vị. Ma trận vuông có ma trận nghịch đảo khi và chỉ khi định thức khác không."
+vocab:
+  - { en: "inverse matrix", vi: "ma trận nghịch đảo" }
+  - { en: "invertible", vi: "khả nghịch" }
+  - { en: "determinant", vi: "định thức" }
+  - { en: "identity matrix", vi: "ma trận đơn vị" }
+  - { en: "undo", vi: "đảo ngược" }
 ---
 Kì trước dừng lại ở một câu hỏi. Với ma trận, ta đã có phép cộng, phép trừ và phép nhân, nhưng còn thiếu phép chia.
 

@@ -14,6 +14,15 @@ const isActive = (href = ''): boolean => {
 };
 
 const linkHref = (href: string, external = false) => (external ? href : url(href));
+
+const NAV_ICONS: Record<string, string> = {
+  '/': 'M4 11.5 12 4l8 7.5M6.5 9.8V20h4v-5h3v5h4V9.8',
+  '/archive': 'M4 4h16v4H4zM5.5 8v12h13V8M10 12.5h4',
+  '/about': 'M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5 20c1.2-3.6 3.9-5.4 7-5.4s5.8 1.8 7 5.4',
+  default: 'M10 14a4 4 0 0 0 6 .4l2.5-2.5a4 4 0 1 0-5.7-5.6L11.5 8M14 10a4 4 0 0 0-6-.4L5.5 12a4 4 0 1 0 5.7 5.6l1.3-1.3',
+};
+
+const navIcon = (href = ''): string => NAV_ICONS[href] ?? NAV_ICONS.default;
 ---
 
 <header class="site-header">
@@ -29,6 +38,7 @@ const linkHref = (href: string, external = false) => (external ? href : url(href
           item.children ? (
             <details class="nav-group">
               <summary class="nav-link">
+                <svg class="nav-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={navIcon(item.href ?? '')} /></svg>
                 {item.label}
                 <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                   <path d="m6 9 6 6 6-6" />
@@ -53,6 +63,7 @@ const linkHref = (href: string, external = false) => (external ? href : url(href
               href={linkHref(item.href ?? '/', item.external)}
               aria-current={isActive(item.href) ? 'page' : undefined}
             >
+              <svg class="nav-link__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={navIcon(item.href ?? '/')} /></svg>
               {item.label}
             </a>
           ),
@@ -118,64 +129,77 @@ const linkHref = (href: string, external = false) => (external ? href : url(href
 <SearchDialog />
 
 <script>
-  const siteHeader = document.querySelector<HTMLElement>('.site-header');
   const syncHeaderState = () => {
-    siteHeader?.classList.toggle('is-scrolled', window.scrollY > 24);
+    document.querySelector('.site-header')?.classList.toggle('is-scrolled', window.scrollY > 24);
   };
-  window.addEventListener('scroll', syncHeaderState, { passive: true });
+  const headerWindow = window as Window & { __mnHeaderScrollInit?: boolean };
+  if (!headerWindow.__mnHeaderScrollInit) {
+    headerWindow.__mnHeaderScrollInit = true;
+    window.addEventListener('scroll', syncHeaderState, { passive: true });
+  }
   syncHeaderState();
 
-  const root = document.documentElement;
-  const toggles = document.querySelectorAll<HTMLButtonElement>('.theme-toggle');
-
   const syncThemeButtons = () => {
-    const dark = root.classList.contains('dark');
-    toggles.forEach((btn) => {
+    const dark = document.documentElement.classList.contains('dark');
+    document.querySelectorAll<HTMLButtonElement>('.theme-toggle').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(dark));
       btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
     });
   };
 
-  toggles.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const dark = root.classList.toggle('dark');
-      localStorage.setItem('magnusopus-theme', dark ? 'dark' : 'light');
-      syncThemeButtons();
-      document.dispatchEvent(new CustomEvent('theme-change', { detail: { dark } }));
-    });
-  });
-  syncThemeButtons();
-
-  const menuBtn = document.querySelector<HTMLButtonElement>('.menu-btn');
-  const mobileNav = document.getElementById('mobile-nav');
-
-  menuBtn?.addEventListener('click', () => {
-    const willOpen = mobileNav?.hasAttribute('hidden') ?? false;
-    if (willOpen) {
-      mobileNav?.removeAttribute('hidden');
-    } else {
-      mobileNav?.setAttribute('hidden', '');
-    }
-    menuBtn.setAttribute('aria-expanded', String(willOpen));
-    menuBtn.setAttribute('aria-label', willOpen ? 'Close menu' : 'Open menu');
-  });
-
-  const groups = [...document.querySelectorAll<HTMLDetailsElement>('.nav-group')];
-  groups.forEach((group) => {
-    group.addEventListener('toggle', () => {
-      if (!group.open) return;
-      groups.forEach((other) => {
-        if (other !== group) other.open = false;
+  const headerControlsWindow = window as Window & { __mnHeaderControlsInit?: boolean };
+  if (!headerControlsWindow.__mnHeaderControlsInit) {
+    headerControlsWindow.__mnHeaderControlsInit = true;
+    document.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      if (target.closest('.theme-toggle')) {
+        const dark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('magnusopus-theme', dark ? 'dark' : 'light');
+        } catch {
+          console.debug('MagnusOpus: could not save theme');
+        }
+        syncThemeButtons();
+        document.dispatchEvent(new CustomEvent('theme-change', { detail: { dark } }));
+        return;
+      }
+      const menuBtn = target.closest('.menu-btn');
+      if (menuBtn) {
+        const mobileNav = document.getElementById('mobile-nav');
+        const willOpen = mobileNav?.hasAttribute('hidden') ?? false;
+        if (willOpen) mobileNav?.removeAttribute('hidden');
+        else mobileNav?.setAttribute('hidden', '');
+        menuBtn.setAttribute('aria-expanded', String(willOpen));
+        menuBtn.setAttribute('aria-label', willOpen ? 'Close menu' : 'Open menu');
+        return;
+      }
+      document.querySelectorAll<HTMLDetailsElement>('.nav-group').forEach((group) => {
+        if (group.open && !group.contains(target)) group.open = false;
       });
     });
-  });
-  document.addEventListener('click', (event) => {
-    const target = event.target as Node;
-    groups.forEach((group) => {
-      if (group.open && !group.contains(target)) group.open = false;
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      document.querySelectorAll<HTMLDetailsElement>('.nav-group').forEach((group) => {
+        group.open = false;
+      });
     });
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') groups.forEach((group) => (group.open = false));
-  });
+    document.addEventListener(
+      'toggle',
+      (event) => {
+        const group = event.target as HTMLDetailsElement;
+        if (!group.open || !group.classList.contains('nav-group')) return;
+        document.querySelectorAll<HTMLDetailsElement>('.nav-group').forEach((other) => {
+          if (other !== group) other.open = false;
+        });
+      },
+      true,
+    );
+    document.addEventListener('astro:page-load', () => {
+      syncThemeButtons();
+      syncHeaderState();
+    });
+  }
+  syncThemeButtons();
+
+
 </script>

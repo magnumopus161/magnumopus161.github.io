@@ -5,6 +5,17 @@ date: 2026-09-29
 category: "Đại số tuyến tính"
 tags: ["Đại số tuyến tính", "THPT", "Ma trận", "Nghịch đảo", "Khử Gauss"]
 draft: false
+lang: vi
+translationKey: ma-tran-so-cap
+tldrEn: "Each elementary row operation equals left-multiplication by an elementary matrix, so solving a system is one matrix product — and augmenting with the identity turns the same process into an algorithm for inverses."
+tldrVi: "Mỗi phép biến đổi hàng sơ cấp bằng một phép nhân ma trận sơ cấp ở bên trái, nên cả quá trình giải hệ là một phép nhân ma trận — và việc ghép ma trận đơn vị biến quá trình đó thành thuật toán tìm ma trận nghịch đảo."
+vocab:
+  - { en: "elementary matrix", vi: "ma trận sơ cấp" }
+  - { en: "elementary row operation", vi: "phép biến đổi hàng sơ cấp" }
+  - { en: "augmented matrix", vi: "ma trận mở rộng (ghép)" }
+  - { en: "equivalent conditions", vi: "điều kiện tương đương" }
+  - { en: "left multiplication", vi: "phép nhân bên trái" }
+  - { en: "invertibility", vi: "tính khả nghịch" }
 ---
 Kì trước ta đã có ma trận nghịch đảo, với định nghĩa và công thức cho ma trận cỡ hai. Còn lại một chỗ chưa giải được. Với một ma trận lớn hơn, làm sao biết nó có khả nghịch hay không, và nếu có thì tính nghịch đảo bằng cách nào?
 

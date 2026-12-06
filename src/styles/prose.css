@@ -189,6 +189,10 @@
   font-size: 1.04em;
 }
 
+.prose .katex .textrm {
+  font-family: 'Be Vietnam Pro', KaTeX_Main, serif;
+}
+
 .prose .katex-display {
   overflow-x: auto;
   overflow-y: hidden;

@@ -52,8 +52,9 @@
   --r-xl: 24px;
   --r-full: 999px;
 
-  --font-display: 'Zen Maru Gothic', 'Quicksand', 'Be Vietnam Pro', system-ui, sans-serif;
-  --font-body: 'Zen Maru Gothic', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-display: 'Quicksand', 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-cute: 'Zen Maru Gothic', 'Quicksand', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
 
   --container: 1240px;

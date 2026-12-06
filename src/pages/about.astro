@@ -2,51 +2,28 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Avatar from '../components/Avatar.astro';
 import { SITE } from '../config/site';
-
-const skills = ['Astro', 'TypeScript', 'C#', 'Python', 'LaTeX', 'Tiny delightful UI'];
-const uses = [
-  { key: 'Framework', value: 'Astro' },
-  { key: 'Math', value: 'KaTeX' },
-  { key: 'Code highlighting', value: 'Shiki' },
-  { key: 'Diagrams', value: 'Mermaid' },
-  { key: 'Live2D', value: 'l2d-widget' },
-  { key: 'Editor', value: 'VS Code' },
-];
 ---
 
-<BaseLayout title="About" description="A little about Magnus Opus and the MagnusOpus blog.">
+<BaseLayout title="About" description="A little about Magnus Opus.">
   <div class="container page-simple">
     <div class="card page-panel">
       <h1>About</h1>
-      <p class="lead">A little corner of {SITE.author} on the internet.</p>
 
       <div class="about-card card">
-        <Avatar size={120} />
+        <Avatar size={140} />
         <div>
           <h2>{SITE.author}</h2>
           <p>{SITE.handle} · {SITE.tagline}</p>
           <p>
-            Hi there! I'm Hoshi. This is where I keep the things I learn about code, math, and
-            occasionally the small stuff of everyday life under the night sky. The blog runs on
-            Astro, math is rendered with KaTeX, and code is highlighted by Shiki.
+            Hi, I'm Magnus. I write about code, math and the small things in between. This blog is
+            my corner for notes I don't want to lose.
           </p>
-          <div class="skill-chips">
-            {skills.map((skill) => <span class="chip">{skill}</span>)}
-          </div>
+          <p class="about-quote">
+            “What I cannot create, I do not understand.”
+            <span>— Richard Feynman</span>
+          </p>
         </div>
       </div>
     </div>
-
-    <section class="card page-panel" style="margin-top: 1.2rem;" aria-labelledby="uses-title">
-      <h2 class="side-card__title" id="uses-title">What I use</h2>
-      <ul class="use-list">
-        {uses.map((item) => (
-          <li>
-            <strong>{item.key}</strong>
-            <span>{item.value}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
   </div>
 </BaseLayout>

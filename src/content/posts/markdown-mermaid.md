@@ -5,6 +5,15 @@ date: 2023-10-01
 category: Examples
 tags: [Markdown, Blogging, Mermaid]
 draft: false
+lang: en
+translationKey: markdown-mermaid
+tldrEn: "A demo of complex Mermaid diagrams in Markdown: flowcharts, sequence, Gantt, class and state diagrams."
+tldrVi: "Bài demo các loại sơ đồ Mermaid phức tạp trong Markdown: lưu đồ, trình tự, Gantt, lớp và trạng thái."
+vocab:
+  - { en: "flowchart", vi: "lưu đồ" }
+  - { en: "sequence diagram", vi: "sơ đồ trình tự" }
+  - { en: "Gantt chart", vi: "biểu đồ Gantt" }
+  - { en: "class diagram", vi: "sơ đồ lớp" }
 ---
 # Complete Guide to Markdown with Mermaid Diagrams
 

@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Banner from '../components/Banner.astro';
 import PostCard from '../components/PostCard.astro';
-import PostListPanel from '../components/PostListPanel.astro';
 import Sidebar from '../components/Sidebar.astro';
 import SidebarWidgets from '../components/SidebarWidgets.astro';
 import { getPosts, slugify } from '../lib/posts';
@@ -46,9 +45,8 @@ const categories = [...categoryCounts.entries()].sort((a, b) => b[1] - a[1]);
       </div>
     </section>
 
-    <aside class="toc-column" aria-label="Blog statistics and post list">
+    <aside class="toc-column" aria-label="Blog widgets">
       <SidebarWidgets />
-      <PostListPanel posts={posts} />
     </aside>
   </div>
 </BaseLayout>

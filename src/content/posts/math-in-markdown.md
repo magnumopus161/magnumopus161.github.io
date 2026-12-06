@@ -4,6 +4,15 @@ description: From inline $...$ to $$...$$ blocks, aligned environments and matri
 date: 2026-11-22
 category: Guides
 tags: [Math, Markdown]
+lang: en
+translationKey: math-in-markdown
+tldrEn: "With remark-math and rehype-katex, LaTeX expressions render to HTML at build time — no JavaScript math in the browser."
+tldrVi: "Với remark-math và rehype-katex, biểu thức LaTeX được kết xuất thành HTML lúc build — trình duyệt không cần JavaScript để hiển thị toán."
+vocab:
+  - { en: "inline math", vi: "toán nội dòng" }
+  - { en: "display block", vi: "khối hiển thị" }
+  - { en: "aligned environment", vi: "môi trường căn lề" }
+  - { en: "render at build time", vi: "kết xuất lúc build" }
 ---
 
 Plain Markdown does not understand math. Enable the `remark-math` and `rehype-katex` plugins and every LaTeX expression between `$` signs is rendered to HTML by KaTeX at build time - no JavaScript in the browser.

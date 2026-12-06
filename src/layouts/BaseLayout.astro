@@ -4,11 +4,13 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/components.css';
 import '../styles/prose.css';
+import { ClientRouter } from 'astro:transitions';
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Wallpaper from '../components/Wallpaper.astro';
 import Live2D from '../components/Live2D.astro';
+import MusicPlayer from '../components/MusicPlayer.astro';
 import { DEFAULT_HUE } from '../config/site';
 
 interface Props {
@@ -24,34 +26,62 @@ const { title, description, withBanner = false } = Astro.props;
 <html lang="en" data-wallpaper="banner" data-layout="list" data-default-hue={DEFAULT_HUE}>
   <head>
     <BaseHead title={title} description={description} />
+    <ClientRouter />
     <script is:inline>
       (() => {
-        const root = document.documentElement;
-        const defaults = {
-          hue: Number(root.dataset.defaultHue) || 240,
-          wallpaper: 'banner',
-          layout: 'list',
-          wide: false,
+        const applySettings = () => {
+          const root = document.documentElement;
+          const defaults = {
+            hue: Number(root.dataset.defaultHue) || 240,
+            wallpaper: 'banner',
+            layout: 'list',
+            wide: false,
+          };
+
+          let saved = {};
+          try {
+            saved = JSON.parse(localStorage.getItem('magnusopus-settings') || '{}');
+          } catch (err) {
+            console.debug('MagnusOpus: could not read saved settings', err);
+          }
+
+          const settings = Object.assign(defaults, saved);
+          root.style.setProperty('--hue', String(settings.hue));
+          root.dataset.wallpaper = settings.wallpaper;
+          root.dataset.layout = settings.layout;
+          root.classList.toggle('wide', Boolean(settings.wide));
+
+          let storedTheme = null;
+          try {
+            storedTheme = localStorage.getItem('magnusopus-theme');
+          } catch (err) {
+            console.debug('MagnusOpus: could not read saved theme', err);
+          }
+          const dark = storedTheme
+            ? storedTheme === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          root.classList.toggle('dark', dark);
         };
 
-        let saved = {};
-        try {
-          saved = JSON.parse(localStorage.getItem('magnusopus-settings') || '{}');
-        } catch (err) {
-          console.debug('MagnusOpus: could not read saved settings', err);
-        }
+        applySettings();
 
-        const settings = Object.assign(defaults, saved);
-        root.style.setProperty('--hue', String(settings.hue));
-        root.dataset.wallpaper = settings.wallpaper;
-        root.dataset.layout = settings.layout;
-        root.classList.toggle('wide', Boolean(settings.wide));
+        if (window.__mnHtmlSettingsInit) return;
+        window.__mnHtmlSettingsInit = true;
 
-        const storedTheme = localStorage.getItem('magnusopus-theme');
-        const dark = storedTheme
-          ? storedTheme === 'dark'
-          : window.matchMedia('(prefers-color-scheme: dark)').matches;
-        root.classList.toggle('dark', dark);
+        document.addEventListener('astro:before-swap', (event) => {
+          const current = document.documentElement;
+          const next = event.newDocument.documentElement;
+          next.className = current.className;
+          for (const attr of current.attributes) {
+            if (attr.name.startsWith('data-')) next.setAttribute(attr.name, attr.value);
+          }
+          const hue = current.style.getPropertyValue('--hue');
+          if (hue) next.style.setProperty('--hue', hue);
+        });
+
+        document.addEventListener('astro:after-swap', () => {
+          applySettings();
+        });
       })();
     </script>
   </head>
@@ -64,5 +94,8 @@ const { title, description, withBanner = false } = Astro.props;
     </main>
     <Footer />
     <Live2D />
+    <div transition:persist="music-player">
+      <MusicPlayer variant="floating" />
+    </div>
   </body>
 </html>

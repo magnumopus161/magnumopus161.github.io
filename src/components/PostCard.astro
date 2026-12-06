@@ -1,5 +1,5 @@
 ---
-import { formatDate, slugify, wordCount, type Post } from '../lib/posts';
+import { formatDate, postSlug, slugify, wordCount, type Post } from '../lib/posts';
 import { url } from '../lib/url';
 import PostCover from './PostCover.astro';
 
@@ -10,7 +10,7 @@ interface Props {
 const { post } = Astro.props;
 const { title, description, date, category, tags } = post.data;
 const words = wordCount(post.body ?? '');
-const href = url(`posts/${post.id}/`);
+const href = url(`posts/${postSlug(post)}/`);
 ---
 
 <article class="post-card" data-post-card>

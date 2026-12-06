@@ -4,6 +4,15 @@ description: Dual-theme highlighting, a language label and a copy button - all a
 date: 2026-11-30
 category: Guides
 tags: [Code, Astro]
+lang: en
+translationKey: code-blocks-with-shiki
+tldrEn: "Shiki highlights code at build time into static HTML, so the browser runs no JavaScript just to color syntax."
+tldrVi: "Shiki tô màu code ngay lúc build thành HTML tĩnh, để trình duyệt không cần chạy JavaScript chỉ để tô màu cú pháp."
+vocab:
+  - { en: "syntax highlighting", vi: "tô màu cú pháp" }
+  - { en: "at build time", vi: "lúc build (biên dịch)" }
+  - { en: "token", vi: "token (đơn vị cú pháp)" }
+  - { en: "copy button", vi: "nút sao chép" }
 ---
 
 Shiki is the highlighter Astro uses out of the box: it parses code with TextMate grammars (the same ones VS Code uses) and emits HTML with every token already colored. No JavaScript runs in the browser to color anything.
