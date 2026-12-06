@@ -1,15 +1,24 @@
 ---
+import { SITE } from '../config/site';
+import { url } from '../lib/url';
+
 interface Props {
   size?: number;
   label?: string;
+  /** Image shown instead of the drawn avatar. Defaults to SITE.avatar. */
+  image?: string;
 }
 
-const { size = 84, label = "Hoshi's avatar" } = Astro.props;
+const { size = 84, label = `${SITE.author}'s avatar`, image = SITE.avatar } = Astro.props;
 const uid = Math.random().toString(36).slice(2, 8);
 ---
 
 <span class="avatar" style={`--avatar-size:${size}px`} role="img" aria-label={label}>
-  <svg viewBox="0 0 120 120" aria-hidden="true">
+  {
+    image ? (
+      <img src={url(image)} alt="" loading="lazy" decoding="async" />
+    ) : (
+      <svg viewBox="0 0 120 120" aria-hidden="true">
     <defs>
       <linearGradient id={`av-g-${uid}`} x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" style="stop-color:hsl(var(--hue) 85% 82%)"></stop>
@@ -42,4 +51,14 @@ const uid = Math.random().toString(36).slice(2, 8);
 
     <path d="M22 66 h10 M22 72 h10 M88 66 h10 M88 72 h10" stroke="#e6d6e8" stroke-width="1.6" stroke-linecap="round"></path>
   </svg>
+    )
+  }
 </span>
+
+<style>
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

@@ -8,6 +8,7 @@ export const SITE = {
   description: 'A tiny blog by Magnus Opus - code, math and everything that glitters after dark.',
   author: 'Magnus Opus',
   handle: '@magnusopus',
+  avatar: '/avatar.webp',
   quote: 'The rain remembers what the sky forgot to say.',
   locale: 'en',
   url: 'https://magnumopus161.github.io',
@@ -100,5 +101,5 @@ export const DEFAULT_HUE = 240;
  * Leave empty to use the built-in SVG night scene.
  */
 export const WALLPAPER: { image: string } = {
-  image: '',
+  image: '/wallpaper.webp',
 };
