@@ -1,0 +1,258 @@
+---
+import { WALLPAPER } from '../config/site';
+import { url } from '../lib/url';
+
+const image = WALLPAPER.image ? url(WALLPAPER.image.replace(/^\/+/, '')) : '';
+
+const stars = Array.from({ length: 38 }, (_, i) => ({
+  x: Math.round((i * 263.7) % 1600),
+  y: Math.round(((i * 71.9) % 380) + 14),
+  r: i % 6 === 0 ? 2.2 : 1.1,
+  delay: ((i % 9) * 0.4).toFixed(2),
+  duration: (3 + (i % 6) * 0.45).toFixed(2),
+}));
+
+const sparkles = [
+  { x: 246, y: 118, s: 1.1 },
+  { x: 760, y: 88, s: 0.9 },
+  { x: 1420, y: 318, s: 1.2 },
+  { x: 980, y: 136, s: 0.7 },
+];
+
+const blossoms = [
+  { x: 54, y: 48, s: 1.7 },
+  { x: 104, y: 74, s: 1.2 },
+  { x: 158, y: 48, s: 1.5 },
+  { x: 210, y: 84, s: 1.1 },
+  { x: 264, y: 58, s: 1.3 },
+  { x: 318, y: 88, s: 0.9 },
+  { x: 86, y: 120, s: 1 },
+  { x: 148, y: 110, s: 0.8 },
+  { x: 196, y: 134, s: 0.7 },
+  { x: 292, y: 126, s: 0.8 },
+  { x: 350, y: 66, s: 0.7 },
+  { x: 128, y: 158, s: 0.6 },
+];
+
+const petals = [
+  { left: '10%', delay: '-2s', duration: '17s' },
+  { left: '30%', delay: '-9s', duration: '14s' },
+  { left: '48%', delay: '-5s', duration: '19s' },
+  { left: '66%', delay: '-12s', duration: '15s' },
+  { left: '88%', delay: '-3s', duration: '16s' },
+];
+
+const fireflies = [
+  { x: 360, y: 640, r: 2.4, delay: '0s' },
+  { x: 470, y: 672, r: 1.8, delay: '1.4s' },
+  { x: 690, y: 650, r: 2, delay: '2.6s' },
+  { x: 880, y: 668, r: 2.2, delay: '0.8s' },
+  { x: 214, y: 664, r: 1.6, delay: '3.2s' },
+];
+---
+
+<div class="wallpaper" aria-hidden="true">
+  {
+    image ? (
+      <img class="wallpaper__img" src={image} alt="" loading="eager" decoding="async" />
+    ) : (
+      <svg class="wallpaper__svg" viewBox="0 0 1600 720" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="wp-sky" x1="0" y1="0" x2="0.1" y2="1">
+            <stop offset="0" style="stop-color:var(--sky-1)"></stop>
+            <stop offset="0.42" style="stop-color:var(--sky-2)"></stop>
+            <stop offset="0.7" style="stop-color:var(--sky-3)"></stop>
+            <stop offset="1" style="stop-color:var(--sky-4)"></stop>
+          </linearGradient>
+          <radialGradient id="wp-moon-glow">
+            <stop offset="0" style="stop-color:var(--moon);stop-opacity:0.9"></stop>
+            <stop offset="0.45" style="stop-color:var(--moon);stop-opacity:0.25"></stop>
+            <stop offset="1" style="stop-color:var(--moon);stop-opacity:0"></stop>
+          </radialGradient>
+          <linearGradient id="wp-water" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style="stop-color:var(--hill-2);stop-opacity:0.6"></stop>
+            <stop offset="0.6" style="stop-color:var(--sky-2);stop-opacity:0.75"></stop>
+            <stop offset="1" style="stop-color:var(--sky-4);stop-opacity:0.85"></stop>
+          </linearGradient>
+          <linearGradient id="wp-reflection" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style="stop-color:var(--moon);stop-opacity:0.4"></stop>
+            <stop offset="1" style="stop-color:var(--moon);stop-opacity:0"></stop>
+          </linearGradient>
+          <linearGradient id="wp-cloud" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style="stop-color:var(--cloud);stop-opacity:0.6"></stop>
+            <stop offset="1" style="stop-color:var(--cloud);stop-opacity:0.05"></stop>
+          </linearGradient>
+          <radialGradient id="wp-warm-glow">
+            <stop offset="0" style="stop-color:var(--gold);stop-opacity:0.75"></stop>
+            <stop offset="1" style="stop-color:var(--gold);stop-opacity:0"></stop>
+          </radialGradient>
+        </defs>
+
+        <rect width="1600" height="720" fill="url(#wp-sky)"></rect>
+
+        {
+          stars.map((star) => (
+            <circle
+              class="wp-star"
+              cx={star.x}
+              cy={star.y}
+              r={star.r}
+              style={`animation-delay:${star.delay}s;animation-duration:${star.duration}s`}
+            />
+          ))
+        }
+
+        {
+          sparkles.map((sparkle) => (
+            <path
+              d="M0 -9 L2 -2 L9 0 L2 2 L0 9 L-2 2 L-9 0 L-2 -2 Z"
+              transform={`translate(${sparkle.x} ${sparkle.y}) scale(${sparkle.s})`}
+              style="fill:var(--moon)"
+              opacity="0.7"
+            />
+          ))
+        }
+
+        <g opacity="0.7">
+          <polygon points="250,118 400,196 396,203 246,127" fill="var(--moon)" opacity="0.3"></polygon>
+          <path d="M250 118 L 400 196" stroke="var(--moon)" stroke-width="2" stroke-linecap="round"></path>
+          <circle cx="400" cy="196" r="3" fill="var(--moon)"></circle>
+        </g>
+
+        <circle cx="1185" cy="215" r="270" fill="url(#wp-moon-glow)"></circle>
+        <circle cx="1185" cy="215" r="106" fill="none" stroke="var(--moon)" stroke-opacity="0.14" stroke-width="1.5"></circle>
+        <circle cx="1185" cy="215" r="84" style="fill:var(--moon)"></circle>
+        <circle cx="1158" cy="194" r="13" style="fill:var(--sky-2);opacity:0.25"></circle>
+        <circle cx="1208" cy="238" r="9" style="fill:var(--sky-2);opacity:0.2"></circle>
+        <circle cx="1172" cy="246" r="6" style="fill:var(--sky-2);opacity:0.18"></circle>
+
+        <g fill="url(#wp-cloud)">
+          <path d="M60 330 q 44 -50 108 -38 q 28 -46 92 -32 q 44 -36 100 -10 q 54 -8 76 26 q 48 4 50 32 q -88 28 -240 24 q -152 4 -186 -2 z"></path>
+          <path d="M980 300 q 38 -42 92 -32 q 24 -38 78 -26 q 38 -30 86 -8 q 46 -6 66 22 q 42 4 44 28 q -76 24 -206 20 q -130 4 -160 -4 z" opacity="0.75"></path>
+          <path d="M620 210 q 30 -32 72 -24 q 20 -30 62 -20 q 30 -24 68 -6 q 36 -4 52 18 q 32 4 34 22 q -60 18 -162 16 q -102 2 -126 -6 z" opacity="0.55"></path>
+        </g>
+
+        <g fill="none" stroke="var(--branch)" stroke-width="2.4" stroke-linecap="round" opacity="0.45">
+          <path d="M420 330 q 12 -10 24 0 q 12 -10 24 0"></path>
+          <path d="M486 298 q 9 -8 18 0 q 9 -8 18 0"></path>
+          <path d="M360 370 q 8 -7 16 0 q 8 -7 16 0"></path>
+        </g>
+
+        <path
+          d="M0 540 L 130 448 L 236 520 L 360 420 L 480 528 L 610 452 L 726 536 L 860 438 L 986 528 L 1120 432 L 1250 528 L 1390 448 L 1500 524 L 1600 470 L 1600 720 L 0 720 Z"
+          style="fill:var(--hill-1)"></path>
+
+        <g style="fill:var(--moon)" opacity="0.35">
+          <path d="M360 420 L 334 445 L 350 442 L 362 452 L 374 440 L 388 444 Z"></path>
+          <path d="M860 438 L 838 460 L 852 456 L 862 464 L 872 454 L 884 458 Z"></path>
+          <path d="M1120 432 L 1098 454 L 1112 450 L 1122 458 L 1132 448 L 1144 452 Z"></path>
+        </g>
+
+        <path
+          d="M0 610 C 180 570 360 618 540 596 C 720 574 880 622 1060 600 C 1220 580 1400 622 1600 588 L1600 720 L0 720 Z"
+          style="fill:var(--hill-2)"></path>
+
+        <g style="fill:var(--branch)" opacity="0.8">
+          <path d="M800 596 l -14 30 h 28 z"></path>
+          <path d="M800 610 l -18 36 h 36 z"></path>
+          <rect x="797" y="642" width="6" height="10"></rect>
+          <path d="M862 604 l -11 24 h 22 z"></path>
+          <path d="M862 616 l -14 28 h 28 z"></path>
+          <rect x="859" y="640" width="5" height="8"></rect>
+        </g>
+
+        <rect x="0" y="640" width="1600" height="80" fill="url(#wp-water)"></rect>
+        <rect x="0" y="612" width="1600" height="34" style="fill:var(--sky-3)" opacity="0.22"></rect>
+
+        <ellipse cx="1185" cy="668" rx="64" ry="42" fill="url(#wp-reflection)"></ellipse>
+        <g stroke="var(--moon)" stroke-width="2" opacity="0.18" stroke-linecap="round">
+          <path d="M1120 654 h130"></path>
+          <path d="M1140 672 h90"></path>
+          <path d="M1158 690 h54"></path>
+          <path d="M1172 706 h26"></path>
+        </g>
+
+        <g transform="translate(1150 578)" style="fill:var(--branch)">
+          <path d="M-26 12 Q 60 -8 146 12 L 146 30 Q 60 10 -26 30 Z"></path>
+          <path d="M-12 34 Q 60 20 132 34 L 132 44 Q 60 30 -12 44 Z"></path>
+          <rect x="10" y="44" width="14" height="86"></rect>
+          <rect x="112" y="44" width="14" height="86"></rect>
+          <rect x="2" y="58" width="136" height="10"></rect>
+        </g>
+        <g fill="none" stroke="var(--moon)" stroke-width="1.6" opacity="0.22">
+          <ellipse cx="1167" cy="712" rx="20" ry="3.6"></ellipse>
+          <ellipse cx="1269" cy="714" rx="16" ry="3"></ellipse>
+        </g>
+
+        <circle cx="330" cy="676" r="38" fill="url(#wp-warm-glow)"></circle>
+        <g transform="translate(300 664)">
+          <path d="M0 12 Q 30 26 60 12 L 52 20 Q 30 28 8 20 Z" style="fill:var(--branch)"></path>
+          <path d="M22 12 L 22 -2" stroke="var(--branch)" stroke-width="2"></path>
+          <circle cx="22" cy="-6" r="4.5" style="fill:var(--gold)"></circle>
+        </g>
+
+        <circle cx="470" cy="545" r="95" fill="url(#wp-moon-glow)" opacity="0.35"></circle>
+        <g transform="translate(470 720)" style="fill:var(--branch)">
+          <path d="M-26 -180 C -40 -150 -38 -110 -30 -70 C -26 -46 -22 -20 -18 0 L 18 0 C 22 -20 26 -46 30 -70 C 38 -110 40 -150 26 -180 Z" opacity="0.95"></path>
+          <circle cx="0" cy="-184" r="18"></circle>
+          <path d="M-10 -170 L 10 -170 L 12 -158 C 24 -152 30 -140 32 -126 L -32 -126 C -30 -140 -24 -152 -12 -158 Z"></path>
+          <path d="M-32 -126 C -44 -100 -50 -70 -54 -40 L 54 -40 C 50 -70 44 -100 32 -126 Z"></path>
+          <path d="M-54 -40 C -60 -28 -64 -14 -66 0 L 66 0 C 64 -14 60 -28 54 -40 Z" opacity="0.95"></path>
+          <path d="M-24 -186 C -34 -160 -32 -130 -26 -104" stroke="var(--branch)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <path d="M24 -186 C 34 -160 32 -130 26 -104" stroke="var(--branch)" stroke-width="7" fill="none" stroke-linecap="round"></path>
+          <path d="M20 -150 C 44 -146 56 -132 62 -112 C 48 -122 34 -126 24 -128 Z" opacity="0.9"></path>
+        </g>
+        <g transform="translate(534 720) scale(1.1)" style="fill:var(--branch)">
+          <path d="M-16 0 C -22 -16 -16 -30 0 -30 C 16 -30 22 -16 16 0 Z"></path>
+          <circle cx="0" cy="-38" r="12"></circle>
+          <path d="M-10 -46 L -14 -58 L -2 -50 Z"></path>
+          <path d="M10 -46 L 14 -58 L 2 -50 Z"></path>
+          <path d="M14 -6 C 30 -8 32 -28 24 -36" stroke="var(--branch)" stroke-width="6" fill="none" stroke-linecap="round"></path>
+        </g>
+
+        <g style="fill:none;stroke:var(--branch);stroke-linecap:round">
+          <path d="M-20 36 C 96 26 178 66 250 50" stroke-width="7"></path>
+          <path d="M58 48 C 88 86 118 96 158 112" stroke-width="3.4"></path>
+          <path d="M186 58 C 212 88 248 98 278 94" stroke-width="2.6"></path>
+          <path d="M120 100 C 142 130 170 138 200 140" stroke-width="2"></path>
+        </g>
+
+        {
+          blossoms.map((b) => (
+            <g transform={`translate(${b.x} ${b.y}) scale(${b.s})`} style="fill:var(--blossom)">
+              <circle cx="0" cy="-7" r="5.2"></circle>
+              <circle cx="6.6" cy="-2" r="5.2"></circle>
+              <circle cx="4" cy="6" r="5.2"></circle>
+              <circle cx="-4" cy="6" r="5.2"></circle>
+              <circle cx="-6.6" cy="-2" r="5.2"></circle>
+              <circle cx="0" cy="0" r="3" style="fill:var(--moon)"></circle>
+            </g>
+          ))
+        }
+
+        {
+          fireflies.map((fly) => (
+            <circle
+              class="wp-firefly"
+              cx={fly.x}
+              cy={fly.y}
+              r={fly.r}
+              style={`animation-delay:${fly.delay}`}
+            />
+          ))
+        }
+      </svg>
+    )
+  }
+
+  {
+    petals.map((petal) => (
+      <span
+        class="wallpaper__petal"
+        style={`left:${petal.left};animation-delay:${petal.delay};animation-duration:${petal.duration}`}
+      />
+    ))
+  }
+
+  <div class="wallpaper__shade"></div>
+</div>

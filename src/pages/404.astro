@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/url';
+---
+
+<BaseLayout title="404" description="Page not found.">
+  <div class="container error-page">
+    <p class="error-code">404</p>
+    <h1>Lost among the stars…</h1>
+    <p>The page you're looking for doesn't exist, or it flew away with a shooting star. Want to head home?</p>
+    <a class="btn" href={url('')}>← Back home</a>
+  </div>
+</BaseLayout>

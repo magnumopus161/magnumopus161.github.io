@@ -1,0 +1,101 @@
+---
+---
+
+<dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+  <div class="search-dialog__head">
+    <h2 id="search-title" class="visually-hidden">Search posts</h2>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="m20 20-3.4-3.4"></path>
+    </svg>
+    <input type="search" placeholder="Search posts, tags, topics…" autocomplete="off" data-search-input />
+    <button type="button" class="search-dialog__close" data-search-close aria-label="Close search">✕</button>
+  </div>
+  <p class="search-dialog__hint" data-search-hint>Type to search all posts.</p>
+  <ul class="search-results" data-search-results></ul>
+</dialog>
+
+<script>
+  interface SearchItem {
+    title: string;
+    description: string;
+    category: string;
+    url: string;
+  }
+
+  const dialog = document.getElementById('search-dialog') as HTMLDialogElement | null;
+  const input = dialog?.querySelector<HTMLInputElement>('[data-search-input]');
+  const results = dialog?.querySelector<HTMLUListElement>('[data-search-results]');
+  const hint = dialog?.querySelector<HTMLElement>('[data-search-hint]');
+
+  let items: SearchItem[] | null = null;
+  let loading = false;
+
+  const load = async () => {
+    if (items || loading) return;
+    loading = true;
+    try {
+      const response = await fetch(`${import.meta.env.BASE_URL}search.json`);
+      items = (await response.json()) as SearchItem[];
+    } catch (err) {
+      if (hint) hint.textContent = 'Could not load the search index.';
+      console.error(err);
+    } finally {
+      loading = false;
+    }
+  };
+
+  const render = () => {
+    if (!results || !hint) return;
+    results.innerHTML = '';
+    if (!items) return;
+
+    const query = (input?.value ?? '').trim().toLowerCase();
+    if (!query) {
+      hint.textContent = `${items.length} posts. Type to search.`;
+      return;
+    }
+
+    const matches = items
+      .filter((item) =>
+        [item.title, item.description, item.category].join(' ').toLowerCase().includes(query),
+      )
+      .slice(0, 8);
+
+    hint.textContent = matches.length > 0 ? `${matches.length} results` : 'No matching posts.';
+
+    matches.forEach((item) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = item.url;
+      a.className = 'search-result';
+
+      const title = document.createElement('span');
+      title.className = 'search-result__title';
+      title.textContent = item.title;
+
+      const meta = document.createElement('span');
+      meta.className = 'search-result__meta';
+      meta.textContent = item.category;
+
+      a.append(title, meta);
+      li.append(a);
+      results.append(li);
+    });
+  };
+
+  document.querySelectorAll('[data-search-open]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      dialog?.showModal();
+      await load();
+      if (hint && items) hint.textContent = `${items.length} posts. Type to search.`;
+      input?.focus();
+    });
+  });
+
+  input?.addEventListener('input', render);
+  dialog?.querySelector('[data-search-close]')?.addEventListener('click', () => dialog.close());
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+</script>

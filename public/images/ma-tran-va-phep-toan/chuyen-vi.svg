@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="t d" font-family="'Space Grotesk','Be Vietnam Pro','Segoe UI',Arial,sans-serif">
+<title id="t">Ô (i, j) của ma trận chuyển vị là ô (j, i) của ma trận gốc</title>
+<desc id="d">Chuyển vị đổi hàng thành cột. Ô a_ij ở hàng i cột j chuyển sang hàng j cột i. Hai ô đối xứng qua đường chéo chính đổi chỗ cho nhau, các ô trên đường chéo đứng yên.</desc>
+<defs><marker id="arG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="arB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker><marker id="arV" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7a5cff"/></marker><marker id="arM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect x="143.0" y="98.0" width="62.0" height="30.0" rx="4" fill="#7a5cff" fill-opacity="0.22"/>
+<rect x="79.0" y="132.0" width="62.0" height="30.0" rx="4" fill="#2563eb" fill-opacity="0.22"/>
+<rect x="79.0" y="98.0" width="62.0" height="30.0" rx="4" fill="#059669" fill-opacity="0.22"/>
+<rect x="143.0" y="132.0" width="62.0" height="30.0" rx="4" fill="#059669" fill-opacity="0.22"/>
+<rect x="207.0" y="166.0" width="62.0" height="30.0" rx="4" fill="#059669" fill-opacity="0.22"/>
+<path d="M76.0 96.0H72.0V198.0H76.0" stroke="#94a3b8" stroke-width="2.2" fill="none"/>
+<path d="M272.0 96.0H276.0V198.0H272.0" stroke="#94a3b8" stroke-width="2.2" fill="none"/>
+<text x="110.0" y="113.0" font-size="14" fill="#0f172a" text-anchor="middle" dominant-baseline="central"><tspan font-style="italic">a</tspan><tspan font-size="10.4" dy="3.6">11</tspan></text>
+<text x="174.0" y="113.0" font-size="14" fill="#7a5cff" text-anchor="middle" dominant-baseline="central"><tspan font-style="italic">a</tspan><tspan font-size="10.4" dy="3.6">12</tspan></text>
+<text x="238.0" y="113.0" font-size="14" fill="#0f172a" text-anchor="middle" dominant-baseline="central"><tspan font-style="italic">a</tspan><tspan font-size="10.4" dy="3.6">1n</tspan></text>
+<text x="110.0" y="147.0" font-size="14" fill="#2563eb" text-anchor="middle" dominant-baseline="central"><tspan font-style="italic">a</tspan><tspan font-size="10.4" dy="3.6">21</tspan></text>
+<text x="174.0" y="147.0" font-size="14" fill="#0f172a" text-anchor="middle" dominant-baseline="central"><tspan font-style="italic">a</tspan><tspan font-size="10.4" dy="3.6">22</tspan></text>
+<text x="238.0" y="147.0" font-size="14" fill="#0f172a" text-anchor="middle" dominant-baseline="central"><tspan font-style="italic">a</tspan><tspan font-size="10.4" dy="3.6">2n</tspan></text>
+<text x="110.0" y="181.0" font-size="14" fill="#0f172a" text-anchor="middle" dominant-baseline="central"><tspan font-style="italic">a</tspan><tspan font-size="10.4" dy="3.6">m1</tspan></text>
+<text x="174.0" y="181.0" font-size="14" fill="#0f172a" text-anchor="middle" dominant-baseline="central"><tspan font-style="italic">a</tspan><tspan font-size="10.4" dy="3.6">m2</tspan></text>
+<text x="238.0" y="181.0" font-size="14" fill="#0f172a" text-anchor="middle" dominant-baseline="central"><tspan font-style="italic">a</tspan><tspan font-size="10.4" dy="3.6">mn</tspan></text>
+<text x="174.0" y="74.0" font-size="15" fill="#475569" text-anchor="middle" dominant-baseline="central" font-weight="600"><tspan >A</tspan></text>
+<text x="174.0" y="220.0" font-size="13" fill="#7a5cff" text-anchor="middle" dominant-baseline="central" font-weight="600"><tspan >ô a_12 ở hàng i, cột j</tspan></text>
+<text x="174.0" y="242.0" font-size="13" fill="#2563eb" text-anchor="middle" dominant-baseline="central" font-weight="600"><tspan >ô a_21 ở hàng j, cột i</tspan></text>
+<rect x="483.0" y="98.0" width="62.0" height="30.0" rx="4" fill="#2563eb" fill-opacity="0.22"/>
+<rect x="419.0" y="132.0" width="62.0" height="30.0" rx="4" fill="#7a5cff" fill-opacity="0.22"/>
+<rect x="419.0" y="98.0" width="62.0" height="30.0" rx="4" fill="#059669" fill-opacity="0.22"/>
+<rect x="483.0" y="132.0" width="62.0" height="30.0" rx="4" fill="#059669" fill-opacity="0.22"/>
+<rect x="547.0" y="166.0" width="62.0" height="30.0" rx="4" fill="#059669" fill-opacity="0.22"/>
+<path d="M416.0 96.0H412.0V198.0H416.0" stroke="#94a3b8" stroke-width="2.2" fill="none"/>
+<path d="M612.0 96.0H616.0V198.0H612.0" stroke="#94a3b8" stroke-width="2.2" fill="none"/>
+<text x="450.0" y="113.0" font-size="14" fill="#0f172a" text-anchor="middle" dominant-baseline="central"><tspan font-style="italic">a</tspan><tspan font-size="10.4" dy="3.6">11</tspan></text>
+<text x="514.0" y="113.0" font-size="14" fill="#2563eb" text-anchor="middle" dominant-baseline="central"><tspan font-style="italic">a</tspan><tspan font-size="10.4" dy="3.6">21</tspan></text>
+<text x="578.0" y="113.0" font-size="14" fill="#0f172a" text-anchor="middle" dominant-baseline="central"><tspan font-style="italic">a</tspan><tspan font-size="10.4" dy="3.6">m1</tspan></text>
+<text x="450.0" y="147.0" font-size="14" fill="#7a5cff" text-anchor="middle" dominant-baseline="central"><tspan font-style="italic">a</tspan><tspan font-size="10.4" dy="3.6">12</tspan></text>
+<text x="514.0" y="147.0" font-size="14" fill="#0f172a" text-anchor="middle" dominant-baseline="central"><tspan font-style="italic">a</tspan><tspan font-size="10.4" dy="3.6">22</tspan></text>
+<text x="578.0" y="147.0" font-size="14" fill="#0f172a" text-anchor="middle" dominant-baseline="central"><tspan font-style="italic">a</tspan><tspan font-size="10.4" dy="3.6">m2</tspan></text>
+<text x="450.0" y="181.0" font-size="14" fill="#0f172a" text-anchor="middle" dominant-baseline="central"><tspan font-style="italic">a</tspan><tspan font-size="10.4" dy="3.6">1n</tspan></text>
+<text x="514.0" y="181.0" font-size="14" fill="#0f172a" text-anchor="middle" dominant-baseline="central"><tspan font-style="italic">a</tspan><tspan font-size="10.4" dy="3.6">2n</tspan></text>
+<text x="578.0" y="181.0" font-size="14" fill="#0f172a" text-anchor="middle" dominant-baseline="central"><tspan font-style="italic">a</tspan><tspan font-size="10.4" dy="3.6">mn</tspan></text>
+<text x="514.0" y="74.0" font-size="15" fill="#475569" text-anchor="middle" dominant-baseline="central" font-weight="600"><tspan font-style="italic">A</tspan><tspan font-size="11.1" dy="-5.7">T</tspan></text>
+<text x="514.0" y="220.0" font-size="13" fill="#2563eb" text-anchor="middle" dominant-baseline="central" font-weight="600"><tspan >ô a_21 ở hàng i, cột j</tspan></text>
+<text x="514.0" y="242.0" font-size="13" fill="#7a5cff" text-anchor="middle" dominant-baseline="central" font-weight="600"><tspan >ô a_12 ở hàng j, cột i</tspan></text>
+<text x="344.0" y="129.0" font-size="14" fill="#475569" text-anchor="middle" dominant-baseline="central"><tspan >đổi hàng thành cột</tspan></text>
+<line x1="318.0" y1="151.0" x2="378.0" y2="151.0" stroke="#475569" stroke-width="1.8" marker-end="url(#arM)"/>
+<text x="450.0" y="274.0" font-size="14" fill="#475569" text-anchor="middle" dominant-baseline="central"><tspan >Hai ô a_12 và a_21 đổi chỗ cho nhau; ba ô trên đường chéo đứng yên</tspan></text>
+</svg>

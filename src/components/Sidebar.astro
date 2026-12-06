@@ -1,0 +1,65 @@
+---
+import ProfileCard from './ProfileCard.astro';
+import SidebarWidgets from './SidebarWidgets.astro';
+import { ANNOUNCEMENT } from '../config/site';
+import { getPosts, slugify } from '../lib/posts';
+import { url } from '../lib/url';
+
+interface Props {
+  variant?: 'full' | 'profile';
+}
+
+const { variant = 'full' } = Astro.props;
+
+const posts = await getPosts();
+const tagCounts = new Map<string, number>();
+for (const post of posts) {
+  for (const tag of post.data.tags) {
+    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+  }
+}
+const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+---
+
+<aside class="sidebar" aria-label="Blog information">
+  <ProfileCard />
+
+  <section class="side-card announcement" data-announcement aria-labelledby="announcement-title">
+    <h2 class="side-card__title" id="announcement-title">{ANNOUNCEMENT.title}</h2>
+    <p class="announcement__body">{ANNOUNCEMENT.body}</p>
+    <div class="announcement__actions">
+      <a class="announcement__link" href={url(ANNOUNCEMENT.href)}>{ANNOUNCEMENT.linkLabel}</a>
+      <button class="announcement__close" type="button" data-announcement-close aria-label="Dismiss announcement">✕</button>
+    </div>
+  </section>
+
+  {variant === 'profile' && tags.length > 0 && (
+    <section class="side-card" aria-labelledby="tags-title">
+      <h2 class="side-card__title" id="tags-title">Tags</h2>
+      <div class="tag-cloud">
+        {tags.map(([name, count]) => (
+          <a class="tag-cloud__item" href={`${url('archive')}?tag=${slugify(name)}`}>
+            {name}
+            <span class="tag-cloud__count">{count}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {variant === 'full' && <SidebarWidgets />}
+</aside>
+
+<script>
+  const announcement = document.querySelector<HTMLElement>('[data-announcement]');
+  const closeBtn = announcement?.querySelector<HTMLButtonElement>('[data-announcement-close]');
+
+  if (announcement && sessionStorage.getItem('magnusopus-announcement') === 'closed') {
+    announcement.hidden = true;
+  }
+
+  closeBtn?.addEventListener('click', () => {
+    if (announcement) announcement.hidden = true;
+    sessionStorage.setItem('magnusopus-announcement', 'closed');
+  });
+</script>

@@ -1,0 +1,107 @@
+/* ── MagnusOpus design tokens ────────────────────────────────── */
+:root {
+  color-scheme: light;
+
+  /* Accent rotates around --hue; editable from the display settings panel */
+  --hue: 240;
+  --primary: oklch(0.7 0.14 var(--hue));
+  --accent: var(--primary);
+  --accent-strong: oklch(0.55 0.12 var(--hue));
+  --accent-soft: oklch(0.95 0.025 var(--hue));
+  --accent-2: oklch(0.7 0.14 calc(var(--hue) + 60));
+  --accent-3: oklch(0.7 0.12 calc(var(--hue) + 130));
+  --gold: #f0c05a;
+
+  /* Surfaces */
+  --bg: oklch(0.95 0.01 var(--hue));
+  --bg-soft: oklch(0.97 0.012 var(--hue));
+  --surface: #ffffff;
+  --surface-2: oklch(0.97 0.012 var(--hue));
+  --surface-3: oklch(0.94 0.02 var(--hue));
+  --text: oklch(0.25 0.02 var(--hue));
+  --text-muted: oklch(0.5 0.02 var(--hue));
+  --border: rgb(0 0 0 / 0.08);
+  --border-strong: rgb(0 0 0 / 0.14);
+  --glass: #ffffff;
+  --glass-strong: #ffffff;
+  --glass-border: rgb(255 255 255 / 0.6);
+  --panel: rgb(255 255 255 / 0.8);
+  --shadow: 0 1px 3px rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  /* Starry wallpaper */
+  --sky-1: #b9c8f2;
+  --sky-2: #d9cdf5;
+  --sky-3: #f6d7e6;
+  --sky-4: #ffe7d6;
+  --moon: #fff6e3;
+  --cloud: #ffffff;
+  --hill-1: #c7cdf0;
+  --hill-2: #a8aade;
+  --hill-3: #7f7cbd;
+  --branch: #6f5a86;
+  --blossom: #ffb7cf;
+  --banner-ink: #ffffff;
+  --banner-ink-soft: rgb(255 255 255 / 0.9);
+
+  /* Radii & rhythm */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-full: 999px;
+
+  --font-display: 'Zen Maru Gothic', 'Quicksand', 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-body: 'Zen Maru Gothic', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --container: 1240px;
+  --header-h: 72px;
+  --banner-h: 520px;
+}
+
+html.wide {
+  --container: 1500px;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --bg: oklch(0.16 0.014 var(--hue));
+  --bg-soft: oklch(0.19 0.015 var(--hue));
+  --surface: oklch(0.23 0.015 var(--hue));
+  --surface-2: oklch(0.27 0.02 var(--hue));
+  --surface-3: oklch(0.33 0.035 var(--hue));
+  --text: oklch(0.93 0.008 var(--hue));
+  --text-muted: rgb(255 255 255 / 0.6);
+  --border: rgb(255 255 255 / 0.08);
+  --border-strong: rgb(255 255 255 / 0.16);
+  --glass: oklch(0.23 0.015 var(--hue));
+  --glass-strong: oklch(0.23 0.015 var(--hue));
+  --glass-border: rgb(255 255 255 / 0.06);
+  --panel: rgb(23 23 23 / 0.8);
+  --shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4);
+
+  --primary: oklch(0.75 0.14 var(--hue));
+  --accent: var(--primary);
+  --accent-strong: oklch(0.75 0.1 var(--hue));
+  --accent-soft: oklch(0.33 0.035 var(--hue));
+  --accent-2: oklch(0.78 0.13 calc(var(--hue) + 60));
+  --accent-3: oklch(0.78 0.11 calc(var(--hue) + 130));
+
+  --sky-1: #14112b;
+  --sky-2: #241c46;
+  --sky-3: #3a2a58;
+  --sky-4: #4a3159;
+  --cloud: #5a4b7e;
+  --hill-1: #221b3e;
+  --hill-2: #191432;
+  --hill-3: #100d22;
+  --branch: #241d3b;
+  --blossom: #f48fb1;
+  --banner-ink: #ffffff;
+  --banner-ink-soft: rgb(255 255 255 / 0.85);
+}

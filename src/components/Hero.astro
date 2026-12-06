@@ -1,0 +1,77 @@
+---
+import { SITE } from '../config/site';
+
+const stars = Array.from({ length: 26 }, (_, i) => ({
+  x: Math.round(((i * 137.5) % 1160) + 20),
+  y: Math.round(((i * 71.3) % 150) + 18),
+  r: i % 4 === 0 ? 2.2 : 1.2,
+  delay: ((i % 7) * 0.45).toFixed(2),
+  duration: (2.8 + (i % 5) * 0.5).toFixed(2),
+}));
+
+const petals = [
+  { left: '12%', delay: '-2s', duration: '15s' },
+  { left: '32%', delay: '-7s', duration: '12s' },
+  { left: '56%', delay: '-4s', duration: '17s' },
+  { left: '74%', delay: '-10s', duration: '14s' },
+  { left: '90%', delay: '-1s', duration: '11s' },
+];
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <svg class="hero__sky" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="hero-sky" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" style="stop-color:var(--hero-1)"></stop>
+        <stop offset="0.55" style="stop-color:var(--hero-2)"></stop>
+        <stop offset="1" style="stop-color:var(--hero-3)"></stop>
+      </linearGradient>
+      <radialGradient id="hero-moon-glow">
+        <stop offset="0" style="stop-color:var(--hero-moon);stop-opacity:0.9"></stop>
+        <stop offset="1" style="stop-color:var(--hero-moon);stop-opacity:0"></stop>
+      </radialGradient>
+    </defs>
+
+    <rect width="1200" height="260" fill="url(#hero-sky)"></rect>
+
+    {
+      stars.map((star) => (
+        <circle
+          class="star"
+          cx={star.x}
+          cy={star.y}
+          r={star.r}
+          style={`animation-delay:${star.delay}s;animation-duration:${star.duration}s`}
+        />
+      ))
+    }
+
+    <circle cx="965" cy="78" r="92" fill="url(#hero-moon-glow)"></circle>
+    <circle cx="965" cy="78" r="30" style="fill:var(--hero-moon)"></circle>
+    <circle cx="952" cy="70" r="6" style="fill:var(--hero-2);opacity:0.25"></circle>
+    <circle cx="975" cy="88" r="4" style="fill:var(--hero-2);opacity:0.2"></circle>
+
+    <path
+      d="M0 235 C 180 195, 320 250, 520 225 C 700 205, 840 250, 1000 220 C 1100 205, 1160 220, 1200 215 L1200 260 L0 260 Z"
+      style="fill:var(--hero-hill);opacity:0.55"></path>
+    <path
+      d="M0 250 C 220 220, 420 265, 640 245 C 820 230, 980 262, 1200 238 L1200 260 L0 260 Z"
+      style="fill:var(--hero-hill-2);opacity:0.6"></path>
+  </svg>
+
+  {
+    petals.map((petal) => (
+      <span
+        class="petal"
+        style={`left:${petal.left};animation-delay:${petal.delay};animation-duration:${petal.duration}`}
+        aria-hidden="true"
+      />
+    ))
+  }
+
+  <div class="hero__content">
+    <p class="hero__eyebrow">✦ {SITE.tagline}</p>
+    <h1 id="hero-title">{SITE.title}</h1>
+    <p class="hero__desc">{SITE.description}</p>
+  </div>
+</section>

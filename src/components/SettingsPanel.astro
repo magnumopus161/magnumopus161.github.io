@@ -1,0 +1,126 @@
+---
+import { DEFAULT_HUE } from '../config/site';
+---
+
+<details class="header-settings" id="display-settings">
+  <summary class="icon-btn" aria-label="Display settings" title="Display settings">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path>
+      <circle cx="16" cy="7" r="2.4"></circle>
+      <circle cx="8" cy="17" r="2.4"></circle>
+    </svg>
+  </summary>
+
+  <div class="settings-popover" role="group" aria-label="Display settings">
+    <div class="settings-group">
+      <label class="settings-label" for="hue-range">Theme color</label>
+      <div class="settings-hue">
+        <input id="hue-range" type="range" min="0" max="360" step="1" value={DEFAULT_HUE} />
+        <output class="settings-hue__value" for="hue-range" data-hue-value>{DEFAULT_HUE}</output>
+      </div>
+    </div>
+
+    <fieldset class="settings-group">
+      <legend class="settings-label">Wallpaper</legend>
+      <div class="segmented">
+        <button type="button" data-wallpaper="full" aria-pressed="false">Fullscreen</button>
+        <button type="button" data-wallpaper="banner" aria-pressed="true">Banner</button>
+        <button type="button" data-wallpaper="off" aria-pressed="false">Hide</button>
+      </div>
+    </fieldset>
+
+    <fieldset class="settings-group">
+      <legend class="settings-label">List layout</legend>
+      <div class="segmented">
+        <button type="button" data-layout="list" aria-pressed="true">List</button>
+        <button type="button" data-layout="grid" aria-pressed="false">Grid</button>
+      </div>
+    </fieldset>
+
+    <label class="settings-toggle">
+      <span>
+        Wide layout
+        <small>Widens content on large screens</small>
+      </span>
+      <input type="checkbox" id="wide-toggle" role="switch" />
+    </label>
+  </div>
+</details>
+
+<script>
+  import { DEFAULT_HUE } from '../config/site';
+
+  const root = document.documentElement;
+  const KEY = 'magnusopus-settings';
+  const details = document.getElementById('display-settings') as HTMLDetailsElement | null;
+
+  const state = {
+    hue: Number(root.style.getPropertyValue('--hue')) || DEFAULT_HUE,
+    wallpaper: root.dataset.wallpaper ?? 'full',
+    layout: root.dataset.layout ?? 'list',
+    wide: root.classList.contains('wide'),
+  };
+
+  const persist = () => localStorage.setItem(KEY, JSON.stringify(state));
+
+  const hueInput = document.getElementById('hue-range') as HTMLInputElement | null;
+  const hueValue = document.querySelector<HTMLElement>('[data-hue-value]');
+
+  if (hueInput) {
+    hueInput.value = String(state.hue);
+    hueInput.addEventListener('input', () => {
+      state.hue = Number(hueInput.value);
+      root.style.setProperty('--hue', String(state.hue));
+      if (hueValue) hueValue.textContent = String(state.hue);
+      persist();
+    });
+  }
+
+  const syncButtons = () => {
+    document.querySelectorAll<HTMLButtonElement>('[data-wallpaper]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.wallpaper === state.wallpaper));
+    });
+    document.querySelectorAll<HTMLButtonElement>('[data-layout]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.layout === state.layout));
+    });
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-wallpaper]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.wallpaper = btn.dataset.wallpaper ?? 'full';
+      root.dataset.wallpaper = state.wallpaper;
+      syncButtons();
+      persist();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-layout]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.layout = btn.dataset.layout ?? 'list';
+      root.dataset.layout = state.layout;
+      syncButtons();
+      persist();
+    });
+  });
+
+  const wideToggle = document.getElementById('wide-toggle') as HTMLInputElement | null;
+  if (wideToggle) {
+    wideToggle.checked = state.wide;
+    wideToggle.addEventListener('change', () => {
+      state.wide = wideToggle.checked;
+      root.classList.toggle('wide', state.wide);
+      persist();
+    });
+  }
+
+  syncButtons();
+
+  if (details) {
+    document.addEventListener('click', (event) => {
+      if (details.open && !details.contains(event.target as Node)) details.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') details.open = false;
+    });
+  }
+</script>

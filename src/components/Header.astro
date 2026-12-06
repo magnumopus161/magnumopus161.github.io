@@ -1,0 +1,181 @@
+---
+import { NAV, SITE } from '../config/site';
+import SettingsPanel from './SettingsPanel.astro';
+import SearchDialog from './SearchDialog.astro';
+import { url } from '../lib/url';
+
+const base = import.meta.env.BASE_URL;
+const path = Astro.url.pathname.slice(Math.max(0, base.length - 1)) || '/';
+
+const isActive = (href = ''): boolean => {
+  if (href === '/') return path === '/';
+  if (href === '/archive') return path.startsWith('/archive') || path.startsWith('/posts');
+  return path.startsWith(href);
+};
+
+const linkHref = (href: string, external = false) => (external ? href : url(href));
+---
+
+<header class="site-header">
+  <div class="container header-bar">
+    <a class="brand" href={url('')}>
+      <span class="brand__star" aria-hidden="true">✦</span>
+      <span class="brand__text">{SITE.title}<span class="brand__dot">.</span></span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      {
+        NAV.map((item) =>
+          item.children ? (
+            <details class="nav-group">
+              <summary class="nav-link">
+                {item.label}
+                <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </summary>
+              <div class="nav-dropdown">
+                {item.children.map((child) => (
+                  <a
+                    class="nav-dropdown__link"
+                    href={linkHref(child.href, child.external)}
+                    target={child.external ? '_blank' : undefined}
+                    rel={child.external ? 'noopener noreferrer' : undefined}
+                  >
+                    {child.label}
+                  </a>
+                ))}
+              </div>
+            </details>
+          ) : (
+            <a
+              class="nav-link"
+              href={linkHref(item.href ?? '/', item.external)}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ),
+        )
+      }
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-search-open aria-label="Search" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.4-3.4"></path>
+        </svg>
+      </button>
+
+      <SettingsPanel />
+
+      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle light/dark theme" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+      </button>
+
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav class="container mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+    {
+      NAV.map((item) =>
+        item.children ? (
+          <div class="mobile-nav__group">
+            <p class="mobile-nav__label">{item.label}</p>
+            {item.children.map((child) => (
+              <a
+                class="mobile-nav__link"
+                href={linkHref(child.href, child.external)}
+                target={child.external ? '_blank' : undefined}
+                rel={child.external ? 'noopener noreferrer' : undefined}
+              >
+                {child.label}
+              </a>
+            ))}
+          </div>
+        ) : (
+          <a class="mobile-nav__link" href={linkHref(item.href ?? '/', item.external)}>
+            {item.label}
+          </a>
+        ),
+      )
+    }
+  </nav>
+</header>
+
+<SearchDialog />
+
+<script>
+  const siteHeader = document.querySelector<HTMLElement>('.site-header');
+  const syncHeaderState = () => {
+    siteHeader?.classList.toggle('is-scrolled', window.scrollY > 24);
+  };
+  window.addEventListener('scroll', syncHeaderState, { passive: true });
+  syncHeaderState();
+
+  const root = document.documentElement;
+  const toggles = document.querySelectorAll<HTMLButtonElement>('.theme-toggle');
+
+  const syncThemeButtons = () => {
+    const dark = root.classList.contains('dark');
+    toggles.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(dark));
+      btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    });
+  };
+
+  toggles.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const dark = root.classList.toggle('dark');
+      localStorage.setItem('magnusopus-theme', dark ? 'dark' : 'light');
+      syncThemeButtons();
+      document.dispatchEvent(new CustomEvent('theme-change', { detail: { dark } }));
+    });
+  });
+  syncThemeButtons();
+
+  const menuBtn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const mobileNav = document.getElementById('mobile-nav');
+
+  menuBtn?.addEventListener('click', () => {
+    const willOpen = mobileNav?.hasAttribute('hidden') ?? false;
+    if (willOpen) {
+      mobileNav?.removeAttribute('hidden');
+    } else {
+      mobileNav?.setAttribute('hidden', '');
+    }
+    menuBtn.setAttribute('aria-expanded', String(willOpen));
+    menuBtn.setAttribute('aria-label', willOpen ? 'Close menu' : 'Open menu');
+  });
+
+  const groups = [...document.querySelectorAll<HTMLDetailsElement>('.nav-group')];
+  groups.forEach((group) => {
+    group.addEventListener('toggle', () => {
+      if (!group.open) return;
+      groups.forEach((other) => {
+        if (other !== group) other.open = false;
+      });
+    });
+  });
+  document.addEventListener('click', (event) => {
+    const target = event.target as Node;
+    groups.forEach((group) => {
+      if (group.open && !group.contains(target)) group.open = false;
+    });
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') groups.forEach((group) => (group.open = false));
+  });
+</script>

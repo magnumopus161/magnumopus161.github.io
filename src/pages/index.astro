@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Banner from '../components/Banner.astro';
+import PostCard from '../components/PostCard.astro';
+import PostListPanel from '../components/PostListPanel.astro';
+import Sidebar from '../components/Sidebar.astro';
+import SidebarWidgets from '../components/SidebarWidgets.astro';
+import { getPosts, slugify } from '../lib/posts';
+import { url } from '../lib/url';
+
+const posts = await getPosts();
+
+const categoryCounts = new Map<string, number>();
+for (const post of posts) {
+  categoryCounts.set(post.data.category, (categoryCounts.get(post.data.category) ?? 0) + 1);
+}
+const categories = [...categoryCounts.entries()].sort((a, b) => b[1] - a[1]);
+---
+
+<BaseLayout withBanner>
+  <Banner />
+
+  <div class="container home-grid">
+    <Sidebar variant="profile" />
+
+    <section class="main-column" aria-labelledby="latest-posts">
+      <h2 class="visually-hidden" id="latest-posts">Posts</h2>
+      <nav class="category-bar" aria-label="Post categories">
+        <a class="category-pill is-active" href={url('')} aria-current="page">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6 2.8 12h2.5v8a1 1 0 0 0 1 1h4.4v-6h2.6v6h4.4a1 1 0 0 0 1-1v-8h2.5z"></path></svg>
+          Archive
+          <span class="category-pill__count">{posts.length}</span>
+        </a>
+        {
+          categories.map(([name, count]) => (
+            <a class="category-pill" href={`${url('archive')}?category=${slugify(name)}`}>
+              {name}
+              <span class="category-pill__count">{count}</span>
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="post-list">
+        {posts.map((post) => <PostCard post={post} />)}
+      </div>
+    </section>
+
+    <aside class="toc-column" aria-label="Blog statistics and post list">
+      <SidebarWidgets />
+      <PostListPanel posts={posts} />
+    </aside>
+  </div>
+</BaseLayout>

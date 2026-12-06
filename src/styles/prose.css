@@ -1,0 +1,278 @@
+/* ── Nội dung bài viết ─────────────────────────────────────── */
+.prose {
+  max-width: 72ch;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  color: var(--text);
+}
+
+.prose > * + * {
+  margin-top: 1.15em;
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  position: relative;
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.prose h2 {
+  margin-top: 2.2em;
+  padding-bottom: 0.4em;
+  font-size: 1.45rem;
+  border-bottom: 1px dashed var(--border);
+}
+
+.prose h2::before {
+  content: '✿';
+  margin-right: 0.5rem;
+  font-size: 0.9em;
+  color: var(--accent);
+}
+
+.prose h3 {
+  margin-top: 1.8em;
+  font-size: 1.18rem;
+}
+
+.prose h3::before {
+  content: '✦';
+  margin-right: 0.45rem;
+  font-size: 0.8em;
+  color: var(--accent-2);
+}
+
+.prose h4 {
+  margin-top: 1.5em;
+  font-size: 1.02rem;
+}
+
+.heading-anchor {
+  margin-left: 0.4rem;
+  color: var(--accent-2);
+  font-weight: 500;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.heading-anchor:focus-visible {
+  opacity: 0.8;
+}
+
+.prose p {
+  margin-block: 1.05em;
+}
+
+.prose a {
+  color: var(--accent-strong);
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.prose a:hover {
+  color: var(--accent);
+}
+
+.prose strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.5em;
+}
+
+.prose li {
+  margin-block: 0.3em;
+}
+
+.prose li::marker {
+  color: var(--accent);
+}
+
+.prose li > ul,
+.prose li > ol {
+  margin-top: 0.35em;
+}
+
+.prose blockquote {
+  margin-block: 1.4em;
+  padding: 0.8em 1.1em;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+
+.prose blockquote p {
+  margin: 0;
+}
+
+.prose blockquote p + p {
+  margin-top: 0.6em;
+}
+
+.prose hr {
+  height: auto;
+  margin-block: 2.2em;
+  border: 0;
+  text-align: center;
+  line-height: 1;
+}
+
+.prose hr::after {
+  content: '✦ ✦ ✦';
+  font-size: 0.8rem;
+  letter-spacing: 0.6em;
+  color: var(--accent-2);
+  opacity: 0.7;
+}
+
+.prose img {
+  margin-inline: auto;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+}
+
+.prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.prose th,
+.prose td {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.prose thead th {
+  background: var(--surface-2);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.prose tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--surface-2) 55%, transparent);
+}
+
+.prose kbd {
+  padding: 0.1em 0.45em;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+}
+
+.prose :not(pre) > code {
+  padding: 0.15em 0.4em;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent-strong);
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  overflow-wrap: anywhere;
+}
+
+.prose .katex {
+  font-size: 1.04em;
+}
+
+.prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.4em 0;
+}
+
+/* ── Khối code (Shiki) ─────────────────────────────────────── */
+.prose pre {
+  position: relative;
+  margin-block: 1.4em;
+  padding: 2.5rem 1.25rem 1.1rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.prose pre code {
+  font-family: inherit;
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.prose pre[data-lang]::before {
+  content: attr(data-lang);
+  position: absolute;
+  top: 0.7rem;
+  left: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.55rem;
+  padding: 0.22rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.copy-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Dual theme Shiki: Astro nhúng cả hai bảng màu vào CSS variables */
+html.dark .astro-code,
+html.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+/* ── Mermaid ──────────────────────────────────────────────── */
+.prose .mermaid {
+  display: flex;
+  justify-content: center;
+  margin-block: 1.4em;
+  padding: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.prose .mermaid svg {
+  max-width: 100%;
+  height: auto;
+}

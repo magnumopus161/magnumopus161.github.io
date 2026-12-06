@@ -1,0 +1,32 @@
+---
+import Avatar from './Avatar.astro';
+import SocialIcon from './SocialIcon.astro';
+import { SITE, SOCIALS } from '../config/site';
+import { url } from '../lib/url';
+
+const socialHref = (href: string) => (href.startsWith('http') || href.startsWith('mailto:') ? href : url(href));
+---
+
+<section class="side-card profile-card" aria-labelledby="profile-name">
+  <a class="profile-card__cover" href={url('about')} aria-label="About page">
+    <Avatar size={248} label="Hoshi's avatar" />
+  </a>
+  <h2 class="profile-card__name" id="profile-name">{SITE.author}</h2>
+  <p class="profile-card__quote">{SITE.quote}</p>
+  <div class="socials">
+    {
+      SOCIALS.map((social) => (
+        <a
+          class="social-link"
+          href={socialHref(social.href)}
+          aria-label={social.label}
+          title={social.label}
+          target={social.href.startsWith('http') ? '_blank' : undefined}
+          rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+        >
+          <SocialIcon name={social.icon} />
+        </a>
+      ))
+    }
+  </div>
+</section>

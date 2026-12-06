@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { getPosts, slugify } from '../lib/posts';
+
+const posts = await getPosts();
+const categories = [...new Set(posts.map((post) => post.data.category))];
+const years = [...new Set(posts.map((post) => post.data.date.getFullYear()))].sort((a, b) => b - a);
+---
+
+<BaseLayout
+  title="Posts"
+  description="All posts on MagnusOpus - code, math and random notes."
+>
+  <div class="container page-simple">
+    <div class="card page-panel">
+      <h1>Archive</h1>
+      <p class="lead">{posts.length} posts · filter by category or tag.</p>
+    </div>
+
+    <div class="archive-toolbar card" data-archive-toolbar>
+      <button type="button" class="filter-chip is-active" data-filter-type="all">All</button>
+      {
+        categories.map((category) => (
+          <button type="button" class="filter-chip" data-filter-type="category" data-filter-value={slugify(category)}>
+            {category}
+          </button>
+        ))
+      }
+    </div>
+
+    {
+      years.map((year) => (
+        <section class="archive-year" aria-labelledby={`year-${year}`}>
+          <h2 id={`year-${year}`}>
+            {year}
+            <span class="archive-year__count">
+              {posts.filter((post) => post.data.date.getFullYear() === year).length} posts
+            </span>
+          </h2>
+          <div class="archive-list">
+            {posts
+              .filter((post) => post.data.date.getFullYear() === year)
+              .map((post) => (
+                <div
+                  class="archive-item"
+                  data-category={slugify(post.data.category)}
+                  data-tags={post.data.tags.map((tag) => slugify(tag)).join(' ')}
+                >
+                  <PostCard post={post} />
+                </div>
+              ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <script>
+    const items = [...document.querySelectorAll<HTMLElement>('.archive-item')];
+    const chips = [...document.querySelectorAll<HTMLButtonElement>('.filter-chip')];
+
+    const applyFilter = (type: string, value: string) => {
+      chips.forEach((chip) => {
+        const matches = (chip.dataset.filterType ?? 'all') === type && (chip.dataset.filterValue ?? '') === value;
+        chip.classList.toggle('is-active', matches);
+      });
+
+      items.forEach((item) => {
+        const visible =
+          type === 'all' ||
+          (type === 'category' && item.dataset.category === value) ||
+          (type === 'tag' && (item.dataset.tags ?? '').split(' ').includes(value));
+        item.hidden = !visible;
+      });
+
+      document.querySelectorAll<HTMLElement>('.archive-year').forEach((section) => {
+        const anyVisible = [...section.querySelectorAll<HTMLElement>('.archive-item')].some((item) => !item.hidden);
+        section.hidden = !anyVisible;
+      });
+
+      const next = new URL(window.location.href);
+      next.searchParams.delete('category');
+      next.searchParams.delete('tag');
+      if (type === 'category' || type === 'tag') {
+        next.searchParams.set(type, value);
+      }
+      history.replaceState(null, '', next);
+    };
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => applyFilter(chip.dataset.filterType ?? 'all', chip.dataset.filterValue ?? ''));
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const initialCategory = params.get('category');
+    const initialTag = params.get('tag');
+    if (initialCategory) applyFilter('category', initialCategory);
+    else if (initialTag) applyFilter('tag', initialTag);
+  </script>
+</BaseLayout>

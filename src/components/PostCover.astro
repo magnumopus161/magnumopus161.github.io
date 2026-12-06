@@ -1,0 +1,101 @@
+---
+interface Props {
+  seed: string;
+  label?: string;
+}
+
+const { seed, label } = Astro.props;
+
+const hash = [...seed].reduce((acc, char) => (acc * 31 + char.charCodeAt(0)) >>> 0, 7);
+const uid = hash.toString(36);
+
+const palettes = [
+  ['#ffd9e8', '#c4a8f5', '#8fd8c8'],
+  ['#ffe8c9', '#f7a8c4', '#b5a8f5'],
+  ['#d9f2ff', '#b8c8ff', '#f5b8e0'],
+  ['#e8ffe4', '#a8e6d8', '#c9b8f5'],
+  ['#fde2f3', '#f5b8c8', '#a8c8f5'],
+];
+
+const palette = palettes[hash % palettes.length] ?? palettes[0]!;
+const [c1, c2, c3] = palette;
+const motif = ['moon', 'stars', 'sakura', 'wave'][(hash >> 4) % 4];
+const gid = `pc-g-${uid}`;
+const mid = `pc-m-${uid}`;
+---
+
+<svg class="post-cover" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label={label ?? 'Decorative cover art'}>
+  <defs>
+    <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color={c1}></stop>
+      <stop offset="0.55" stop-color={c2}></stop>
+      <stop offset="1" stop-color={c3}></stop>
+    </linearGradient>
+    <mask id={mid}>
+      <rect width="320" height="180" fill="#fff"></rect>
+      <circle cx="250" cy="54" r="30" fill="#000"></circle>
+    </mask>
+  </defs>
+
+  <rect width="320" height="180" fill={`url(#${gid})`}></rect>
+
+  <circle cx="42" cy="34" r="1.8" fill="#fff" opacity="0.9"></circle>
+  <circle cx="280" cy="132" r="1.5" fill="#fff" opacity="0.8"></circle>
+  <circle cx="120" cy="22" r="1.3" fill="#fff" opacity="0.7"></circle>
+
+  {
+    motif === 'moon' && (
+      <g>
+        <circle cx="236" cy="64" r="34" fill="#fff6e3" opacity="0.9" mask={`url(#${mid})`} />
+        <path d="M0 150 C 70 128 120 168 200 148 S 290 138 320 150 L320 180 L0 180 Z" fill="#fff" opacity="0.22" />
+        <path d="M0 164 C 90 150 160 178 240 162 S 300 158 320 164 L320 180 L0 180 Z" fill="#fff" opacity="0.18" />
+      </g>
+    )
+  }
+
+  {
+    motif === 'stars' && (
+      <g stroke="#fff" stroke-opacity="0.5" stroke-width="1" fill="none">
+        <path d="M60 120 L120 70 L190 100 L250 46" />
+        <circle cx="60" cy="120" r="3.4" fill="#fff" stroke="none" />
+        <circle cx="120" cy="70" r="2.6" fill="#fff" stroke="none" />
+        <circle cx="190" cy="100" r="2.2" fill="#fff" stroke="none" />
+        <circle cx="250" cy="46" r="3.8" fill="#fff" stroke="none" />
+        <path d="M236 136 l3 6 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1z" fill="#fff" opacity="0.8" stroke="none" />
+      </g>
+    )
+  }
+
+  {
+    motif === 'sakura' && (
+      <g>
+        <path d="M20 150 C 90 130 150 110 210 60" stroke="#fff" stroke-opacity="0.45" stroke-width="2.4" fill="none" stroke-linecap="round" />
+        {[
+          { x: 70, y: 128, s: 1.2 },
+          { x: 140, y: 100, s: 0.9 },
+          { x: 196, y: 66, s: 1.1 },
+        ].map((b) => (
+          <g transform={`translate(${b.x} ${b.y}) scale(${b.s})`} fill="#fff" opacity="0.75">
+            <circle cx="0" cy="-9" r="6"></circle>
+            <circle cx="8.6" cy="-3" r="6"></circle>
+            <circle cx="5.3" cy="8" r="6"></circle>
+            <circle cx="-5.3" cy="8" r="6"></circle>
+            <circle cx="-8.6" cy="-3" r="6"></circle>
+            <circle cx="0" cy="0" r="3.2" fill={c2}></circle>
+          </g>
+        ))}
+      </g>
+    )
+  }
+
+  {
+    motif === 'wave' && (
+      <g fill="none" stroke="#fff" stroke-linecap="round">
+        <path d="M-10 120 C 40 100 80 140 130 120 S 220 100 270 120 S 320 130 340 118" stroke-opacity="0.5" stroke-width="2" />
+        <path d="M-10 136 C 40 116 80 156 130 136 S 220 116 270 136 S 320 146 340 134" stroke-opacity="0.4" stroke-width="2" />
+        <path d="M-10 152 C 40 132 80 172 130 152 S 220 132 270 152 S 320 162 340 150" stroke-opacity="0.3" stroke-width="2" />
+        <circle cx="252" cy="58" r="22" fill="#fff" opacity="0.5" stroke="none" />
+      </g>
+    )
+  }
+</svg>

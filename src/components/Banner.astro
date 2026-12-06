@@ -1,0 +1,16 @@
+---
+import { SITE } from '../config/site';
+---
+
+<header class="banner" aria-labelledby="site-title">
+  <div class="container banner__inner">
+    <h1 class="banner__title" id="site-title">
+      {SITE.title}
+      <span class="banner__spark" aria-hidden="true">✦</span>
+    </h1>
+    <p class="banner__subtitle">{SITE.tagline}</p>
+  </div>
+  <svg class="banner__wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 52 C 220 92, 460 18, 720 38 C 980 58, 1220 88, 1440 42 L1440 90 L0 90 Z"></path>
+  </svg>
+</header>

@@ -1,0 +1,58 @@
+---
+import MusicPlayer from './MusicPlayer.astro';
+import { daysRunning, getPosts, slugify, wordCount } from '../lib/posts';
+import { url } from '../lib/url';
+
+const posts = await getPosts();
+
+const categoryCounts = new Map<string, number>();
+for (const post of posts) {
+  categoryCounts.set(post.data.category, (categoryCounts.get(post.data.category) ?? 0) + 1);
+}
+const categories = [...categoryCounts.entries()].sort((a, b) => b[1] - a[1]);
+
+const words = posts.reduce((sum, post) => sum + wordCount(post.body ?? ''), 0);
+const compactNumber = new Intl.NumberFormat('en', { notation: 'compact' });
+const latest = posts[0]?.data.date;
+const lastActivity = latest ? Math.max(1, Math.ceil((Date.now() - latest.valueOf()) / 86_400_000)) : 0;
+
+const stats = [
+  { label: 'Posts', value: String(posts.length) },
+  { label: 'Categories', value: String(categories.length) },
+  { label: 'Total words', value: compactNumber.format(words) },
+  { label: 'Running days', value: String(daysRunning(posts)) },
+  { label: 'Last activity', value: lastActivity > 0 ? `${lastActivity} days ago` : '—' },
+];
+---
+
+<section class="side-card" aria-labelledby="stats-title">
+  <h2 class="side-card__title" id="stats-title">Site Statistics</h2>
+  <ul class="stats-list">
+    {
+      stats.map((stat) => (
+        <li>
+          <span>{stat.label}</span>
+          <strong>{stat.value}</strong>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<section class="side-card" aria-labelledby="categories-title">
+  <h2 class="side-card__title" id="categories-title">Categories</h2>
+  <ul class="category-list">
+    {
+      categories.map(([name, count]) => (
+        <li>
+          <a href={`${url('archive')}?category=${slugify(name)}`}>
+            <span>{name}</span>
+            <span class="category-list__count">{count}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<MusicPlayer />

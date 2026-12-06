@@ -1,0 +1,269 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Avatar from '../../components/Avatar.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import { SITE } from '../../config/site';
+import { formatDate, getPosts, readingTime, wordCount, type Post } from '../../lib/posts';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const words = wordCount(post.body ?? '');
+const minutes = readingTime(post.body ?? '');
+
+const allPosts = await getPosts();
+const position = allPosts.findIndex((p) => p.id === post.id);
+const newer = position > 0 ? allPosts[position - 1] : null;
+const older = position >= 0 && position < allPosts.length - 1 ? allPosts[position + 1] : null;
+
+const related = allPosts
+  .filter((p) => p.id !== post.id && p.data.tags.some((tag) => post.data.tags.includes(tag)))
+  .slice(0, 4);
+const relatedPosts = related.length > 0 ? related : allPosts.filter((p) => p.id !== post.id).slice(0, 4);
+
+const shareUrl = new URL(Astro.url.pathname, Astro.site ?? SITE.url).toString();
+const shareText = encodeURIComponent(post.data.title);
+const shareLink = encodeURIComponent(shareUrl);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <div class="container post-grid">
+    <Sidebar />
+
+    <article class="post-main">
+      <header class="post-header card">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href={url('')}>Home</a>
+          <span class="sep">/</span>
+          <a href={url('archive')}>Posts</a>
+          <span class="sep">/</span>
+          <span aria-current="page">{post.data.category}</span>
+        </nav>
+
+        {
+          post.data.cover && (
+            <div class="post-header__cover">
+              <img
+                src={url(post.data.cover)}
+                alt={post.data.coverAlt ?? ''}
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          )
+        }
+
+        <h1>{post.data.title}</h1>
+
+        <div class="post-meta">
+          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+          <span>{minutes} min read</span>
+          <span>{words} words</span>
+          <span class="chip">{post.data.category}</span>
+        </div>
+      </header>
+
+      <div class="post-body prose card">
+        <Content />
+      </div>
+
+      <footer class="post-footer">
+        <div class="post-actions card">
+          <span class="post-actions__label">Share this post</span>
+          <button type="button" class="post-share-btn" data-copy-link>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1.5 1.5"></path>
+              <path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1.5-1.5"></path>
+            </svg>
+            <span data-copy-label>Copy link</span>
+          </button>
+          <a
+            class="post-share-btn"
+            href={`https://twitter.com/intent/tweet?text=${shareText}&url=${shareLink}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Share on X
+          </a>
+        </div>
+
+        <div class="author-card card">
+          <Avatar size={56} />
+          <div>
+            <h3>{SITE.author}</h3>
+            <p>{SITE.tagline} · writing about code, math and everyday things.</p>
+          </div>
+        </div>
+
+        <p class="license card">
+          ✎ Content licensed under
+          <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">
+            CC BY-NC-SA 4.0
+          </a>
+          · please credit the source when quoting.
+        </p>
+
+        {
+          (older || newer) && (
+            <nav class="post-nav" aria-label="Previous and next posts">
+              {older ? (
+                <a href={url(`posts/${older.id}/`)}>
+                  <span class="post-nav__label">← Previous post</span>
+                  <span class="post-nav__title">{older.data.title}</span>
+                </a>
+              ) : (
+                <span></span>
+              )}
+              {newer ? (
+                <a class="next" href={url(`posts/${newer.id}/`)}>
+                  <span class="post-nav__label">Next post →</span>
+                  <span class="post-nav__title">{newer.data.title}</span>
+                </a>
+              ) : null}
+            </nav>
+          )
+        }
+
+        {
+          relatedPosts.length > 0 && (
+            <section class="related-posts card" aria-labelledby="related-title">
+              <h2 class="side-card__title" id="related-title">Related posts</h2>
+              <div class="related-posts__grid">
+                {relatedPosts.map((item) => (
+                  <a class="related-post" href={url(`posts/${item.id}/`)}>
+                    <span>{item.data.title}</span>
+                    <small>
+                      {formatDate(item.data.date)} · {item.data.category}
+                    </small>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )
+        }
+      </footer>
+    </article>
+
+    <aside class="toc-column" aria-label="On this page">
+      <TableOfContents headings={headings} />
+    </aside>
+  </div>
+
+  <script>
+    // 1. Language label + copy button for every code block
+    document.querySelectorAll<HTMLElement>('.prose pre').forEach((pre) => {
+      if (pre.dataset.language === 'mermaid' || pre.querySelector('code.language-mermaid')) return;
+      if (pre.dataset.language) pre.dataset.lang = pre.dataset.language;
+      const code = pre.querySelector('code');
+      if (!code) return;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = 'Copy';
+      btn.setAttribute('aria-label', 'Copy code');
+
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(code.innerText);
+          btn.textContent = 'Copied ✓';
+        } catch {
+          btn.textContent = 'Copy failed';
+        }
+        window.setTimeout(() => {
+          btn.textContent = 'Copy';
+        }, 1600);
+      });
+
+      pre.appendChild(btn);
+    });
+
+    // 2. Tiny anchor link next to every heading
+    document
+      .querySelectorAll<HTMLHeadingElement>('.prose h2[id], .prose h3[id], .prose h4[id]')
+      .forEach((heading) => {
+        const anchor = document.createElement('a');
+        anchor.className = 'heading-anchor';
+        anchor.href = `#${heading.id}`;
+        anchor.textContent = '#';
+        anchor.setAttribute('aria-hidden', 'true');
+        anchor.tabIndex = -1;
+        heading.appendChild(anchor);
+      });
+
+    // 3. Copy-link button for the post
+    const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-link]');
+    copyBtn?.addEventListener('click', async () => {
+      const label = copyBtn.querySelector<HTMLElement>('[data-copy-label]');
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        if (label) label.textContent = 'Link copied ✓';
+      } catch {
+        if (label) label.textContent = 'Could not copy';
+      }
+      window.setTimeout(() => {
+        if (label) label.textContent = 'Copy link';
+      }, 1600);
+    });
+
+    // 4. Mermaid: only load the bundle when the page actually has a diagram
+    interface MermaidBlock {
+      node: HTMLDivElement;
+      source: string;
+    }
+
+    const mermaidBlocks: MermaidBlock[] = [];
+
+    const replaceWithMermaid = (target: Element, source: string) => {
+      const node = document.createElement('div');
+      node.className = 'mermaid';
+      node.textContent = source;
+      target.replaceWith(node);
+      mermaidBlocks.push({ node, source });
+    };
+
+    document.querySelectorAll<HTMLElement>('pre[data-language="mermaid"]').forEach((pre) => {
+      replaceWithMermaid(pre, pre.textContent ?? '');
+    });
+
+    document.querySelectorAll<HTMLElement>('pre > code.language-mermaid').forEach((code) => {
+      const pre = code.closest('pre');
+      if (pre) replaceWithMermaid(pre, code.textContent ?? '');
+    });
+
+    if (mermaidBlocks.length > 0) {
+      const renderDiagrams = async () => {
+        const mermaid = (await import('mermaid')).default;
+        const dark = document.documentElement.classList.contains('dark');
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: dark ? 'dark' : 'neutral',
+          securityLevel: 'strict',
+          fontFamily: "'Be Vietnam Pro', sans-serif",
+        });
+        mermaidBlocks.forEach(({ node, source }) => {
+          node.removeAttribute('data-processed');
+          node.innerHTML = source;
+        });
+        await mermaid.run({ nodes: mermaidBlocks.map((block) => block.node) });
+      };
+
+      void renderDiagrams();
+      document.addEventListener('theme-change', () => void renderDiagrams());
+    }
+  </script>
+</BaseLayout>

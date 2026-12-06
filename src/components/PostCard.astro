@@ -1,0 +1,78 @@
+---
+import { formatDate, slugify, wordCount, type Post } from '../lib/posts';
+import { url } from '../lib/url';
+import PostCover from './PostCover.astro';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { title, description, date, category, tags } = post.data;
+const words = wordCount(post.body ?? '');
+const href = url(`posts/${post.id}/`);
+---
+
+<article class="post-card" data-post-card>
+  <a class="post-card__cover" href={href} tabindex="-1" aria-hidden="true">
+    {
+      post.data.cover ? (
+        <img
+          class="post-card__img"
+          src={url(post.data.cover)}
+          alt={post.data.coverAlt ?? ''}
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <PostCover seed={post.id} />
+      )
+    }
+  </a>
+
+  <div class="post-card__body">
+    <div class="post-card__meta">
+      <span class="post-card__meta-item">
+        <span class="post-card__meta-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"></rect><path d="M8 2v4M16 2v4M3 9h18"></path></svg>
+        </span>
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+      </span>
+      <span class="post-card__meta-item">
+        <span class="post-card__meta-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+        </span>
+        {category}
+      </span>
+      <span class="post-card__meta-item">
+        <span class="post-card__meta-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h6"></path></svg>
+        </span>
+        {words.toLocaleString('en-US')} words
+      </span>
+    </div>
+
+    <h2 class="post-card__title">
+      <a href={href}>{title}</a>
+    </h2>
+    <p class="post-card__desc">{description}</p>
+
+    <div class="post-card__footer">
+      {
+        tags.length > 0 && (
+          <div class="post-card__tags">
+            {tags.map((tag) => (
+              <a class="tag-chip" href={`${url('archive')}?tag=${slugify(tag)}`}>
+                #{tag}
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </div>
+
+  <a class="post-card__go" href={href} aria-label={`Read: ${title}`}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>
+  </a>
+</article>

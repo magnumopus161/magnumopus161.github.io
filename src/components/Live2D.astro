@@ -1,0 +1,65 @@
+---
+import { LIVE2D } from '../config/site';
+import { url } from '../lib/url';
+
+const { enabled, models, size, welcomeMessage, messages } = LIVE2D;
+const modelUrls = models.map((path) => (/^https?:/i.test(path) ? path : url(path)));
+---
+
+{
+  enabled && (
+    <div
+      class="live2d-root"
+      data-live2d
+      data-models={JSON.stringify(modelUrls)}
+      data-width={size.width}
+      data-height={size.height}
+      data-welcome={JSON.stringify(welcomeMessage)}
+      data-messages={JSON.stringify(messages)}
+      aria-hidden="true"
+    />
+  )
+}
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-live2d]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const smallScreen = window.matchMedia('(max-width: 900px)').matches;
+
+  if (root && !reducedMotion && !smallScreen) {
+    const modelPaths = JSON.parse(root.dataset.models ?? '[]') as string[];
+    const welcome = JSON.parse(root.dataset.welcome ?? '[]') as string[];
+    const messages = JSON.parse(root.dataset.messages ?? '[]') as string[];
+
+    const start = () =>
+      import('l2d-widget')
+      .then(({ createWidget }) => {
+        createWidget({
+          model: modelPaths.map((path) => ({
+            path,
+            tips: {
+              welcomeMessage: welcome,
+              messages,
+              duration: 4200,
+              interval: 9000,
+            },
+          })),
+          position: 'bottom-left',
+          size: {
+            width: Number(root.dataset.width) || 230,
+            height: Number(root.dataset.height) || 270,
+          },
+          primaryColor:
+            getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() ||
+            'oklch(0.7 0.14 240)',
+        });
+      })
+      .catch((err: unknown) => console.debug('Live2D failed to load:', err));
+
+    if (document.visibilityState === 'visible') {
+      window.setTimeout(start, 2200);
+    } else {
+      document.addEventListener('visibilitychange', start, { once: true });
+    }
+  }
+</script>

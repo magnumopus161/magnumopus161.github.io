@@ -1,0 +1,26 @@
+---
+import { formatDate, type Post } from '../lib/posts';
+import { url } from '../lib/url';
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+<nav class="side-card post-list-panel" aria-labelledby="post-list-title">
+  <h2 class="side-card__title" id="post-list-title">Post List</h2>
+  <ol class="post-list-panel__list">
+    {
+      posts.map((post) => (
+        <li>
+          <a href={url(`posts/${post.id}/`)}>
+            <span class="post-list-panel__title">{post.data.title}</span>
+            <span class="post-list-panel__meta">{formatDate(post.data.date)}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>

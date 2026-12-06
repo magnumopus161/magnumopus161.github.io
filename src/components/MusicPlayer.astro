@@ -1,0 +1,291 @@
+---
+import { PLAYLIST } from '../config/site';
+
+const first = PLAYLIST[0];
+const thumb = (videoId: string) => `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+---
+
+{
+  PLAYLIST.length > 0 && first && (
+    <section class="side-card music-player" data-music-player aria-labelledby="music-title">
+      <h2 class="side-card__title" id="music-title">Music Player</h2>
+
+      <div class="music-player__now">
+        <div class="music-player__disc" aria-hidden="true">
+          <img data-disc-thumb src={thumb(first.videoId)} alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="music-player__meta">
+          <p class="music-player__title" data-track-title>{first.title}</p>
+          <p class="music-player__artist" data-track-artist>{first.artist}</p>
+        </div>
+      </div>
+
+      <div class="music-player__yt" hidden aria-hidden="true">
+        <div data-yt-host />
+      </div>
+
+      <input
+        class="music-player__progress"
+        type="range"
+        min="0"
+        max="1000"
+        value="0"
+        step="1"
+        aria-label="Track progress"
+        data-progress
+      />
+      <div class="music-player__times">
+        <span data-time-current>0:00</span>
+        <span aria-hidden="true">/</span>
+        <span data-time-total>0:00</span>
+      </div>
+
+      <div class="music-player__controls">
+        <button type="button" class="music-player__btn" data-prev aria-label="Previous track">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"></path></svg>
+        </button>
+        <button type="button" class="music-player__btn music-player__play" data-play aria-label="Play">
+          <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"></path></svg>
+        </button>
+        <button type="button" class="music-player__btn" data-next aria-label="Next track">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 5h2v14h2zM4 5v14l11-7z"></path></svg>
+        </button>
+      </div>
+
+      <p class="music-player__source">
+        <a data-yt-link href={first.url} target="_blank" rel="noopener noreferrer">Nghe trên YouTube ↗</a>
+      </p>
+
+      <ol class="music-player__list">
+        {PLAYLIST.map((track, i) => (
+          <li>
+            <button
+              type="button"
+              class:list={['music-player__track', { 'is-active': i === 0 }]}
+              data-track
+              data-track-title={track.title}
+              data-track-artist={track.artist}
+              data-track-video-id={track.videoId}
+              data-track-url={track.url}
+            >
+              <img class="music-player__track-thumb" src={thumb(track.videoId)} alt="" loading="lazy" decoding="async" />
+              <span class="music-player__track-text">
+                <span class="music-player__track-name">{track.title}</span>
+                <span class="music-player__track-artist">{track.artist}</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+<script>
+  interface TrackInfo {
+    title: string;
+    artist: string;
+    videoId: string;
+    url: string;
+  }
+
+  interface YTPlayer {
+    loadVideoById(videoId: string): void;
+    cueVideoById(videoId: string): void;
+    playVideo(): void;
+    pauseVideo(): void;
+    getCurrentTime(): number;
+    getDuration(): number;
+    seekTo(seconds: number, allowSeekAhead: boolean): void;
+    getPlayerState(): number;
+  }
+
+  interface YTEvent {
+    data: number;
+  }
+
+  interface YTPlayerOptions {
+    videoId: string;
+    playerVars?: Record<string, string | number>;
+    events?: {
+      onReady?: () => void;
+      onStateChange?: (event: YTEvent) => void;
+      onError?: () => void;
+    };
+  }
+
+  interface YTNamespace {
+    Player: new (element: HTMLElement, options: YTPlayerOptions) => YTPlayer;
+    PlayerState: { PLAYING: number; PAUSED: number; ENDED: number };
+  }
+
+  type YTWindow = Window & {
+    YT?: YTNamespace;
+    onYouTubeIframeAPIReady?: () => void;
+    __musicYtReady?: Promise<YTNamespace>;
+  };
+
+  const ytWindow = window as YTWindow;
+
+  const loadYouTubeApi = (): Promise<YTNamespace> => {
+    if (ytWindow.__musicYtReady) return ytWindow.__musicYtReady;
+    ytWindow.__musicYtReady = new Promise<YTNamespace>((resolve) => {
+      if (ytWindow.YT) {
+        resolve(ytWindow.YT);
+        return;
+      }
+      const previous = ytWindow.onYouTubeIframeAPIReady;
+      ytWindow.onYouTubeIframeAPIReady = () => {
+        previous?.();
+        if (ytWindow.YT) resolve(ytWindow.YT);
+      };
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(tag);
+    });
+    return ytWindow.__musicYtReady;
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-music-player]').forEach((player) => {
+    const host = player.querySelector<HTMLElement>('[data-yt-host]');
+    const discThumb = player.querySelector<HTMLImageElement>('[data-disc-thumb]');
+    const playBtn = player.querySelector<HTMLButtonElement>('[data-play]');
+    const prevBtn = player.querySelector<HTMLButtonElement>('[data-prev]');
+    const nextBtn = player.querySelector<HTMLButtonElement>('[data-next]');
+    const progress = player.querySelector<HTMLInputElement>('[data-progress]');
+    const currentEl = player.querySelector<HTMLElement>('[data-time-current]');
+    const totalEl = player.querySelector<HTMLElement>('[data-time-total]');
+    const titleEl = player.querySelector<HTMLElement>('[data-track-title]');
+    const artistEl = player.querySelector<HTMLElement>('[data-track-artist]');
+    const sourceLink = player.querySelector<HTMLAnchorElement>('[data-yt-link]');
+    const trackBtns = [...player.querySelectorAll<HTMLButtonElement>('[data-track]')];
+
+    const tracks: TrackInfo[] = trackBtns.map((btn) => ({
+      title: btn.dataset.trackTitle ?? '',
+      artist: btn.dataset.trackArtist ?? '',
+      videoId: btn.dataset.trackVideoId ?? '',
+      url: btn.dataset.trackUrl ?? '',
+    }));
+
+    if (!host || tracks.length === 0) return;
+
+    let index = 0;
+    let ytPlayer: YTPlayer | null = null;
+    let pendingAutoplay = false;
+    let timer: number | undefined;
+
+    const formatTime = (seconds: number): string => {
+      if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+      const m = Math.floor(seconds / 60);
+      const s = Math.floor(seconds % 60);
+      return `${m}:${String(s).padStart(2, '0')}`;
+    };
+
+    const syncPlayIcon = (playing: boolean) => {
+      player.classList.toggle('is-playing', playing);
+      playBtn?.classList.toggle('is-playing', playing);
+      playBtn?.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+    };
+
+    const stopTimer = () => {
+      if (timer !== undefined) {
+        window.clearInterval(timer);
+        timer = undefined;
+      }
+    };
+
+    const startTimer = () => {
+      stopTimer();
+      timer = window.setInterval(() => {
+        if (!ytPlayer) return;
+        const current = ytPlayer.getCurrentTime();
+        const duration = ytPlayer.getDuration();
+        if (currentEl) currentEl.textContent = formatTime(current);
+        if (totalEl && Number.isFinite(duration) && duration > 0) totalEl.textContent = formatTime(duration);
+        if (progress && Number.isFinite(duration) && duration > 0) {
+          progress.value = String(Math.round((current / duration) * 1000));
+        }
+      }, 250);
+    };
+
+    const loadTrack = (i: number, autoplay = false) => {
+      const track = tracks[i];
+      if (!track) return;
+      index = i;
+      pendingAutoplay = autoplay;
+      if (titleEl) titleEl.textContent = track.title;
+      if (artistEl) artistEl.textContent = track.artist;
+      if (discThumb) discThumb.src = `https://i.ytimg.com/vi/${track.videoId}/hqdefault.jpg`;
+      if (sourceLink) sourceLink.href = track.url;
+      trackBtns.forEach((btn, j) => btn.classList.toggle('is-active', j === i));
+      if (progress) progress.value = '0';
+      if (currentEl) currentEl.textContent = '0:00';
+      if (totalEl) totalEl.textContent = '0:00';
+      if (ytPlayer) {
+        if (autoplay) ytPlayer.loadVideoById(track.videoId);
+        else ytPlayer.cueVideoById(track.videoId);
+      }
+    };
+
+    const handleStateChange = (event: YTEvent) => {
+      const state = ytWindow.YT?.PlayerState;
+      if (!state) return;
+      if (event.data === state.PLAYING) {
+        syncPlayIcon(true);
+        startTimer();
+      } else if (event.data === state.PAUSED) {
+        syncPlayIcon(false);
+        stopTimer();
+      } else if (event.data === state.ENDED) {
+        syncPlayIcon(false);
+        stopTimer();
+        loadTrack((index + 1) % tracks.length, true);
+      }
+    };
+
+    void loadYouTubeApi()
+      .then((YT) => {
+        ytPlayer = new YT.Player(host, {
+          videoId: tracks[0]?.videoId ?? '',
+          playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
+          events: {
+            onReady: () => {
+              const duration = ytPlayer?.getDuration() ?? 0;
+              if (totalEl && duration > 0) totalEl.textContent = formatTime(duration);
+              if (pendingAutoplay) ytPlayer?.playVideo();
+            },
+            onStateChange: handleStateChange,
+            onError: () => loadTrack((index + 1) % tracks.length, pendingAutoplay),
+          },
+        });
+      })
+      .catch((err: unknown) => console.debug('Could not load YouTube player:', err));
+
+    playBtn?.addEventListener('click', () => {
+      if (!ytPlayer) {
+        loadTrack(index, true);
+        return;
+      }
+      const state = ytWindow.YT?.PlayerState;
+      if (state && ytPlayer.getPlayerState() === state.PLAYING) {
+        ytPlayer.pauseVideo();
+      } else {
+        ytPlayer.playVideo();
+      }
+    });
+
+    nextBtn?.addEventListener('click', () => loadTrack((index + 1) % tracks.length, true));
+    prevBtn?.addEventListener('click', () => loadTrack((index - 1 + tracks.length) % tracks.length, true));
+
+    trackBtns.forEach((btn, i) => btn.addEventListener('click', () => loadTrack(i, true)));
+
+    progress?.addEventListener('input', () => {
+      if (!ytPlayer) return;
+      const duration = ytPlayer.getDuration();
+      if (Number.isFinite(duration) && duration > 0) {
+        ytPlayer.seekTo((Number(progress.value) / 1000) * duration, true);
+      }
+    });
+  });
+</script>
