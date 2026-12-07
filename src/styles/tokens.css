@@ -4,23 +4,26 @@
 
   /* Accent rotates around --hue; editable from the display settings panel */
   --hue: 240;
-  --primary: oklch(0.7 0.14 var(--hue));
+  --hue-hsl: 204;
+  --hue-hsl-2: 264;
+  --hue-hsl-3: 350;
+  --primary: hsl(var(--hue-hsl), 83%, 57%);
   --accent: var(--primary);
-  --accent-strong: oklch(0.55 0.12 var(--hue));
-  --accent-soft: oklch(0.95 0.025 var(--hue));
-  --accent-2: oklch(0.7 0.14 calc(var(--hue) + 60));
-  --accent-3: oklch(0.7 0.12 calc(var(--hue) + 130));
+  --accent-strong: hsl(var(--hue-hsl), 80%, 38%);
+  --accent-soft: hsl(var(--hue-hsl), 94%, 94%);
+  --accent-2: hsl(var(--hue-hsl-2), 67%, 72%);
+  --accent-3: hsl(var(--hue-hsl-3), 59%, 68%);
   --gold: #f0c05a;
 
   /* Surfaces */
-  --bg: oklch(0.95 0.01 var(--hue));
-  --bg-soft: oklch(0.97 0.012 var(--hue));
+  --bg: hsl(var(--hue-hsl), 36%, 94%);
+  --bg-soft: hsl(var(--hue-hsl), 75%, 96%);
   --surface: #ffffff;
-  --surface-2: oklch(0.97 0.012 var(--hue));
-  --surface-3: oklch(0.94 0.02 var(--hue));
-  --text: oklch(0.25 0.02 var(--hue));
-  --text-muted: oklch(0.5 0.02 var(--hue));
-  --text-strong: oklch(0.42 0.15 var(--hue));
+  --surface-2: hsl(var(--hue-hsl), 75%, 96%);
+  --surface-3: hsl(var(--hue-hsl), 61%, 92%);
+  --text: hsl(var(--hue-hsl), 26%, 13%);
+  --text-muted: hsl(var(--hue-hsl), 10%, 39%);
+  --text-strong: hsl(var(--hue-hsl), 100%, 29%);
   --border: rgb(0 0 0 / 0.08);
   --border-strong: rgb(0 0 0 / 0.14);
   --glass: #ffffff;
@@ -30,6 +33,38 @@
   --shadow: 0 1px 3px rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  /* Tints & translucent surfaces (HSL/RGBA fallbacks for Safari <= 16.1) */
+  --border-soft: rgba(0, 0, 0, 0.05);
+  --bg-shade-top: hsla(var(--hue-hsl), 36%, 94%, 0.06);
+  --bg-shade-mid: hsla(var(--hue-hsl), 36%, 94%, 0.26);
+  --bg-shade-bot: hsla(var(--hue-hsl), 36%, 94%, 0.82);
+  --bg-shade-banner: hsla(var(--hue-hsl), 36%, 94%, 0.6);
+  --surface-50: rgba(255, 255, 255, 0.5);
+  --surface-60: rgba(255, 255, 255, 0.6);
+  --surface-70: rgba(255, 255, 255, 0.7);
+  --surface-88: rgba(255, 255, 255, 0.88);
+  --surface-2-55: hsla(var(--hue-hsl), 75%, 96%, 0.55);
+  --surface-2-60: hsla(var(--hue-hsl), 75%, 96%, 0.6);
+  --surface-3-70: hsla(var(--hue-hsl), 61%, 92%, 0.7);
+  --muted-30: hsla(var(--hue-hsl), 10%, 39%, 0.3);
+  --muted-35: hsla(var(--hue-hsl), 10%, 39%, 0.35);
+  --accent-10: hsla(var(--hue-hsl), 83%, 57%, 0.1);
+  --accent-12: hsla(var(--hue-hsl), 83%, 57%, 0.12);
+  --accent-14: hsla(var(--hue-hsl), 83%, 57%, 0.14);
+  --accent-30: hsla(var(--hue-hsl), 83%, 57%, 0.3);
+  --accent-45: hsla(var(--hue-hsl), 83%, 57%, 0.45);
+  --primary-55: hsla(var(--hue-hsl), 83%, 57%, 0.55);
+  --accent-petal: hsl(var(--hue-hsl), 80%, 80%);
+  --accent-2-14: hsla(var(--hue-hsl-2), 67%, 72%, 0.14);
+  --accent-3-16: hsla(var(--hue-hsl-3), 59%, 68%, 0.16);
+  --accent-3-text: hsl(var(--hue-hsl-3), 55%, 58%);
+  --announcement-bg-1: hsl(var(--hue-hsl), 72%, 93%);
+  --announcement-bg-2: hsl(var(--hue-hsl-2), 55%, 95%);
+  --announcement-border: hsla(var(--hue-hsl), 75%, 62%, 0.35);
+  --primary-hover-surface: hsl(var(--hue-hsl), 82%, 89%);
+  --filter-chip-hover: hsl(var(--hue-hsl), 82%, 91%);
+  --card-hover-border: hsla(var(--hue-hsl), 83%, 57%, 0.45);
 
   /* Starry wallpaper */
   --sky-1: #b9c8f2;
@@ -70,30 +105,61 @@ html.wide {
 html.dark {
   color-scheme: dark;
 
-  --bg: oklch(0.16 0.014 var(--hue));
-  --bg-soft: oklch(0.19 0.015 var(--hue));
-  --surface: oklch(0.23 0.015 var(--hue));
-  --surface-2: oklch(0.27 0.02 var(--hue));
-  --surface-3: oklch(0.33 0.035 var(--hue));
-  --text: oklch(0.93 0.008 var(--hue));
+  --bg: hsl(var(--hue-hsl), 41%, 5%);
+  --bg-soft: hsl(var(--hue-hsl), 31%, 8%);
+  --surface: hsl(var(--hue-hsl), 22%, 11%);
+  --surface-2: hsl(var(--hue-hsl), 23%, 15%);
+  --surface-3: hsl(var(--hue-hsl), 31%, 21%);
+  --text: hsl(var(--hue-hsl), 21%, 91%);
   --text-muted: rgb(255 255 255 / 0.6);
-  --text-strong: oklch(0.84 0.12 var(--hue));
+  --text-strong: hsl(var(--hue-hsl), 100%, 74%);
   --border: rgb(255 255 255 / 0.08);
   --border-strong: rgb(255 255 255 / 0.16);
-  --glass: oklch(0.23 0.015 var(--hue));
-  --glass-strong: oklch(0.23 0.015 var(--hue));
+  --glass: hsl(var(--hue-hsl), 22%, 11%);
+  --glass-strong: hsl(var(--hue-hsl), 22%, 11%);
   --glass-border: rgb(255 255 255 / 0.06);
   --panel: rgb(23 23 23 / 0.8);
   --shadow: 0 1px 3px rgb(0 0 0 / 0.4);
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4);
 
-  --primary: oklch(0.75 0.14 var(--hue));
+  --primary: hsl(var(--hue-hsl), 98%, 64%);
   --accent: var(--primary);
-  --accent-strong: oklch(0.75 0.1 var(--hue));
-  --accent-soft: oklch(0.33 0.035 var(--hue));
-  --accent-2: oklch(0.78 0.13 calc(var(--hue) + 60));
-  --accent-3: oklch(0.78 0.11 calc(var(--hue) + 130));
+  --accent-strong: hsl(var(--hue-hsl), 71%, 67%);
+  --accent-soft: hsl(var(--hue-hsl), 31%, 21%);
+  --accent-2: hsl(var(--hue-hsl-2), 98%, 82%);
+  --accent-3: hsl(var(--hue-hsl-3), 81%, 78%);
+
+  --border-soft: rgba(255, 255, 255, 0.05);
+  --bg-shade-top: hsla(var(--hue-hsl), 41%, 5%, 0.06);
+  --bg-shade-mid: hsla(var(--hue-hsl), 41%, 5%, 0.26);
+  --bg-shade-bot: hsla(var(--hue-hsl), 41%, 5%, 0.82);
+  --bg-shade-banner: hsla(var(--hue-hsl), 41%, 5%, 0.6);
+  --surface-50: hsla(var(--hue-hsl), 22%, 11%, 0.5);
+  --surface-60: hsla(var(--hue-hsl), 22%, 11%, 0.6);
+  --surface-70: hsla(var(--hue-hsl), 22%, 11%, 0.7);
+  --surface-88: hsla(var(--hue-hsl), 22%, 11%, 0.88);
+  --surface-2-55: hsla(var(--hue-hsl), 23%, 15%, 0.55);
+  --surface-2-60: hsla(var(--hue-hsl), 23%, 15%, 0.6);
+  --surface-3-70: hsla(var(--hue-hsl), 31%, 21%, 0.7);
+  --muted-30: rgba(255, 255, 255, 0.18);
+  --muted-35: rgba(255, 255, 255, 0.21);
+  --accent-10: hsla(var(--hue-hsl), 98%, 64%, 0.1);
+  --accent-12: hsla(var(--hue-hsl), 98%, 64%, 0.12);
+  --accent-14: hsla(var(--hue-hsl), 98%, 64%, 0.14);
+  --accent-30: hsla(var(--hue-hsl), 98%, 64%, 0.3);
+  --accent-45: hsla(var(--hue-hsl), 98%, 64%, 0.45);
+  --primary-55: hsla(var(--hue-hsl), 98%, 64%, 0.55);
+  --accent-petal: hsl(var(--hue-hsl), 88%, 83%);
+  --accent-2-14: hsla(var(--hue-hsl-2), 98%, 82%, 0.14);
+  --accent-3-16: hsla(var(--hue-hsl-3), 81%, 78%, 0.16);
+  --accent-3-text: hsl(var(--hue-hsl-3), 75%, 80%);
+  --announcement-bg-1: hsl(var(--hue-hsl), 40%, 19%);
+  --announcement-bg-2: hsl(var(--hue-hsl-2), 34%, 19%);
+  --announcement-border: hsla(var(--hue-hsl), 80%, 64%, 0.28);
+  --primary-hover-surface: hsl(var(--hue-hsl), 48%, 24%);
+  --filter-chip-hover: hsl(var(--hue-hsl), 44%, 21%);
+  --card-hover-border: hsla(var(--hue-hsl), 90%, 64%, 0.42);
 
   --sky-1: #14112b;
   --sky-2: #241c46;
@@ -107,4 +173,72 @@ html.dark {
   --blossom: #f48fb1;
   --banner-ink: #ffffff;
   --banner-ink-soft: rgb(255 255 255 / 0.85);
+}
+
+@supports (color: oklch(70% 0.14 240)) and (color: color-mix(in srgb, red 50%, transparent)) {
+  :root {
+    --primary: oklch(70% 0.14 var(--hue));
+    --accent-strong: oklch(55% 0.12 var(--hue));
+    --accent-soft: oklch(95% 0.025 var(--hue));
+    --accent-2: oklch(70% 0.14 calc(var(--hue) + 60));
+    --accent-3: oklch(70% 0.12 calc(var(--hue) + 130));
+    --bg: oklch(95% 0.01 var(--hue));
+    --bg-soft: oklch(97% 0.012 var(--hue));
+    --surface-2: oklch(97% 0.012 var(--hue));
+    --surface-3: oklch(94% 0.02 var(--hue));
+    --text: oklch(25% 0.02 var(--hue));
+    --text-muted: oklch(50% 0.02 var(--hue));
+    --text-strong: oklch(42% 0.15 var(--hue));
+  }
+
+  html.dark {
+    --bg: oklch(16% 0.014 var(--hue));
+    --bg-soft: oklch(19% 0.015 var(--hue));
+    --surface: oklch(23% 0.015 var(--hue));
+    --surface-2: oklch(27% 0.02 var(--hue));
+    --surface-3: oklch(33% 0.035 var(--hue));
+    --text: oklch(93% 0.008 var(--hue));
+    --text-strong: oklch(84% 0.12 var(--hue));
+    --glass: oklch(23% 0.015 var(--hue));
+    --glass-strong: oklch(23% 0.015 var(--hue));
+    --primary: oklch(75% 0.14 var(--hue));
+    --accent-strong: oklch(75% 0.1 var(--hue));
+    --accent-soft: oklch(33% 0.035 var(--hue));
+    --accent-2: oklch(78% 0.13 calc(var(--hue) + 60));
+    --accent-3: oklch(78% 0.11 calc(var(--hue) + 130));
+  }
+
+  :root,
+  html.dark {
+    --border-soft: color-mix(in srgb, var(--border) 60%, transparent);
+    --bg-shade-top: color-mix(in srgb, var(--bg) 6%, transparent);
+    --bg-shade-mid: color-mix(in srgb, var(--bg) 26%, transparent);
+    --bg-shade-bot: color-mix(in srgb, var(--bg) 82%, transparent);
+    --bg-shade-banner: color-mix(in srgb, var(--bg) 60%, transparent);
+    --surface-50: color-mix(in srgb, var(--surface) 50%, transparent);
+    --surface-60: color-mix(in srgb, var(--surface) 60%, transparent);
+    --surface-70: color-mix(in srgb, var(--surface) 70%, transparent);
+    --surface-88: color-mix(in srgb, var(--surface) 88%, transparent);
+    --surface-2-55: color-mix(in srgb, var(--surface-2) 55%, transparent);
+    --surface-2-60: color-mix(in srgb, var(--surface-2) 60%, transparent);
+    --surface-3-70: color-mix(in srgb, var(--surface-3) 70%, transparent);
+    --muted-30: color-mix(in srgb, var(--text-muted) 30%, transparent);
+    --muted-35: color-mix(in srgb, var(--text-muted) 35%, transparent);
+    --accent-10: color-mix(in srgb, var(--accent) 10%, transparent);
+    --accent-12: color-mix(in srgb, var(--accent) 12%, transparent);
+    --accent-14: color-mix(in srgb, var(--accent) 14%, transparent);
+    --accent-30: color-mix(in srgb, var(--accent) 30%, transparent);
+    --accent-45: color-mix(in srgb, var(--accent) 45%, transparent);
+    --primary-55: color-mix(in srgb, var(--primary) 55%, transparent);
+    --accent-petal: color-mix(in srgb, var(--accent) 45%, #fff);
+    --accent-2-14: color-mix(in srgb, var(--accent-2) 14%, transparent);
+    --accent-3-16: color-mix(in srgb, var(--accent-3) 16%, transparent);
+    --accent-3-text: color-mix(in srgb, var(--accent-3) 85%, var(--text));
+    --announcement-bg-1: color-mix(in srgb, var(--accent) 16%, var(--glass));
+    --announcement-bg-2: color-mix(in srgb, var(--accent-2) 12%, var(--glass));
+    --announcement-border: color-mix(in srgb, var(--accent) 25%, var(--glass-border));
+    --primary-hover-surface: color-mix(in srgb, var(--primary) 22%, var(--surface));
+    --filter-chip-hover: color-mix(in srgb, var(--primary) 18%, var(--surface));
+    --card-hover-border: color-mix(in srgb, var(--accent) 40%, var(--glass-border));
+  }
 }

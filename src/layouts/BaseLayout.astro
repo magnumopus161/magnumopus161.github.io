@@ -28,6 +28,15 @@ const { title, description, withBanner = false } = Astro.props;
     <ClientRouter />
     <script is:inline>
       (() => {
+        const setHueVars = (el, hue) => {
+          const n = Number(hue);
+          const safe = Number.isFinite(n) ? n : 240;
+          el.style.setProperty('--hue', String(safe));
+          el.style.setProperty('--hue-hsl', String((((safe - 36) % 360) + 360) % 360));
+          el.style.setProperty('--hue-hsl-2', String((((safe + 24) % 360) + 360) % 360));
+          el.style.setProperty('--hue-hsl-3', String((((safe + 110) % 360) + 360) % 360));
+        };
+
         const applySettings = () => {
           const root = document.documentElement;
           const defaults = {
@@ -45,7 +54,7 @@ const { title, description, withBanner = false } = Astro.props;
           }
 
           const settings = Object.assign(defaults, saved);
-          root.style.setProperty('--hue', String(settings.hue));
+          setHueVars(root, settings.hue);
           root.dataset.wallpaper = settings.wallpaper;
           root.dataset.layout = settings.layout;
           root.classList.toggle('wide', Boolean(settings.wide));
@@ -75,7 +84,7 @@ const { title, description, withBanner = false } = Astro.props;
             if (attr.name.startsWith('data-')) next.setAttribute(attr.name, attr.value);
           }
           const hue = current.style.getPropertyValue('--hue');
-          if (hue) next.style.setProperty('--hue', hue);
+          if (hue) setHueVars(next, hue);
         });
 
         document.addEventListener('astro:after-swap', () => {

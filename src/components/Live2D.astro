@@ -55,7 +55,7 @@ const modelUrls = models.map((path) => (/^https?:/i.test(path) ? path : url(path
           },
           primaryColor:
             getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() ||
-            'oklch(0.7 0.14 240)',
+            '#37a8ec',
           menus: {
             items: [
               ...(modelPaths.length > 1

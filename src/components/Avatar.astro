@@ -21,8 +21,8 @@ const uid = Math.random().toString(36).slice(2, 8);
       <svg viewBox="0 0 120 120" aria-hidden="true">
     <defs>
       <linearGradient id={`av-g-${uid}`} x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" style="stop-color:hsl(var(--hue) 85% 82%)"></stop>
-        <stop offset="0.55" style="stop-color:hsl(calc(var(--hue) + 55) 70% 82%)"></stop>
+        <stop offset="0" style="stop-color:hsl(var(--hue-hsl), 85%, 82%)"></stop>
+        <stop offset="0.55" style="stop-color:hsl(var(--hue-hsl-2), 70%, 82%)"></stop>
         <stop offset="1" stop-color="#a8e6d8"></stop>
       </linearGradient>
     </defs>

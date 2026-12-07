@@ -19,8 +19,8 @@ html[data-wallpaper='off'] .wallpaper {
 
 html[data-wallpaper='off'] body {
   background-image:
-    radial-gradient(60rem 40rem at 110% -10%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 60%),
-    radial-gradient(50rem 35rem at -10% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 55%);
+    radial-gradient(60rem 40rem at 110% -10%, var(--accent-2-14), transparent 60%),
+    radial-gradient(50rem 35rem at -10% 0%, var(--accent-14), transparent 55%);
 }
 
 .wallpaper__svg {
@@ -40,14 +40,14 @@ html[data-wallpaper='off'] body {
   inset: 0;
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--bg) 6%, transparent) 0%,
-    color-mix(in srgb, var(--bg) 26%, transparent) 55%,
-    color-mix(in srgb, var(--bg) 82%, transparent) 100%
+    var(--bg-shade-top) 0%,
+    var(--bg-shade-mid) 55%,
+    var(--bg-shade-bot) 100%
   );
 }
 
 html[data-wallpaper='banner'] .wallpaper__shade {
-  background: linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--bg) 60%, transparent) 100%);
+  background: linear-gradient(180deg, transparent 40%, var(--bg-shade-banner) 100%);
 }
 
 .wp-star {
@@ -88,7 +88,7 @@ html[data-wallpaper='banner'] .wallpaper__shade {
   width: 12px;
   height: 12px;
   border-radius: 60% 12% 60% 12%;
-  background: color-mix(in srgb, var(--accent) 45%, #fff);
+  background: var(--accent-petal);
   opacity: 0.6;
   animation: petal-fall 14s linear infinite;
 }
@@ -260,7 +260,7 @@ html[data-wallpaper='banner'] .site-header:not(.is-scrolled) .brand__dot {
 
 .nav-group[open] > summary {
   color: var(--accent-strong);
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  background: var(--accent-12);
 }
 
 .nav-dropdown {
@@ -371,6 +371,7 @@ html.dark .icon-moon {
   border: 1px solid var(--glass-border);
   box-shadow: var(--shadow);
   backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
 }
 
 .mobile-nav:not([hidden]) {
@@ -404,7 +405,7 @@ html.dark .icon-moon {
 }
 
 .mobile-nav__link:hover {
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  background: var(--accent-10);
   color: var(--accent-strong);
 }
 
@@ -515,7 +516,7 @@ html.dark .icon-moon {
   gap: 0.3rem;
   padding: 4px;
   border-radius: var(--r-full);
-  background: color-mix(in srgb, var(--surface-3) 70%, transparent);
+  background: var(--surface-3-70);
 }
 
 .segmented button {
@@ -559,6 +560,7 @@ html.dark .icon-moon {
   flex: none;
   width: 34px;
   height: 20px;
+  -webkit-appearance: none;
   appearance: none;
   border-radius: 999px;
   background: var(--border-strong);
@@ -599,11 +601,13 @@ html.dark .icon-moon {
   color: var(--text);
   box-shadow: var(--shadow-lg);
   backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
 }
 
 .search-dialog::backdrop {
   background: rgb(30 20 45 / 0.45);
   backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .search-dialog__head {
@@ -667,7 +671,7 @@ html.dark .icon-moon {
 
 .search-result:hover,
 .search-result:focus-visible {
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  background: var(--accent-12);
   color: var(--text);
 }
 
@@ -999,7 +1003,7 @@ html.dark .banner::before {
   background: var(--surface-2);
   box-shadow:
     0 0 0 5px var(--glass),
-    0 0 0 6px color-mix(in srgb, var(--accent) 30%, transparent);
+    0 0 0 6px var(--accent-30);
 }
 
 .avatar svg {
@@ -1070,12 +1074,8 @@ html.dark .banner::before {
 }
 
 .announcement {
-  background: linear-gradient(
-    150deg,
-    color-mix(in srgb, var(--accent) 16%, var(--glass)),
-    color-mix(in srgb, var(--accent-2) 12%, var(--glass))
-  );
-  border-color: color-mix(in srgb, var(--accent) 25%, var(--glass-border));
+  background: linear-gradient(150deg, var(--announcement-bg-1), var(--announcement-bg-2));
+  border-color: var(--announcement-border);
 }
 
 .announcement__body {
@@ -1102,7 +1102,7 @@ html.dark .banner::before {
   height: 26px;
   border: 0;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--surface) 50%, transparent);
+  background: var(--surface-50);
   color: var(--text-muted);
   font-size: 0.7rem;
   cursor: pointer;
@@ -1138,7 +1138,7 @@ html.dark .banner::before {
 }
 
 .tag:hover {
-  background: color-mix(in srgb, var(--primary) 22%, var(--surface));
+  background: var(--primary-hover-surface);
   transform: translateY(-1px);
 }
 
@@ -1217,14 +1217,14 @@ html.dark .banner::before {
 }
 
 .category-list a:hover {
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  background: var(--accent-10);
   color: var(--accent-strong);
 }
 
 .category-list__count {
   padding: 0 0.45rem;
   border-radius: var(--r-full);
-  background: color-mix(in srgb, var(--accent-2) 14%, transparent);
+  background: var(--accent-2-14);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--text-muted);
@@ -1431,7 +1431,7 @@ html.dark .banner::before {
   right: 0;
   height: 4px;
   border-radius: var(--r-full);
-  background: color-mix(in srgb, var(--text-muted) 35%, transparent);
+  background: var(--muted-35);
 }
 
 .music-volume__fill {
@@ -1458,7 +1458,7 @@ html.dark .banner::before {
   right: 0;
   height: 5px;
   border-radius: var(--r-full);
-  background: color-mix(in srgb, var(--text-muted) 30%, transparent);
+  background: var(--muted-30);
 }
 
 .music-progress__fill {
@@ -1515,7 +1515,7 @@ html.dark .banner::before {
   height: 34px;
   border: 1px solid var(--border);
   border-radius: 50%;
-  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  background: var(--surface-70);
   color: var(--text-muted);
   cursor: pointer;
 }
@@ -1583,7 +1583,7 @@ html.dark .banner::before {
 }
 
 .music-player__track:hover {
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  background: var(--accent-10);
   color: var(--text);
 }
 
@@ -1643,9 +1643,10 @@ html.dark .banner::before {
 
 .music-panel {
   width: min(330px, calc(100vw - 2rem));
+  max-height: min(560px, calc(100vh - 7rem));
   max-height: min(560px, calc(100dvh - 7rem));
   overflow-y: auto;
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  background: var(--surface-88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow: var(--shadow-lg);
@@ -1720,7 +1721,7 @@ html.dark .banner::before {
 
 @keyframes fab-dot-pulse {
   0% {
-    box-shadow: 0 0 0 2px var(--surface), 0 0 0 0 color-mix(in srgb, var(--primary) 55%, transparent);
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 0 var(--primary-55);
   }
   70% {
     box-shadow: 0 0 0 2px var(--surface), 0 0 0 10px transparent;
@@ -1776,7 +1777,7 @@ html[data-layout='grid'] .post-card__go {
 
 .post-card:hover {
   transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--accent) 40%, var(--glass-border));
+  border-color: var(--card-hover-border);
   box-shadow: var(--shadow);
 }
 
@@ -2061,7 +2062,7 @@ html[data-layout='grid'] .post-card__cover .post-cover {
   padding: 0.32rem 0.75rem;
   border: 1px solid var(--border);
   border-radius: var(--r-full);
-  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  background: var(--surface-60);
   color: var(--text-muted);
   font-size: 0.76rem;
   font-weight: 600;
@@ -2158,13 +2159,13 @@ html[data-layout='grid'] .post-card__cover .post-cover {
   gap: 0.15rem;
   padding: 0.6rem 0.7rem;
   border-radius: var(--r-md);
-  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+  background: var(--surface-2-60);
   color: var(--text);
   text-decoration: none;
 }
 
 .related-post:hover {
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  background: var(--accent-10);
   color: var(--accent-strong);
 }
 
@@ -2198,7 +2199,7 @@ html[data-layout='grid'] .post-card__cover .post-cover {
 }
 
 .filter-chip:hover {
-  background: color-mix(in srgb, var(--primary) 18%, var(--surface));
+  background: var(--filter-chip-hover);
 }
 
 .filter-chip.is-active {
@@ -2277,8 +2278,8 @@ html[data-layout='grid'] .post-card__cover .post-cover {
 }
 
 .skill-chips .chip {
-  background: color-mix(in srgb, var(--accent-3) 16%, transparent);
-  color: color-mix(in srgb, var(--accent-3) 85%, var(--text));
+  background: var(--accent-3-16);
+  color: var(--accent-3-text);
 }
 
 .use-list {

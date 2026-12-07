@@ -70,7 +70,7 @@
 
 .prose a {
   color: var(--accent-strong);
-  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-decoration-color: var(--accent-45);
 }
 
 .prose a:hover {
@@ -168,7 +168,7 @@
 }
 
 .prose tbody tr:nth-child(even) {
-  background: color-mix(in srgb, var(--surface-2) 55%, transparent);
+  background: var(--surface-2-55);
 }
 
 .prose kbd {
@@ -184,7 +184,7 @@
 .prose :not(pre) > code {
   padding: 0.15em 0.4em;
   border-radius: 6px;
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  background: var(--accent-12);
   color: var(--accent-strong);
   font-family: var(--font-mono);
   font-size: 0.86em;
