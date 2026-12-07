@@ -77,9 +77,15 @@
   color: var(--accent);
 }
 
-.prose strong {
-  font-weight: 600;
-  color: var(--text);
+.prose strong,
+.prose b {
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.prose a strong,
+.prose a b {
+  color: inherit;
 }
 
 .prose ul,
