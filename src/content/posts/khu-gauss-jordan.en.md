@@ -18,15 +18,15 @@ vocab:
   - { en: "free variable", vi: "biến tự do" }
 ---
 
-In the previous part, we looked at linear equations and systems of linear equations. In particular, we learned how to represent a system of equations by a matrix, then use the three elementary row operations to solve the system.
+In the previous part, we looked at linear equations and systems of linear equations. In particular, we learned how to represent a system of equations by a matrix, and then use the three elementary row operations to solve the system.
 
-But so far, we have mostly chosen operations by intuition. Looking at the matrix, whichever row seems convenient we take as the pivot row, whichever subtraction removes an unknown we perform that subtraction. With a system of only two or three unknowns, this approach raises no concern. But what if the matrix has twenty, a hundred, or thousands of unknowns?
+But so far, we have mostly chosen operations by intuition. Looking at the matrix, we picked whichever row seemed convenient as the pivot row and performed whichever subtraction eliminated an unknown. With a system of only two or three unknowns, this approach is perfectly manageable. But what if the matrix has twenty, a hundred, or thousands of unknowns?
 
 We need a clearer procedure: where to start, in what order to eliminate unknowns, which row to choose as the pivot, and when we may stop.
 
 In this part, we will organize those operations into a fixed procedure, so that no matter how many unknowns the system has, we know where to start and what to do next. And more importantly, we will bring the matrix to a form from which we can tell whether the system has a unique solution, infinitely many solutions, or no solution.
 
-## What form do we want to bring the matrix to?
+## What matrix form are we aiming for?
 
 In Example 6 of the previous part, we brought a three-unknown system to the matrix
 
@@ -40,21 +40,21 @@ $$
 x=1,\qquad y=2,\qquad z=3.
 $$
 
-The unknowns have been completely separated from each other. The column of $x$ is only $(1,0,0)$, the column of $y$ is $(0,1,0)$, and the column of $z$ is $(0,0,1)$. We want to bring the matrix to a form with such a property.
+The unknowns have been completely separated from each other. The column of $x$ is $(1,0,0)$, the column of $y$ is $(0,1,0)$, and the column of $z$ is $(0,0,1)$. We want to bring the matrix to a form with such a property.
 
 That form is called **reduced row echelon form**. A matrix is in this form when it has all four properties:
 
-1.  In any row that is not all zeros, its first non-zero entry is $1$. This $1$ is called the **leading $1$**.
+1.  In any row that is not all zeros, its first nonzero entry is $1$. This $1$ is called the **leading $1$**.
 
 2.  Any all-zero rows (if there are any) are grouped at the bottom of the matrix.
 
-3.  Considering two consecutive rows that are both not all zeros: the leading $1$ of the lower row lies to the right of the leading $1$ of the upper row.
+3.  For any two consecutive nonzero rows, the leading $1$ of the lower row lies to the right of the leading $1$ of the upper row.
 
 4.  In each column containing a leading $1$, all the remaining entries of that column are $0$.
 
 If a matrix has only the first three properties, we say the matrix is in **row echelon form**. So reduced row echelon form is just row echelon form with the fourth condition added.
 
-**Example 1.** We consider only the coefficient matrix, not yet augmented with the right-hand side column. The following three matrices are all in reduced row echelon form:
+**Example 1.** We consider only the coefficient matrix, without the right-hand side column. The following three matrices are all in reduced row echelon form:
 
 $$
 \left[ \begin{array}{ccc} 1 & 0 & 0 \end{array} \right],\qquad
@@ -64,7 +64,7 @@ $$
 
 
 
-The following three coefficient matrices also do not yet include the right-hand side column, but are only in row echelon form, not reduced (the column containing a leading $1$ still has a non-zero entry above or below it):
+The following three coefficient matrices are also shown without the right-hand side column; they are in row echelon form, not reduced (a column containing a leading $1$ still has a nonzero entry above it):
 
 $$
 \left[ \begin{array}{ccc} 1 & 4 & -3 \\ 0 & 1 & 6 \\ 0 & 0 & 1 \end{array} \right],\qquad
@@ -120,7 +120,7 @@ $$
 
 So the system has the unique solution $(3,-1,0,5)$.
 
-**Example 4.** But the reduced form is not always as pretty as in the example above. The following three matrices will give three different cases.
+**Example 4.** The reduced form is not always as neat as in the example above. The following three matrices will give three different cases.
 
 \(a\)
 
@@ -150,13 +150,13 @@ $$
 x=-1-3z,\qquad y=2+4z.
 $$
 
-Setting $z=t$ arbitrarily, the solution set is written as
+Setting $z=t$ arbitrarily, we write the solution set as
 
 $$
 x=-1-3t,\quad y=2+4t,\quad z=t.
 $$
 
-Each value of $t$ gives a different solution. For instance $t=0$ gives $(-1,2,0)$, while $t=1$ gives $(-4,6,1)$.
+Each value of $t$ gives a different solution. For instance, $t=0$ gives $(-1,2,0)$, while $t=1$ gives $(-4,6,1)$.
 
 \(c\)
 
@@ -173,14 +173,14 @@ $$
 Setting $y=s$, $z=t$ arbitrarily:
 
 $$
-x=4+5s-t,\quad y=s,\quad z=t. \tag{1}
+x=4+5s-t,\quad y=s,\quad z=t.
 $$
 
 People often use the letters $r,s,t,\dots$ (or $t_1,t_2,\dots$ when there are many unknowns) for parameters, as long as they do not collide with the names of the unknowns.
 
-When a system has infinitely many solutions, we usually describe the entire solution set by parameters such as $s,t$ above. That way of writing is called the **general solution**.
+When a system has infinitely many solutions, we usually describe the entire solution set using parameters such as $s$ and $t$ above. This parametric representation is called the **general solution**.
 
-**Definition 1.** If a linear system has infinitely many solutions then a set of parametric formulas from which, for specific numerical values of the parameters, we obtain every solution, is called the **general solution** of the system.
+**Definition 1.** If a linear system has infinitely many solutions, then a set of parametric formulas that generates every solution as the parameters vary over all real numbers is called the **general solution** of the system.
 
 ## The ordered elimination procedure
 
@@ -198,7 +198,7 @@ $$
 
 **Step 1.** Find the leftmost column that is not all zeros. In this matrix, that is the first column.
 
-**Step 2.** If the top entry of the column just found equals $0$, swap the first row with another row to bring a non-zero entry to that position. Here we may swap row one with row two.
+**Step 2.** If the top entry of the column just found equals $0$, swap the first row with another row to bring a nonzero entry to that position. Here we may swap row one with row two.
 
 $$
 \left[ \begin{array}{ccccc|c} 2 & 4 & -10 & 6 & 12 & 28 \\ 0 & 0 & -2 & 0 & 7 & 12 \\ 2 & 4 & -5 & 6 & -5 & -1 \end{array} \right].
@@ -222,7 +222,7 @@ $$
 
 
 
-**Step 5.** Cover the top row and return to Step 1 with the remaining part of the matrix. Continue until the whole matrix is in row echelon form. With the two remaining rows, the leftmost non-zero column is the third column: multiply row two by $-1/2$ to get a leading $1$, then subtract $5$ times the new row two from row three:
+**Step 5.** Cover the top row and return to Step 1 with the remaining part of the matrix. Continue until the whole matrix is in row echelon form. With the two remaining rows, the leftmost nonzero column is the third column: multiply row two by $-1/2$ to get a leading $1$, then subtract $5$ times the new row two from row three:
 
 $$
 \left[ \begin{array}{ccccc|c} 1 & 2 & -5 & 3 & 6 & 14 \\ 0 & 0 & 1 & 0 & -\frac72 & -6 \\ 0 & 0 & 5 & 0 & -17 & -29 \end{array} \right],\qquad
@@ -237,7 +237,7 @@ $$
 
 The matrix is now in row echelon form.
 
-**Step 6.** Starting from the last non-zero row, go upward, adding a suitable multiple of each row to the rows above to create zeros *above* the leading $1$'s. Add $7/2$ times row three to row two, subtract $6$ times row three from row one, then add $5$ times the new row two to row one:
+**Step 6.** Starting from the last nonzero row, go upward, adding a suitable multiple of each row to the rows above to create zeros *above* the leading $1$'s. Add $7/2$ times row three to row two, subtract $6$ times row three from row one, then add $5$ times the new row two to row one:
 
 $$
 \left[ \begin{array}{ccccc|c} 1 & 2 & -5 & 3 & 6 & 14 \\ 0 & 0 & 1 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 & 1 & 2 \end{array} \right],\qquad
@@ -247,11 +247,11 @@ $$
 
 The final matrix is in reduced row echelon form.
 
-The whole process just performed is **Gauss--Jordan elimination**. It can be split into two halves: going downward from top to eliminate the entries below each leading $1$, then going upward from bottom to eliminate the entries above.[^1]
+The whole process just performed is **Gauss–Jordan elimination**. It splits into two halves: a forward phase (going from top to bottom to eliminate the entries below each leading $1$) and a backward phase (going from bottom to top to eliminate the entries above them).[^1]
 
 If we stop after the first half, when the matrix has just reached row echelon form, we have **Gaussian elimination**.
 
-**Example 5.** Solve by Gauss--Jordan elimination the system
+**Example 5.** Solve the following system by Gauss–Jordan elimination:
 
 $$
 \begin{cases}
@@ -288,7 +288,7 @@ $$
 
 The downward phase is done because everything below the leading $1$'s is now zero.
 
-Upward phase: subtract $3$ times row three from row two, then add twice the new row two to row one:
+Begin the upward phase: subtract $3$ times row three from row two, and then add twice the new row two to row one:
 
 $$
 \left[ \begin{array}{cccccc|c} 1 & 3 & 0 & 4 & 2 & 0 & 0 \\ 0 & 0 & 1 & 2 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 1 & \frac13 \\ 0 & 0 & 0 & 0 & 0 & 0 & 0 \end{array} \right].
@@ -314,9 +314,9 @@ A linear system is called **homogeneous** if every right-hand side equals $0$.
 
 The special feature of a homogeneous system is that we always know one solution in advance: all unknowns equal to $0$. This solution is called the **trivial solution**; the remaining solutions (if any) are called **nontrivial solutions**.
 
-So for a homogeneous system we no longer ask "does the system have a solution?" It certainly does. What we need to care about is whether, besides the trivial solution, the system has any other solutions.
+So for a homogeneous system we no longer ask "does the system have a solution?" It certainly does. The real question is whether, besides the trivial solution, the system has any nontrivial solutions.
 
-If there is no other solution, the trivial solution is the unique solution. If there is one free variable, we can vary its value continuously and generate infinitely many solutions. With two equations in two unknowns
+If there is no other solution, the trivial solution is the unique solution. If there is at least one free variable, we can assign it any real value and generate infinitely many solutions. With two non-degenerate equations in two unknowns
 
 $$
 a_1x+b_1y=0,\qquad a_2x+b_2y=0,
@@ -335,7 +335,7 @@ x_1+3x_2-2x_3+2x_5=0 \\
 \end{cases} \tag{2}
 $$
 
-The augmented matrix of (2) is identical to Example 5, except that the last column is all zeros. So its reduced form is also the same as Example 5, except for the last column:
+The augmented matrix of (2) is identical to that of Example 5, except that the last column is all zeros. Therefore, its reduced form is also the same as that of Example 5, except for the last column:
 
 $$
 \left[ \begin{array}{cccccc|c} 1 & 3 & 0 & 4 & 2 & 0 & 0 \\ 0 & 0 & 1 & 2 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 & 0 \end{array} \right].
@@ -353,35 +353,35 @@ There is a noteworthy detail here. The last column was initially all zeros, so r
 
 All-zero rows also add no condition on solutions, since they correspond only to the equation $0=0$.
 
-Consider an $n$-unknown homogeneous system whose augmented matrix in reduced form has $r$ non-zero rows (with $r\le n$). Each non-zero row has a leading $1$, and each leading $1$ corresponds to a leading variable. So the system has $r$ leading variables and $n-r$ free variables:
+Consider an $n$-unknown homogeneous system whose augmented matrix in reduced form has $r$ nonzero rows (with $r\le n$). Each nonzero row has a leading $1$, and each leading $1$ corresponds to a leading variable. So the system has $r$ leading variables and $n-r$ free variables:
 
 $$
-x_{k_1}+(\sigma \text{free variables})=0,\quad x_{k_2}+(\sigma \text{free variables})=0,\quad\ldots \tag{4}
+x_{k_1}+(\text{linear combination of free variables})=0,\quad x_{k_2}+(\text{linear combination of free variables})=0,\quad\ldots \tag{4}
 $$
 
 
 
-**Theorem 1.** If a homogeneous system has $n$ unknowns and the reduced form of its augmented matrix has $r$ non-zero rows then the system has $n-r$ free variables.
+**Theorem 1.** If a homogeneous system has $n$ unknowns and the reduced form of its augmented matrix has $r$ nonzero rows, then the system has $n-r$ free variables.
 
-*Proof.* Each non-zero row contributes exactly one leading $1$ by property 3 of row echelon form, and each leading $1$ determines exactly one leading variable. The remaining $n-r$ unknowns are undetermined, that is, free. $\square$
+*Proof.* By properties 1 and 3 of row echelon form, each nonzero row has a leading $1$, and these leading $1$'s lie in distinct columns. Since the right-hand side column of a homogeneous system is all zeros, all $r$ leading $1$'s correspond to $r$ distinct leading variables. The remaining $n-r$ unknowns are undetermined, that is, free. $\square$
 
 Now consider the case where the number of unknowns exceeds the number of equations.
 
-A system with $m$ equations cannot have more than $m$ non-zero rows after reduction, so $r\le m$. If $m<n$, we have $n-r\ge 1$.
+A system with $m$ equations cannot have more than $m$ nonzero rows after reduction, so $r\le m$. If $m<n$, we have $n-r\ge 1$.
 
 The system has at least one free variable, so it has infinitely many solutions. Hence the following theorem:
 
 **Theorem 2.** A homogeneous system in which the number of unknowns exceeds the number of equations has infinitely many solutions.
 
-This theorem holds only for homogeneous systems. A non-homogeneous system can still have no solution when its equations contradict each other. The two equations $x+y=4$ and $2x+2y=9$ from the previous part are an example. If we add an unknown $z$ that does not appear in them, we still have three unknowns on two equations, but the system remains unsolvable.
+This theorem holds only for homogeneous systems. A non-homogeneous system can still have no solution when its equations contradict each other. The two equations $x+y=4$ and $2x+2y=9$ from the previous part are an example. If we add an unknown $z$ that does not appear in them, we have three unknowns in two equations, yet the system remains inconsistent.
 
-Looking back at Example 6: four equations, six unknowns. Without even eliminating, we already know it has infinitely many solutions.
+Look back at Example 6: it has four equations in six unknowns. Without even eliminating, we already know it has infinitely many solutions.
 
 ## Eliminate downward only, then substitute back
 
 Do we really need to go all the way to reduced row echelon form?
 
-Not necessarily. If the goal is only to find solutions, we can stop right after the downward phase, when the matrix has just reached row echelon form. From the last row, we find one unknown, then substitute upward into the rows above. This method is called **back-substitution**.
+Not necessarily. If the goal is only to find solutions, we can stop right after the downward phase, when the matrix has just reached row echelon form. From the last row, we solve for one unknown and then substitute upward into the rows above. This method is called **back-substitution**.
 
 **Example 7.** The row echelon form (not reduced) of the system in Example 5 is
 
@@ -421,7 +421,7 @@ $$
 
 exactly the answer of Example 5.
 
-**Example 8.** The following three matrices are all in row echelon form but not reduced. Read off directly the existence and uniqueness of solutions:
+**Example 8.** The following three matrices are all in row echelon form but not reduced. Determine directly whether each system has no solution, a unique solution, or infinitely many solutions:
 
 \(a\)
 
@@ -437,7 +437,7 @@ $$
 \left[ \begin{array}{cccc|c} 1 & -3 & 7 & 2 & 5 \\ 0 & 1 & 2 & -4 & 1 \\ 0 & 0 & 1 & 6 & 9 \\ 0 & 0 & 0 & 0 & 0 \end{array} \right]
 $$
 
-The last row is $0=0$ and can be dropped. The three unknowns $x_1,x_2,x_3$ corresponding to leading $1$'s are leading variables, $x_4$ is free: the system has infinitely many solutions.
+The last row is $0=0$ and can be dropped. The three unknowns $x_1,x_2,x_3$ corresponding to leading $1$'s are leading variables, and $x_4$ is free, so the system has infinitely many solutions.
 
 \(c\)
 
@@ -445,13 +445,13 @@ $$
 \left[ \begin{array}{cccc|c} 1 & -3 & 7 & 2 & 5 \\ 0 & 1 & 2 & -4 & 1 \\ 0 & 0 & 1 & 6 & 9 \\ 0 & 0 & 0 & 1 & 0 \end{array} \right]
 $$
 
-The last row gives $x_4=0$. Substituting into row three gives $x_3=9$, continuing into row two gives $x_2=-17$, into row one gives $x_1=-109$. The system has a unique solution.
+The last row gives $x_4=0$. Substituting into row three gives $x_3=9$; substituting into row two gives $x_2=-17$; and substituting into row one gives $x_1=-109$. The system has a unique solution.
 
 ## A few facts about row echelon form
 
-When reducing a matrix, we may choose different rows and a different order of operations, so the resulting row echelon form need not be the same. But if we continue reducing to reduced row echelon form then the final result is always the same: each matrix has a unique reduced row echelon form.
+When reducing a matrix, we may choose different rows and a different order of operations, so the resulting row echelon form need not be the same. But if we continue reducing to reduced row echelon form, then the final result is always the same: each matrix has a unique reduced row echelon form.
 
-Although row echelon forms may differ, the positions of the leading $1$'s do not change. These positions are called pivot positions, and the columns containing them are called pivot columns. The number of non-zero rows therefore does not change either.
+Although row echelon forms may differ, the positions of the leading $1$'s do not change. These positions are called pivot positions, and the columns containing them are called pivot columns. The number of nonzero rows therefore does not change either.
 
 **Example 9.** The row echelon form of the matrix in the algorithm section is
 
@@ -459,10 +459,10 @@ $$
 \left[ \begin{array}{ccccc|c} 1 & 2 & -5 & 3 & 6 & 14 \\ 0 & 0 & 1 & 0 & -\frac72 & -6 \\ 0 & 0 & 0 & 0 & 1 & 2 \end{array} \right].
 $$
 
-The leading $1$'s are at positions (row 1, column 1), (row 2, column 3), (row 3, column 5). These three positions are the pivot positions; the columns containing them are columns 1, 3, 5. If this is the augmented matrix of a system then the pivot columns are exactly the leading variables: in Example 5, the pivot columns are 1, 3, 6 and the leading variables are $x_1,x_3,x_6$.
+The leading $1$'s are at positions (row 1, column 1), (row 2, column 3), (row 3, column 5). These three positions are the pivot positions; the columns containing them are columns 1, 3, 5. If this is the augmented matrix of a system, then the pivot columns correspond directly to the leading variables: in Example 5, the pivot columns are 1, 3, 6 and the leading variables are $x_1,x_3,x_6$.
 
-Computers approximate numbers, so every computation carries rounding error. Over thousands of steps, that error can swell until the answer is useless. Such algorithms are called **unstable**. Numerical analysis studies how to control this error. Here, we need only one practical conclusion: Gauss--Jordan elimination costs about half as many operations again as Gaussian elimination, so programs solving large systems usually eliminate downward only, then substitute back.
+Computers approximate numbers, so every computation carries rounding error. Over thousands of steps, that error can swell until the answer is useless. Such algorithms are called **unstable**. Numerical analysis studies how to control this error. Here, we need only one practical conclusion: Gauss–Jordan elimination requires about 50% more operations than Gaussian elimination, so programs solving large systems usually eliminate downward only and then use back-substitution.
 
-The two questions left open last time now have answers. But throughout the last two parts, the matrix was only a place to record coefficients for row operations. In the next part, we will look at using matrices beyond solving systems of equations and operations on them.
+The two questions left open last time now have answers. But throughout the last two parts, the matrix was only a place to record coefficients for row operations. In the next part, we will look at using matrices beyond solving linear systems, as well as the operations we can perform on matrices themselves.
 
-[^1]: **Historical note.** Although versions of this method were known earlier, its role in scientific computation became clear when Gauss used it to compute the orbit of the small planet Ceres from scant data. On 1 January 1801, the Sicilian astronomer and Catholic priest Giuseppe Piazzi (1746--1826) discovered a faint celestial body that he believed to be a "missing planet". He named it Ceres, obtained a limited number of position observations, then lost sight of it as it approached the Sun. Gauss, then only 24 years old, took on the task of computing the orbit of Ceres from that data by a technique called "least squares", then solving the system of equations by the method known today as "Gaussian elimination". That work caused a sensation when Ceres reappeared after a year in the constellation Virgo, close to the position Gauss had predicted. The method was later presented and popularized by the German engineer Wilhelm Jordan in his geodesy book *Handbuch der Vermessungskunde*, published in 1888. *Sources:* NASA/JPL, "Ceres: Keeping Well-Guarded Secrets for 215 Years"; MacTutor, "Carl Friedrich Gauss"; S. C. Althoen and R. McLaughlin, "Gauss-Jordan Reduction: A Brief History," *The American Mathematical Monthly* 94(2), 1987, pp. 130--142, JSTOR 2322413; Stephen M. Stigler, "Gauss and the Invention of Least Squares," *The Annals of Statistics* 9(3), 1981, pp. 465--474, doi:10.1214/aos/1176345451.
+[^1]: **Historical note.** Although versions of this method were known earlier, its role in scientific computation became clear when Gauss used it to compute the orbit of the dwarf planet Ceres from scant data. On 1 January 1801, the Sicilian astronomer and Catholic priest Giuseppe Piazzi (1746–1826) discovered a faint celestial body that he believed to be a "missing planet". He named it Ceres, obtained a limited number of position observations, and then lost sight of it as it approached the Sun. Gauss, then only 24 years old, took on the task of computing the orbit of Ceres from those observations by a technique called "least squares" and then solving the resulting system of equations by the method known today as "Gaussian elimination". That work caused a sensation when Ceres reappeared after a year in the constellation Virgo, close to the position Gauss had predicted. The method was later presented and popularized by the German engineer Wilhelm Jordan in his geodesy book *Handbuch der Vermessungskunde*, published in 1888. *Sources:* NASA/JPL, "Ceres: Keeping Well-Guarded Secrets for 215 Years"; MacTutor, "Carl Friedrich Gauss"; S. C. Althoen and R. McLaughlin, "Gauss-Jordan Reduction: A Brief History," *The American Mathematical Monthly* 94(2), 1987, pp. 130–142, JSTOR 2322413; Stephen M. Stigler, "Gauss and the Invention of Least Squares," *The Annals of Statistics* 9(3), 1981, pp. 465–474, doi:10.1214/aos/1176345451.

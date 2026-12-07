@@ -63,7 +63,7 @@ $$
 
 
 
-Ba ma trận hệ số sau cũng chưa ghép cột vế phải, nhưng chỉ ở dạng bậc thang, chưa rút gọn (cột chứa số $1$ đầu còn có số khác $0$ ở trên hoặc dưới nó): 
+Ba ma trận hệ số sau cũng chưa ghép cột vế phải, nhưng chỉ ở dạng bậc thang, chưa rút gọn (cột chứa số $1$ đầu còn có số khác $0$ ở phía trên nó): 
 
 $$
 \left[ \begin{array}{ccc} 1 & 4 & -3 \\ 0 & 1 & 6 \\ 0 & 0 & 1 \end{array} \right],\qquad
@@ -172,7 +172,7 @@ $$
  Đặt $y=s$, $z=t$ tùy ý: 
 
 $$
-x=4+5s-t,\quad y=s,\quad z=t. \tag{1}
+x=4+5s-t,\quad y=s,\quad z=t.
 $$
 
  Người ta thường dùng các chữ $r,s,t,\dots$ (hoặc $t_1,t_2,\dots$ khi nhiều ẩn) cho tham số, miễn là không trùng tên với các ẩn.
@@ -355,14 +355,14 @@ Các hàng toàn $0$ cũng không thêm điều kiện gì cho nghiệm, vì ch�
 Xét một hệ thuần nhất $n$ ẩn mà dạng rút gọn của ma trận bổ sung có $r$ hàng khác $0$ (với $r\le n$). Mỗi hàng khác $0$ có một số $1$ đầu, mỗi số $1$ đầu ứng với một ẩn chính. Vậy hệ có $r$ ẩn chính và $n-r$ ẩn tự do: 
 
 $$
-x_{k_1}+(\sigma \text{các ẩn tự do})=0,\quad x_{k_2}+(\sigma \text{các ẩn tự do})=0,\quad\ldots \tag{4}
+x_{k_1}+(\text{tổ hợp tuyến tính các ẩn tự do})=0,\quad x_{k_2}+(\text{tổ hợp tuyến tính các ẩn tự do})=0,\quad\ldots \tag{4}
 $$
 
 
 
 **Định lý 1.** Nếu một hệ thuần nhất có $n$ ẩn và dạng rút gọn của ma trận bổ sung có $r$ hàng khác $0$ thì hệ có $n-r$ ẩn tự do.
 
-*Chứng minh.* Mỗi hàng khác $0$ đóng góp đúng một số $1$ đầu theo tính chất 3 của dạng bậc thang, và mỗi số $1$ đầu xác định đúng một ẩn chính. Còn lại $n-r$ ẩn không được xác định, tức là tự do. $\square$
+*Chứng minh.* Theo tính chất 1 và 3 của dạng bậc thang, mỗi hàng khác $0$ có đúng một số $1$ đầu và các số $1$ đầu này nằm ở các cột phân biệt. Vì cột vế phải của hệ thuần nhất toàn $0$, toàn bộ $r$ số $1$ đầu đều ứng với $r$ ẩn chính phân biệt. Còn lại $n-r$ ẩn không bị ràng buộc, tức là ẩn tự do. $\square$
 
 Bây giờ thử xét trường hợp số ẩn còn nhiều hơn số phương trình.
 
