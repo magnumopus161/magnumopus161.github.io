@@ -3,7 +3,7 @@ title: "A Letter to My Sixteen-Year-Old Self: If Only Linear Algebra Had Been Ta
 description: "Part 2 of a linear algebra series for high school: Gauss and Gauss-Jordan elimination, row echelon form, reduced row echelon form, and how to read a system's solutions directly from the matrix."
 date: 2026-09-19
 category: "Linear Algebra"
-tags: ["Linear Algebra", "Math"]
+tags: ["Linear Algebra"]
 draft: false
 lang: en
 translationKey: khu-gauss-jordan

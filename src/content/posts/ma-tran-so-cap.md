@@ -3,7 +3,7 @@ title: "Gửi Tôi Của Năm Mười Sáu Tuổi: Giá Như Khi Ấy Đại S�
 description: "Kì 5 chuỗi đại số tuyến tính cho THPT: một phép biến đổi hàng là một phép nhân ở bên trái, cả dãy biến đổi gộp thành một phép nhân, bốn điều kiện tương đương quyết định khả nghịch, và thuật toán tìm nghịch đảo bằng cách ghép ma trận đơn vị vào bên phải."
 date: 2026-09-29
 category: "Đại số tuyến tính"
-tags: ["Đại số tuyến tính", "THPT", "Ma trận", "Nghịch đảo", "Khử Gauss"]
+tags: ["Linear Algebra"]
 draft: false
 lang: vi
 translationKey: ma-tran-so-cap

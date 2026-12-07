@@ -3,7 +3,7 @@ title: "A Letter to My Sixteen-Year-Old Self: If Only Linear Algebra Had Been Ta
 description: "Part 4 of a linear algebra series for high school: what the inverse matrix is, when a matrix is invertible, the formula for 2x2 matrices, and the properties of inverses."
 date: 2026-09-28
 category: "Linear Algebra"
-tags: ["Linear Algebra", "Math"]
+tags: ["Linear Algebra"]
 draft: false
 lang: en
 translationKey: nghich-dao-ma-tran

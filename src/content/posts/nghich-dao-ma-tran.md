@@ -3,7 +3,7 @@ title: "Gửi Tôi Của Năm Mười Sáu Tuổi: Giá Như Khi Ấy Đại S�
 description: "Kì 4 chuỗi đại số tuyến tính cho THPT: ma trận nghịch đảo là gì, khi nào một ma trận khả nghịch, công thức cho ma trận cỡ hai, và các tính chất của nghịch đảo."
 date: 2026-09-28
 category: "Đại số tuyến tính"
-tags: ["Đại số tuyến tính","Toán học"]
+tags: ["Linear Algebra"]
 draft: false
 lang: vi
 translationKey: nghich-dao-ma-tran

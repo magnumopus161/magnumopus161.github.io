@@ -3,7 +3,7 @@ title: "A Letter to My Sixteen-Year-Old Self: If Only Linear Algebra Had Been Ta
 description: "Part 3 of a linear algebra series for high school: what a matrix is, addition and scalar multiplication, row-by-column matrix multiplication, its properties, and transposition."
 date: 2026-09-27
 category: "Linear Algebra"
-tags: ["Linear Algebra", "Math"]
+tags: ["Linear Algebra"]
 draft: false
 lang: en
 translationKey: ma-tran-va-phep-toan

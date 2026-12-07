@@ -3,7 +3,7 @@ title: "A Letter to My Sixteen-Year-Old Self: If Only Linear Algebra Had Been Ta
 description: "Part 5 of a linear algebra series for high school: every elementary row operation is a left multiplication by an elementary matrix, sequences of operations become one product, four equivalent conditions for invertibility, and the augmented-matrix algorithm for finding inverses."
 date: 2026-09-29
 category: "Linear Algebra"
-tags: ["Linear Algebra", "High School", "Matrix", "Inverse", "Gaussian Elimination"]
+tags: ["Linear Algebra"]
 draft: false
 lang: en
 translationKey: ma-tran-so-cap

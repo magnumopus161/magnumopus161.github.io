@@ -3,7 +3,7 @@ title: "A Letter to My Sixteen-Year-Old Self: If Only Linear Algebra Had Been Ta
 description: "Part 1 of a linear algebra series for high school: what a system of linear equations is, the geometric picture of two equations in two unknowns, the three possible solution cases, and why we write systems in matrix form."
 date: 2026-09-18
 category: "Linear Algebra"
-tags: ["Linear Algebra", "Math"]
+tags: ["Linear Algebra"]
 draft: false
 lang: en
 translationKey: he-phuong-trinh-ma-tran

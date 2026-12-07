@@ -3,7 +3,7 @@ title: "Gửi Tôi Của Năm Mười Sáu Tuổi: Giá Như Khi Ấy Đại S�
 description: "Kì 1 chuỗi đại số tuyến tính cho THPT: hệ phương trình tuyến tính là gì, nghiệm hình học của hai phương trình hai ẩn, ba khả năng nghiệm của một hệ, và vì sao nên viết hệ dưới dạng ma trận."
 date: 2026-09-18
 category: "Đại số tuyến tính"
-tags: ["Đại số tuyến tính","Toán học"]
+tags: ["Linear Algebra"]
 draft: false
 lang: vi
 translationKey: he-phuong-trinh-ma-tran

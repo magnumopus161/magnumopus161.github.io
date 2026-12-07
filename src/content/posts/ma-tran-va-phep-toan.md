@@ -3,7 +3,7 @@ title: "Gửi Tôi Của Năm Mười Sáu Tuổi: Giá Như Khi Ấy Đại S�
 description: "Kì 3 chuỗi đại số tuyến tính cho THPT: ma trận là gì, cộng và nhân vô hướng, nhân ma trận qua quy tắc hàng–cột, các tính chất của phép nhân, và phép chuyển vị."
 date: 2026-09-27
 category: "Đại số tuyến tính"
-tags: ["Đại số tuyến tính","Toán học"]
+tags: ["Linear Algebra"]
 draft: false
 lang: vi
 translationKey: ma-tran-va-phep-toan

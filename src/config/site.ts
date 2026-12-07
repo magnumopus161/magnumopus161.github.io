@@ -43,7 +43,7 @@ export const SOCIALS: { label: string; href: string; icon: SocialIcon }[] = [
 export const ANNOUNCEMENT = {
   title: 'Announcement',
   body: '✦ New blog, fresh start - go read the first post!',
-  href: '/posts/hello',
+  href: '/posts/he-phuong-trinh-ma-tran/',
   linkLabel: 'Read now',
   dismissible: true,
 } as const;
