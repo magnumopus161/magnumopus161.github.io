@@ -11,20 +11,20 @@
 
   <!-- box text -->
   <text x="190" y="68" text-anchor="middle" fill="#e63e8f" font-size="14" font-weight="bold">(a)</text>
-  <text x="190" y="94" text-anchor="middle" fill="#0f172a">A invertible</text>
-  <text x="190" y="116" text-anchor="middle" fill="#475569" font-size="14">there exists A⁻¹ with AA⁻¹ = A⁻¹A = I</text>
+  <text x="190" y="94" text-anchor="middle" fill="#0f172a">A khả nghịch</text>
+  <text x="190" y="116" text-anchor="middle" fill="#475569" font-size="14">tồn tại A⁻¹ với AA⁻¹ = A⁻¹A = I</text>
 
   <text x="580" y="68" text-anchor="middle" fill="#e63e8f" font-size="14" font-weight="bold">(b)</text>
-  <text x="580" y="94" text-anchor="middle" fill="#0f172a">Ax = 0 has only</text>
-  <text x="580" y="116" text-anchor="middle" fill="#0f172a">the trivial solution</text>
+  <text x="580" y="94" text-anchor="middle" fill="#0f172a">A<tspan font-weight="bold">x</tspan> = <tspan font-weight="bold">0</tspan> chỉ có</text>
+  <text x="580" y="116" text-anchor="middle" fill="#0f172a">nghiệm tầm thường</text>
 
   <text x="580" y="212" text-anchor="middle" fill="#e63e8f" font-size="14" font-weight="bold">(c)</text>
-  <text x="580" y="238" text-anchor="middle" fill="#0f172a">reduced row echelon form</text>
-  <text x="580" y="260" text-anchor="middle" fill="#0f172a">of A is the identity matrix</text>
+  <text x="580" y="238" text-anchor="middle" fill="#0f172a">dạng bậc thang rút gọn</text>
+  <text x="580" y="260" text-anchor="middle" fill="#0f172a">của A là ma trận đơn vị</text>
 
   <text x="190" y="212" text-anchor="middle" fill="#e63e8f" font-size="14" font-weight="bold">(d)</text>
-  <text x="190" y="238" text-anchor="middle" fill="#0f172a">A is a product of</text>
-  <text x="190" y="260" text-anchor="middle" fill="#0f172a">elementary matrices</text>
+  <text x="190" y="238" text-anchor="middle" fill="#0f172a">A là tích của</text>
+  <text x="190" y="260" text-anchor="middle" fill="#0f172a">các ma trận sơ cấp</text>
 
   <!-- cycle arrows -->
   <line x1="352" y1="88" x2="416" y2="88" stroke="#2563eb" stroke-width="2.5" marker-end="url(#bl)"/>
@@ -32,5 +32,5 @@
   <line x1="416" y1="232" x2="352" y2="232" stroke="#2563eb" stroke-width="2.5" marker-end="url(#bl)"/>
   <line x1="190" y1="178" x2="190" y2="142" stroke="#2563eb" stroke-width="2.5" marker-end="url(#bl)"/>
 
-  <text x="390" y="310" text-anchor="middle" fill="#475569" font-size="14">a closed loop, so the four conditions are equivalent</text>
+  <text x="390" y="310" text-anchor="middle" fill="#475569" font-size="14">một vòng khép kín, nên bốn điều kiện này tương đương nhau</text>
 </svg>

@@ -25,14 +25,16 @@
   <text x="54" y="267" fill="#64748b" font-style="italic">O</text>
 
   <polygon points="70,250 114,250 114,206 70,206" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>
-  <text x="80" y="243" fill="#64748b" font-size="13">unit square</text>
+  <line x1="84" y1="152" x2="84" y2="203" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <text x="78" y="144" fill="#64748b" font-size="13">unit square</text>
 
   <polygon points="70,250 158,250 202,206 114,206" fill="#e63e8f" fill-opacity="0.16" stroke="#e63e8f" stroke-width="2.5"/>
   <line x1="70" y1="250" x2="158" y2="250" stroke="#2563eb" stroke-width="2.5" marker-end="url(#bl)"/>
   <line x1="70" y1="250" x2="114" y2="206" stroke="#2563eb" stroke-width="2.5" marker-end="url(#bl)"/>
-  <text x="150" y="272" text-anchor="middle" fill="#2563eb">(2, 0)</text>
-  <text x="86" y="200" fill="#2563eb">(1, 1)</text>
-  <text x="164" y="232" fill="#e63e8f" font-weight="bold">area = 2</text>
+  <text x="158" y="272" text-anchor="middle" fill="#2563eb">(2, 0)</text>
+  <text x="114" y="196" text-anchor="middle" fill="#2563eb">(1, 1)</text>
+  <line x1="204" y1="190" x2="176" y2="218" stroke="#e63e8f" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="208" y="186" fill="#e63e8f" font-weight="bold">area = 2</text>
 
   <text x="158" y="306" text-anchor="middle" fill="#0f172a" font-weight="bold">ad − bc = 2·1 − 1·0 = 2</text>
   <text x="158" y="326" text-anchor="middle" fill="#475569" font-size="14">area scaled by 2</text>
@@ -61,10 +63,11 @@
 
   <line x1="470" y1="250" x2="558" y2="162" stroke="#e63e8f" stroke-width="4" stroke-linecap="round"/>
   <line x1="470" y1="250" x2="514" y2="206" stroke="#2563eb" stroke-width="2.5" marker-end="url(#bl)"/>
-  <text x="566" y="164" fill="#e63e8f" font-weight="bold">whole plane crushed</text>
-  <text x="566" y="184" fill="#e63e8f" font-weight="bold">down to a line</text>
-  <text x="490" y="222" fill="#2563eb" font-size="13">column 1 = column 2 = (1, 1)</text>
-  <text x="470" y="240" fill="#64748b" font-size="13">area = 0</text>
+  <text x="566" y="160" fill="#e63e8f" font-weight="bold">whole plane collapsed</text>
+  <text x="566" y="180" fill="#e63e8f" font-weight="bold">onto a line</text>
+  <line x1="530" y1="212" x2="517" y2="207" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <text x="534" y="216" fill="#2563eb" font-size="13">column 1 = column 2 = (1, 1)</text>
+  <text x="534" y="236" fill="#64748b" font-size="13">area = 0</text>
 
   <text x="558" y="306" text-anchor="middle" fill="#0f172a" font-weight="bold">ad − bc = 1·1 − 1·1 = 0</text>
   <text x="558" y="326" text-anchor="middle" fill="#475569" font-size="14">parallelogram becomes a segment</text>

@@ -20,18 +20,15 @@ vocab:
 
 Most of us first encountered systems of two equations in two unknowns in middle school:
 
-
 $$
 \begin{cases} x+y=5\\ 2x-y=1. \end{cases}
 $$
 
-
-
 We already know how to solve systems like this using substitution or elimination. In the elimination method, we multiply the equations by suitable numbers and then add or subtract them to eliminate one unknown.
 
-When a system has two or three unknowns, we can still solve it by hand. But with dozens, hundreds, or thousands of unknowns and equations, writing out the equations and eliminating unknowns one by one becomes unwieldy and time-consuming. Therefore, one of the fundamental problems linear algebra addresses is:
+When a system has two or three unknowns, we can still solve it by hand. But with dozens, hundreds, or thousands of unknowns and equations, writing out the equations and eliminating unknowns one by one becomes unwieldy and time-consuming. Therefore, linear algebra starts with two basic questions:
 
-> Determine whether a given system of linear equations is consistent and, if so, find a systematic method for solving it.
+> How can we tell whether any given system of linear equations has a solution—that is, whether it is **consistent** rather than **inconsistent** (having no solution)—and is there a systematic procedure for solving every linear system?
 
 A systematic method for solving such systems was already described nearly two thousand years ago. The Chinese book *The Nine Chapters on the Mathematical Art* posed the following problem: three bundles of top-grade grain, two bundles of medium-grade grain, and one bundle of low-grade grain yield $39$ *dou*; two bundles of top-grade, three of medium-grade, and one of low-grade grain yield $34$ *dou*; and one bundle of top-grade, two of medium-grade, and three of low-grade grain yield $26$ *dou*. How many *dou* of grain does one bundle of each grade yield?
 
@@ -40,8 +37,6 @@ Let the numbers of *dou* yielded by one bundle of top-grade, medium-grade, and l
 $$
 \begin{cases} 3x+2y+z=39\\ 2x+3y+z=34\\ x+2y+3z=26. \end{cases}
 $$
-
-
 
 With three unknowns and three equations, substitution is still possible, but the calculations quickly become cumbersome. Moreover, mathematicians of that era did not use algebraic symbols such as $x$, $y$, and $z$. They arranged the numbers with counting rods on a counting board and performed elimination directly on those numbers. At the end of this post, we will solve this very problem using their method.
 
@@ -107,7 +102,7 @@ These three pairs are all solutions of $2x+3y=5$, so the three corresponding poi
 
 The three solutions above were obtained by guessing. The line $2x+3y=5$ has infinitely many points, and guessing pair by pair never exhausts them. With a few solutions already in hand, is there a way to use them to make new solutions without continuing to guess? The left-hand side $ax+by$ is built from only two operations: multiplication by a number, and addition. So the first two operations worth trying on solutions are also those two: adding two pairs of numbers together, and multiplying a pair of numbers by a number. Let us see whether they still give solutions.
 
-To add two solutions, we identify each pair $(x,y)$ with the position vector $\overrightarrow{OM}$ from the origin $O$ to the point $M(x,y)$. While we do not add geometric points directly, we can add two vectors and multiply a vector by a number coordinate by coordinate, just as in high school.
+To add two solutions, we identify each pair $(x,y)$ with the position vector $\overrightarrow{OM}$ from the origin $O$ to the point $M(x,y)$. While we do not add geometric points directly, we can add two vectors and multiply a vector by a number coordinate by coordinate, just as in standard coordinate geometry.
 
 *Notation. In this section, vectors are denoted by lowercase letters with an arrow above them, such as $\vec{u}$ and $\vec{v}$.*
 
@@ -116,8 +111,6 @@ Try adding the first two solutions.
 $$
 (1,1)+(4,-1)=(5,0),\qquad L(5,0)=2\cdot5+3\cdot0=10.
 $$
-
-
 
 ![Sum of two solutions](/images/he-phuong-trinh-ma-tran/tong-hai-nghiem.svg)
 
@@ -143,7 +136,7 @@ This time $9$ is neither twice $5$ nor twice $4$. It is exactly the sum $5+4$. S
 
 ![Adding two vectors](/images/he-phuong-trinh-ma-tran/cong-hai-vector.svg)
 
-The figure above shows what this property looks like. Each dashed line groups together the points giving the same value of $L$, and the lines $L=4$, $L=5$, $L=9$ are parallel to one another. The endpoint of $\vec{u}$ lies on the line $L=5$, and the endpoint of $\vec{v}$ lies on the line $L=4$. When we add the two vectors by the parallelogram rule, the fourth vertex of the parallelogram is the endpoint of $\vec{u}+\vec{v}$, and it lies exactly on the line $L=9$—the line with value $5+4$.
+The figure above shows what this property looks like. Each dashed line groups together the points giving the same value of $L$, and the lines $L=4$, $L=5$, $L=9$ are parallel to one another. The tip of $\vec{u}$ lies on the line $L=5$, and the tip of $\vec{v}$ lies on the line $L=4$. When we add the two vectors by the parallelogram rule, the fourth vertex of the parallelogram is the tip of $\vec{u}+\vec{v}$, and it lies exactly on the line $L=9$—the line with value $5+4$.
 
 Now try multiplying a solution by a number. Doubling the solution $(1,1)$ to $(2,2)$ gives
 
@@ -151,13 +144,11 @@ $$
 L(2,2)=10=2\cdot L(1,1).
 $$
 
-
-
 ![Doubling a solution](/images/he-phuong-trinh-ma-tran/gap-doi.svg)
 
-Doubling a vector doubles its distance from the origin, placing its endpoint on the line $L=10$, which lies twice as far from the origin as $L=5$.
+Doubling a vector doubles its distance from the origin, placing its tip on the line $L=10$, which lies twice as far from the origin as $L=5$.
 
-The two equalities $L(3,1)=L(1,1)+L(2,0)$ and $L(2,2)=2L(1,1)$ — do they hold for every pair of numbers and all $a,b$, or were they coincidences for the numbers just chosen? If they always hold, we will know in advance what number $L$ produces when two solutions are added or a solution is multiplied by a number, without having to try each case.
+Do the two equalities $L(3,1)=L(1,1)+L(2,0)$ and $L(2,2)=2L(1,1)$ hold for every pair of numbers and all $a,b$, or were they coincidences of the numbers we just chose? If they always hold, we will know in advance what number $L$ produces when two solutions are added or a solution is multiplied by a number, without having to try each case.
 
 ### The two properties of $L$
 
@@ -173,7 +164,7 @@ $$
 \vec{u}+\vec{v}=(x_1+x_2,\;y_1+y_2).
 $$
 
-Apply $L$ to this vector—that is, substitute $x=x_1+x_2$ and $y=y_1+y_2$ into $ax+by$, and then expand the parentheses and regroup.
+Apply $L$ to this vector—that is, substitute $x=x_1+x_2$ and $y=y_1+y_2$ into $ax+by$, then distribute and regroup.
 
 $$
 \begin{aligned}
@@ -183,7 +174,7 @@ L(\vec{u}+\vec{v}) &= a(x_1+x_2)+b(y_1+y_2) \\
 \end{aligned}
 $$
 
-Add the two vectors first, then feed them into $L$ — or feed each vector into $L$ first, then add the two results — either way gives the same number.
+Whether you add the two vectors first and then feed them into $L$, or feed each vector into $L$ first and then add the two results, you get the same number.
 
 For multiplication, take any $\vec{u}=(x,y)$ and any number $k$.
 
@@ -191,21 +182,21 @@ $$
 L(k\vec{u})=a(kx)+b(ky)=k(ax+by)=kL(\vec{u}).
 $$
 
-Multiply the vector by $k$ and the result of $L$ is also multiplied by $k$.
+Multiplying the vector by $k$ multiplies the output of $L$ by $k$ as well.
 
-Both computations rely only on expanding parentheses, so they hold for all $a,b$ and all vectors, not just the specific numbers we chose earlier.
+Both computations rely only on distributing and regrouping, so they hold for all $a,b$ and all vectors, not just the specific numbers we chose earlier.
 
 $$
 L(\vec{u}+\vec{v})=L(\vec{u})+L(\vec{v}),\qquad L(k\vec{u})=kL(\vec{u}).
 $$
 
-The figure below illustrates these two properties for arbitrary vectors. When we add two vectors, the fourth vertex of the parallelogram lies on the line with value $L(\vec{u})+L(\vec{v})$. When we multiply a vector by $2$ or $3$, its endpoint lies on the line with value $2$ or $3$ times as large.
+The figure below illustrates these two properties for arbitrary vectors. When we add two vectors, the fourth vertex of the parallelogram lies on the line with value $L(\vec{u})+L(\vec{v})$. When we multiply a vector by $2$ or $3$, its tip lies on the line with value $2$ or $3$ times as large.
 
 ![The two properties of solutions](/images/he-phuong-trinh-ma-tran/hai-tinh-chat.en.svg)
 
 More generally, a function between vector spaces that preserves vector addition and scalar multiplication is called a **linear map**, one of the central concepts of linear algebra.
 
-> **Historical note.** The two equalities above were used long before they became a definition. In 1844, Hermann Grassmann wrote the book *Ausdehnungslehre*, in which he added directed quantities and multiplied them by numbers following exactly the rules we just used. The book was hard to read and almost nobody noticed it. In 1888, Giuseppe Peano revisited Grassmann's work and wrote *Calcolo geometrico*. In Chapter IX, he listed axioms for a set with addition and multiplication by numbers, very close to today's definition of a vector space, and then called a transformation linear when it preserves addition. Peano did not invent the property $L(\vec{u}+\vec{v})=L(\vec{u})+L(\vec{v})$. He recognized that it was what the old operations had in common, and took it as the definition.
+> **Historical note.** The two equalities above were used long before they became a definition. In 1844, Hermann Grassmann wrote the book *Ausdehnungslehre*, in which he added directed quantities and multiplied them by numbers following exactly the rules we just used. The book was hard to read and almost nobody noticed it. In 1888, Giuseppe Peano revisited Grassmann's work and wrote *Calcolo geometrico*. In Chapter IX, he listed axioms for a set with addition and multiplication by numbers, very close to today's definition of a vector space, and then defined a linear transformation (which he called *distributive*) by requiring it to preserve both vector addition and scalar multiplication. Peano did not invent the two properties $L(\vec{u}+\vec{v})=L(\vec{u})+L(\vec{v})$ and $L(k\vec{u})=kL(\vec{u})$. He recognized that they were what the old operations had in common, and took them as the definition.
 
 ### When is the sum of two solutions still a solution?
 
@@ -237,9 +228,9 @@ L(\alpha\vec{u}+\beta\vec{v}) &= L(\alpha\vec{u})+L(\beta\vec{v}) \\
 \end{aligned}
 $$
 
-Any finite linear combination $\sum_{i=1}^{k}\alpha_i\vec{u}_i$ of solutions to a homogeneous linear equation is also a solution. This property is known as the superposition principle. In the figure, $2x+3y=0$ is the line through the origin. Add two vectors lying on it, or stretch a vector threefold, and we stay on that line.
+Every expression of the form $\alpha\vec{u}+\beta\vec{v}$ formed from two solutions—called a **linear combination** of $\vec{u}$ and $\vec{v}$—is therefore also a solution (and the same holds for any finite linear combination $\sum_{i=1}^{k}\alpha_i\vec{u}_i$). This property is known as the superposition principle. In the figure, $2x+3y=0$ is the line through the origin. Add two vectors lying on it, or stretch a vector threefold, and we stay on that line.
 
-![Homogeneous system through the origin](/images/he-phuong-trinh-ma-tran/thuan-nhat-qua-goc.svg)
+![Homogeneous system through the origin](/images/he-phuong-trinh-ma-tran/thuan-nhat-qua-goc.en.svg)
 
 An equation whose right-hand side is nonzero does not have this property. So, in the Definitions section, the case where the right-hand side equals $0$ will have its own name.
 
@@ -249,7 +240,7 @@ An equation whose right-hand side is nonzero does not have this property. So, in
 
 Now let us return to the question at the start of the section: how to generate new solutions from solutions we already have.
 
-With $2x+3y=0$ this is easy, because adding two solutions or multiplying a solution by a number still gives a solution. With $2x+3y=5$ it breaks, and the problem comes from the nonzero constant $5$ on the right-hand side. Therefore, we can try reducing the problem to the case already handled—that is, eliminating the $5$ to return to right-hand side $0$.
+With $2x+3y=0$ this is easy, because adding two solutions or multiplying a solution by a number still gives a solution. With $2x+3y=5$ it breaks, and the problem comes from the nonzero constant $5$ on the right-hand side: each solution carries a $5$, so adding two solutions turns it into $10$. Therefore, we can try reducing the problem to the case already handled—that is, eliminating the $5$ to return to right-hand side $0$.
 
 Adding two solutions doubles the right-hand side to $10$, whereas subtracting them cancels it out. Take the two guessed solutions $\vec{p}=(1,1)$ and $\vec{q}=(4,-1)$, then set
 
@@ -293,7 +284,7 @@ $$
 2m+3n=0,\qquad\text{that is,}\qquad n=-\frac{2}{3}m.
 $$
 
-Substituting into the coordinates of the difference,
+Substituting $n=-\frac{2}{3}m$ into $\vec{w}-\vec{p}=(m,n)$,
 
 $$
 \vec{w}-\vec{p}=\left(m,\;-\frac{2}{3}m\right)=\frac{m}{3}\,(3,-2)=\frac{m}{3}\,\vec{a}.
@@ -305,11 +296,9 @@ $$
 (x,y)=(1+3t,\;1-2t),\qquad t\in\mathbb{R}.
 $$
 
-
-
 ![From two solutions to all solutions](/images/he-phuong-trinh-ma-tran/tu-hai-nghiem.svg)
 
-In the figure, $\vec{a}$ lies on the line $2x+3y=0$ through the origin. Placing $\vec{a}$ at the endpoint of $\vec{p}$ moves us along the line $2x+3y=5$. Letting $t$ run over all real numbers, the point $\vec{p}+t\vec{a}$ runs over that entire line.
+In the figure, $\vec{a}$ lies on the line $2x+3y=0$ through the origin. Placing $\vec{a}$ at the tip of $\vec{p}$ moves us along the line $2x+3y=5$. Letting $t$ run over all real numbers, the point $\vec{p}+t\vec{a}$ runs over that entire line.
 
 Anyone who has learned the parametric equation of a line will recognize this as exactly that, with $\vec{a}$ as the direction vector. Here, the direction vector appears from the difference of two solutions, without needing to be known in advance.
 
@@ -321,9 +310,9 @@ $$
 L(x,y,z)=a_1x+a_2y+a_3z,
 $$
 
-and the equation $L(x,y,z)=d$ is a plane in space, like the three equations of the grain-bundle problem. The figure below is the plane $x+y+z=3$.
+and (when $a_1,a_2,a_3$ are not simultaneously zero) the equation $L(x,y,z)=d$ is a plane in space, like the three equations of the grain-bundle problem. The figure below shows the first-octant triangular slice of the plane $x+y+z=3$, bounded by its three axis intercepts.
 
-![Plane in Oxyz space](/images/he-phuong-trinh-ma-tran/mat-phang-oxyz.svg)
+![First-octant triangular slice of the plane x + y + z = 3 in Oxyz](/images/he-phuong-trinh-ma-tran/mat-phang-oxyz.svg)
 
 For instance, with $L(x,y,z)=2x-y+3z$ we have
 
@@ -331,9 +320,7 @@ $$
 L(1,2,4)=2\cdot1-2+3\cdot4=12.
 $$
 
-
-
-With $n$ unknowns, a vector has $n$ coordinates. An arrow can no longer be drawn, so we write vectors in bold, $\mathbf{x}=(x_1,\ldots,x_n)$. Adding vectors and multiplying a vector by a number still act coordinate by coordinate.
+With $n$ unknowns, a vector has $n$ coordinates. An arrow can no longer be drawn, so we write vectors in bold as ordered $n$-tuples, $\mathbf{x}=(x_1,\ldots,x_n)$ (in Part 3 we will also write vectors as single-column matrices). Adding vectors and multiplying a vector by a number still act coordinate by coordinate.
 
 $$
 L(\mathbf{x})=a_1x_1+\cdots+a_nx_n.
@@ -369,8 +356,6 @@ $$
 L(\alpha \mathbf{u}+\beta \mathbf{v})=L(\alpha \mathbf{u})+L(\beta \mathbf{v})=\alpha L(\mathbf{u})+\beta L(\mathbf{v})=0.
 $$
 
-
-
 ### Definitions
 
 The expressions we have met from the start of the section all have the same form
@@ -394,8 +379,6 @@ If the equation is used to represent a line or a plane, the coefficients $a_i$ m
 $$
 a_1x + a_2y = b \quad (a_1, a_2 \text{ not simultaneously } 0) \tag{2}
 $$
-
-
 
 $$
 a_1x + a_2y + a_3z = b \quad (a_1, a_2, a_3 \text{ not simultaneously } 0). \tag{3}
@@ -421,8 +404,6 @@ $$
 x + 3y = 7, \quad x_1 - 2x_2 - 3x_3 + x_4 = 0,
 $$
 
-
-
 $$
 \frac{1}{2}x - y + 3z = -1, \quad x_1 + x_2 + \cdots + x_n = 1.
 $$
@@ -432,8 +413,6 @@ The following equations are not linear.
 $$
 x + 3y^2 = 4, \quad 3x + 2y - xy = 5,
 $$
-
-
 
 $$
 \sin x + y = 0, \quad \sqrt{x_1} + 2x_2 + x_3 = 1.
@@ -449,12 +428,9 @@ If $f$ were linear, then $f(0,2)$ would have to equal $2f(0,1)$. In fact $12\neq
 
 ## Systems of equations and solutions
 
-
 $$
 \begin{cases} 5x + y = 3 \\ 2x - y = 4 \end{cases} \tag{5}
 $$
-
-
 
 $$
 \begin{cases}
@@ -463,15 +439,11 @@ $$
 \end{cases} \tag{6}
 $$
 
-
-
 With two or three equations, we can still give each coefficient its own name. But as the numbers of equations and unknowns grow, that approach quickly becomes unwieldy. We need notation for a very simple phrase: the coefficient of the $j$-th unknown in the $i$-th equation. We denote it by $a_{ij}$: the index $i$ indicates the equation, and $j$ indicates the unknown. For instance in (6), $a_{12}=-1$, because $-1$ is the coefficient of $x_2$ in the first equation. Arrange the coefficients of (6) into a small table:
 
 $$
 \begin{array}{c|ccc} & x_1 & x_2 & x_3\\ \hline \text{Eq. 1} & 4 & -1 & 3\\ \text{Eq. 2} & 3 & 1 & 9 \end{array}
 $$
-
-
 
 In that table, $i$ becomes the row number and $j$ becomes the column number: $a_{12}=-1$ sits in row 1, column 2, and $a_{23}=9$ sits in row 2, column 3. With that notation, a system of $m$ equations in $n$ unknowns is written as:
 
@@ -502,7 +474,7 @@ Satisfying the first equation means the point $(x,y)$ lies on the first line.
 
 Satisfying the second equation means it lies on the second line.
 
-So a solution of the system is exactly a point lying on both lines — that is, an intersection point.
+So a solution of the system is exactly a point lying on both lines—that is, an intersection point.
 
 The two lines can:
 
@@ -626,15 +598,13 @@ $$
 0=-6.
 $$
 
-
-
 **Example 4.** Infinitely many solutions
 
 $$
 \begin{cases} 4x - 2y = 1 \\ 16x - 8y = 4 \end{cases}
 $$
 
-What is worth noticing here is not the elimination step itself, but the fact that the second equation is already $4$ times the first: multiplying $4x-2y=1$ by $4$ gives exactly $16x-8y=4$. So the two equations are in fact the same condition written twice. Any point satisfying the first equation automatically satisfies the second, so the two lines coincide and the system is left with a single equation in two unknowns. Solving for $x$: $x = \frac{1}{4} + \frac{1}{2}y$. Here $y$ is free to take any value: choose $y = t$ arbitrarily, and then $x = \frac{1}{4} + \frac{1}{2}t$. The solution is $x = \frac{1}{4} + \frac{1}{2}t,\ y = t$ with $t\in\mathbb R$.
+What is worth noticing here is not the elimination step itself, but the fact that the second equation is already $4$ times the first: multiplying $4x-2y=1$ by $4$ gives exactly $16x-8y=4$. So the two equations are in fact the same condition written twice. Any point satisfying the first equation automatically satisfies the second, so the two lines coincide and the system is left with a single equation in two unknowns. Solving for $x$ gives $x = \frac{1}{4} + \frac{1}{2}y$. Here $y$ is free to take any value: choose $y = t$ arbitrarily, and then $x = \frac{1}{4} + \frac{1}{2}t$. The solution is $x = \frac{1}{4} + \frac{1}{2}t,\ y = t$ with $t\in\mathbb{R}$.
 
 ![Example 4: two coincident lines](/images/he-phuong-trinh-ma-tran/vd4-trung-nhau.svg)
 
@@ -654,14 +624,11 @@ Both are still degenerate linear equations, with every coefficient of the unknow
 
 For the following system, we can draw a conclusion immediately without elimination:
 
-
 $$
 \begin{cases} x+y=4\\ 2x+2y=9 \end{cases}
 $$
 
-
-
-If the second equation really were twice the first, then the right-hand side would have to be $8$, not $9$. The two conditions are demanding two contradictory things. The system has no solution before we even begin eliminating.
+If the second equation really were twice the first, then the right-hand side would have to be $8$, not $9$. The two conditions are demanding two contradictory things. The system has no solution before we even perform elimination.
 
 **Example 5.** Infinitely many solutions, two parameters
 
@@ -690,82 +657,60 @@ $$
 Substituting into $x=5+y-2z$:
 
 $$
-(x,y,z)=(5+r-2s,\ r,\ s),\qquad r,s\in\mathbb R.
+(x,y,z)=(5+r-2s,\ r,\ s),\qquad r,s\in\mathbb{R}.
 $$
 
 Since $r$ and $s$ are chosen independently, we say the solution has two free parameters.
 
 ## The augmented matrix and row operations
 
-The introduction left a question: how does one eliminate in a many-unknown system, and how are those eliminations recorded so that the equations need not be rewritten in full? Consider the three-unknown system
-
+The introduction left a question: how do we perform elimination in a system with many unknowns, and how are those eliminations recorded so that the equations need not be rewritten in full? Consider the three-unknown system
 
 $$
 \begin{cases} x+y+2z=9\\ 2x+4y-3z=1\\ 3x+6y-5z=0. \end{cases}
 $$
 
-
-
 For now look at only the first two equations. Subtract twice the first equation from the second equation:
-
 
 $$
 (2x+4y-3z)-2(x+y+2z)=1-18.
 $$
 
-
-
 Expanding:
-
 
 $$
 2x+4y-3z-2x-2y-4z=-17,
 $$
 
-
-
 so
-
 
 $$
 2y-7z=-17.
 $$
 
-
-
 Writing out the elimination just performed in full, we see $x,y,z$ always keep their positions; the only things that change are the coefficients of the variables and the constant on the right-hand side. The coefficient part of the computation above is:
-
 
 $$
 (2,4,-3\mid1)-2(1,1,2\mid9) =(0,2,-7\mid-17).
 $$
 
-
-
 The symbol $|$ is used only to separate the coefficients of $x,y,z$ from the number on the right-hand side. It is not an operation.
 
 If we stack those rows of numbers on top of one another, we get
-
 
 $$
 \left[ \begin{array}{ccc|c} 1&1&2&9\\ 2&4&-3&1\\ 3&6&-5&0 \end{array} \right].
 $$
 
-
-
 This is the **augmented matrix** of the system.
 
 Each row of the augmented matrix is still just one equation of the system; we have only dropped the names of the unknowns, because the position of the column remembers them for us. The first column always contains the coefficients of $x$, the second column those of $y$, the third column those of $z$, and the last column contains the right-hand side:
-
 
 $$
 \begin{array}{cccc} x & y & z & \text{right-hand side}\\ 1 & 1 & 2 & 9\\ 2 & 4 & -3 & 1\\ 3 & 6 & -5 & 0 \end{array}
 $$
 
-
-
 Since position already indicates which unknown a number belongs to, we no longer need to copy $x,y,z$.
-
 
 $$
 \left[ \begin{array}{cccc|c}
@@ -775,8 +720,6 @@ a_{21} & a_{22} & \cdots & a_{2n} & b_2 \\
 a_{m1} & a_{m2} & \cdots & a_{mn} & b_m
 \end{array} \right]
 $$
-
-
 
 > **Historical note.** *The Nine Chapters on the Mathematical Art* is a Chinese mathematics book compiled about two thousand years ago. Chapter eight, titled *Fangcheng* ("Rectangular Arrays"), solves systems of linear equations; its Sino-Vietnamese reading, *phương trình*, became the modern Vietnamese word for "equation." Numbers were represented with counting rods, placed into square cells arranged in a rectangle on a counting board. Each equation occupied one column, the coefficients and right-hand side lying in a fixed order, and elimination was performed directly on that table of numbers. That is almost exactly the augmented matrix, only differing in that our rows are their columns. At that time there was as yet no concept of a matrix in the modern sense.
 
@@ -804,7 +747,7 @@ $$
 x_0+y_0=5 \quad\text{and}\quad 2x_0-y_0=1
 $$
 
-are two true numerical equalities. Multiply the first equality by $2$ to get $2x_0+2y_0=10$, also a true numerical equality. Subtracting true equalities side by side gives a true equality, so
+are two true numerical equalities. Multiply the first equality by $2$ to get $2x_0+2y_0=10$, also a true numerical equality. Subtracting two true equalities term by term gives a true equality, so
 
 $$
 (2x_0-y_0)-(2x_0+2y_0)=1-10,
@@ -844,8 +787,6 @@ $$
 S=\{\mathbf{x}\in\mathbb{R}^n \mid E_i(\mathbf{x})=0 \text{ for all } i=1,\ldots,m\}.
 $$
 
-
-
 **Proposition.** If system $(S')$ is obtained from system $(S)$ by one elementary operation, then the two systems have the same solution set, $S'=S$.
 
 **Proof.** Consider the three operations in turn. Let $S'$ be the solution set of the new system.
@@ -882,90 +823,61 @@ The other equations also coincide with those of the old system. Hence $\mathbf{x
 
 The two inclusions give $S'=S$. $\blacksquare$
 
-**Example 6 (solving by row operations).** Consider the system $\begin{cases} x + y + 2z = 9 \\ 2x + 4y - 3z = 1 \\ 3x + 6y - 5z = 0 \end{cases}$ with augmented matrix $\left[ \begin{array}{ccc|c} 1 & 1 & 2 & 9 \\ 2 & 4 & -3 & 1 \\ 3 & 6 & -5 & 0 \end{array} \right]$.
+**Example 6 (Solving by row operations).** Consider the system $\begin{cases} x + y + 2z = 9 \\ 2x + 4y - 3z = 1 \\ 3x + 6y - 5z = 0 \end{cases}$ with augmented matrix $\left[ \begin{array}{ccc|c} 1 & 1 & 2 & 9 \\ 2 & 4 & -3 & 1 \\ 3 & 6 & -5 & 0 \end{array} \right]$.
 
 The first goal is to make the numbers below the $1$ in the first column into $0$'s. Then the two lower rows will no longer contain $x$; we have eliminated one unknown from them. This step is called eliminating $x$. From here on, write $R_i$ for row $i$ of the matrix, and the arrow $\leftarrow$ means the row on the left is replaced by the expression on the right.
 
-Eliminate column one:
-
+Eliminate in column one:
 
 $$
 R_2\leftarrow R_2-2R_1,\qquad R_3\leftarrow R_3-3R_1
 $$
 
-
-
 $$
 \left[ \begin{array}{ccc|c} 1 & 1 & 2 & 9 \\ 0 & 2 & -7 & -17 \\ 0 & 3 & -11 & -27 \end{array} \right]
 $$
 
-
-
 Now rows two and three contain only $y,z$. We make the coefficient of $y$ in row three into $0$, so that row three contains only $z$.
 
-Eliminate column two: we divide row two by $2$ so that the coefficient of $y$ becomes $1$. This is optional, but it makes the next elimination step easier to follow.
-
-
+Eliminate in column two: we divide row two by $2$ so that the coefficient of $y$ becomes $1$. Doing this right away is optional during hand elimination, though in Part 2 we will standardize on leading $1$'s so that every row echelon form has a uniform structure.
 
 $$
 R_2\leftarrow \frac12R_2
 $$
 
-
-
 giving
-
-
 
 $$
 \left[ \begin{array}{ccc|c} 1 & 1 & 2 & 9 \\ 0 & 1 & -\frac72 & -\frac{17}{2} \\ 0 & 3 & -11 & -27 \end{array} \right].
 $$
 
-
-
 Then
-
-
 
 $$
 R_3\leftarrow R_3-3R_2
 $$
 
-
-
 giving
-
-
 
 $$
 R_3= \left(0,0,-\frac12\mid-\frac32\right).
 $$
 
-
-
 We multiply row three by $-2$ so that the coefficient of $z$ becomes $1$:
-
-
 
 $$
 R_3\leftarrow-2R_3
 $$
 
-
-
 giving
-
-
 
 $$
 R_3=(0,0,1\mid3).
 $$
 
-
-
 Then the last equation reads immediately as $z=3$.
 
-Now that we know $z$, we eliminate the entries above each pivot, working from the bottom row upward: first eliminating $z$ from the rows above, then eliminating $y$ from the first row. This is the backward phase of Gauss-Jordan elimination. First,
+Now that we know $z$, we work from the bottom row upward to eliminate the entries above each row's leading $1$ (the entries we will call *pivots* in Part 2): first eliminating $z$ from the rows above, then eliminating $y$ from the first row. This is the backward phase of Gauss–Jordan elimination. First,
 
 $$
 R_2\leftarrow R_2+\frac72R_3
@@ -981,12 +893,9 @@ Row two is now $y=2$.
 
 The first row still contains all three unknowns. Eliminate $z$ from it first.
 
-
 $$
 R_1\leftarrow R_1-2R_3
 $$
-
-
 
 $$
 \left[ \begin{array}{ccc|c} 1 & 1 & 0 & 3 \\ 0 & 1 & 0 & 2 \\ 0 & 0 & 1 & 3 \end{array} \right]
@@ -994,12 +903,9 @@ $$
 
 Then eliminate $y$ from the first row as well.
 
-
 $$
 R_1\leftarrow R_1-R_2
 $$
-
-
 
 $$
 \left[ \begin{array}{ccc|c} 1 & 0 & 0 & 1 \\ 0 & 1 & 0 & 2 \\ 0 & 0 & 1 & 3 \end{array} \right]
@@ -1007,14 +913,11 @@ $$
 
 At this point each row contains only one unknown: row one is $x=1$, row two is $y=2$, row three is $z=3$. The matrix has been brought to a form in which the solution can be read directly.
 
-
 $$
 (x,y,z)=(1,2,3).
 $$
 
-
-
-> **Historical note.** The forward elimination method in Example 6 is today called Gaussian elimination (and continuing upward to eliminate entries above the pivots gives Gauss-Jordan elimination), but the name was not given by Gauss himself, and elimination existed long before him, as noted above about *The Nine Chapters on the Mathematical Art*. He needed it for an astronomy problem. In 1801, Gauss computed the orbit of the asteroid Ceres from a few observations. Each observation gave an equation, but there were more observations than unknowns and every measurement had error, so the equations never matched exactly. Gauss chose the solution minimizing the sum of squared deviations. That is the least squares method, and it leads to a linear system with as many equations as unknowns. In 1810, in a paper on the orbit of the asteroid Pallas, he presented how to eliminate unknowns one by one to solve that system. He himself called it the "usual" elimination method. The name attached to Gauss appeared only later, in the 20th century.
+> **Historical note.** The forward elimination phase in Example 6 is today called Gaussian elimination—and continuing upward to eliminate the entries above each leading $1$ (pivot) gives Gauss–Jordan elimination—though the name was not given by Gauss himself, and elimination existed long before him, as noted above about *The Nine Chapters on the Mathematical Art*. Gauss brought systematic elimination into widespread scientific use through astronomy. In 1801, he famously recovered the orbit of the newly discovered dwarf planet Ceres from scant observations using a three-observation nonlinear method. When later refining orbits of Ceres and other bodies such as the asteroid Pallas from more observations than unknowns—each carrying measurement error—he chose the solution minimizing the sum of squared deviations (the method of least squares), which led to linear systems (normal equations) with as many equations as unknowns. In *Theoria Motus* (1809), he referred to standard elimination as *eliminatio vulgaris* ("ordinary" elimination); then in an 1810 paper on the orbit of Pallas (published in 1811, §13), he presented a systematic, symmetric elimination layout for solving those systems. The name attached to Gauss appeared only later, in the 20th century.
 
 > **Historical note.** The term "augmented matrix" seems to have been coined by the American mathematician Maxime Bôcher (1867–1918) in his book *Introduction to Higher Algebra* in 1907.
 
@@ -1022,62 +925,43 @@ $$
 
 Now the problem from the beginning of this post can be solved using the ancient method. The compilers of *The Nine Chapters on the Mathematical Art* placed each equation as a column of counting rods on a counting board. If we rotate that table by a quarter turn so that each equation occupies one row, we obtain the augmented matrix
 
-
 $$
 \left[ \begin{array}{ccc|c} 3 & 2 & 1 & 39 \\ 2 & 3 & 1 & 34 \\ 1 & 2 & 3 & 26 \end{array} \right].
 $$
 
-
-
 Row three has leading coefficient $1$; using it to eliminate will involve no fractions. Swap row one with row three.
-
 
 $$
 R_1\leftrightarrow R_3
 $$
 
-
-
 $$
 \left[ \begin{array}{ccc|c} 1 & 2 & 3 & 26 \\ 2 & 3 & 1 & 34 \\ 3 & 2 & 1 & 39 \end{array} \right]
 $$
 
-
-
 Eliminate $x$ from the two lower rows.
-
 
 $$
 R_2\leftarrow R_2-2R_1,\qquad R_3\leftarrow R_3-3R_1
 $$
 
-
-
 $$
 \left[ \begin{array}{ccc|c} 1 & 2 & 3 & 26 \\ 0 & -1 & -5 & -18 \\ 0 & -4 & -8 & -39 \end{array} \right]
 $$
-
-
 
 Negative numbers have just appeared. Someone working on a counting board met exactly this situation, and the "equations" chapter of *The Nine Chapters on the Mathematical Art* is where the earliest rule for adding and subtracting negative numbers known to us appears. According to Liu Hui's commentary (3rd century), red rods were used for positive numbers and black rods for negative numbers. Here, negative numbers appear precisely because elimination needs them.
 
 Eliminate $y$ from row three.
 
-
 $$
 R_3\leftarrow R_3-4R_2
 $$
-
-
 
 $$
 \left[ \begin{array}{ccc|c} 1 & 2 & 3 & 26 \\ 0 & -1 & -5 & -18 \\ 0 & 0 & 12 & 33 \end{array} \right]
 $$
 
-
-
 Row three gives $12z=33$, so $z=\frac{11}{4}$. Row two gives $-y-5z=-18$, so
-
 
 $$
 y=18-5\cdot\frac{11}{4}=\frac{17}{4}.
@@ -1085,15 +969,12 @@ $$
 
 Row one gives
 
-
 $$
 x=26-2\cdot\frac{17}{4}-3\cdot\frac{11}{4}=\frac{37}{4}.
 $$
 
-
-
 One top-grade bundle yields $9\frac14$ *dou* of grain, one medium-grade bundle yields $4\frac14$ *dou*, and one low-grade bundle yields $2\frac34$ *dou*. This is also the answer recorded in the book.
 
-Looking back at the grain-bundle solution, most steps rested on the solver's intuition. We swapped row one with row three because we saw row three had leading coefficient $1$. We subtracted $2$ times, $3$ times, then $4$ times because we saw those numbers removed one unknown. With three unknowns, a quick glance is enough. With twenty unknowns, relying on ad-hoc choices becomes impractical.
+Looking back at the grain-bundle solution, most steps rested on the solver's intuition. We swapped row one with row three because we saw row three had leading coefficient $1$. We subtracted $2$, $3$, and $4$ times one row from another because we saw those multiples eliminated an unknown. With three unknowns, a quick glance is enough. With twenty unknowns, relying on ad-hoc choices becomes impractical.
 
-Therefore, we need a fixed elimination order, so that anyone following it reaches the same result, and a canonical matrix form from which the solution can be read directly. In the next part, Gauss-Jordan elimination will help us achieve that.
+Therefore, we need a fixed elimination order, so that anyone following it reaches the same result, and a canonical matrix form from which the solution can be read directly. In the next part, Gauss–Jordan elimination will help us achieve that.
