@@ -223,6 +223,10 @@ The whole process just performed is **Gauss–Jordan elimination**. It splits in
 
 If we stop after the forward phase, when the matrix has just reached row echelon form, we have **Gaussian elimination**.
 
+<div data-gaussian-stepper>
+Try the elimination on a system of your own with the interactive stepper (needs JavaScript). Example 5 below works through the same procedure by hand.
+</div>
+
 **Example 5.** Solve the following system by Gauss–Jordan elimination:
 
 $$

@@ -290,6 +290,12 @@ const shareLink = encodeURIComponent(shareUrl);
         });
       }
 
+      if (document.querySelector('[data-gaussian-stepper]')) {
+        void import('../../components/widgets/gaussian-stepper').then((m) => {
+          m.mountGaussianSteppers(document);
+        });
+      }
+
       void renderMermaidDiagrams();
     };
 

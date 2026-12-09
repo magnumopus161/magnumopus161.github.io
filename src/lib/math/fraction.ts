@@ -52,7 +52,6 @@ export function makeFraction(num: number, den = 1): Fraction {
   return Object.freeze({ num: rn, den: rd });
 }
 
-const INTEGER_RE = /^[+-]?\d+$/;
 const FRACTION_RE = /^([+-]?\d+)\s*\/\s*(\d+)$/;
 const DECIMAL_RE = /^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))$/;
 
@@ -96,12 +95,6 @@ export function parseFraction(input: string): Fraction | null {
     } catch {
       return null;
     }
-  }
-
-  if (INTEGER_RE.test(s)) {
-    const num = Number(s);
-    if (!Number.isSafeInteger(num)) return null;
-    return makeFraction(num);
   }
 
   return null;
