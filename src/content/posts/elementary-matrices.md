@@ -5,26 +5,16 @@ date: 2026-09-29
 category: "Linear Algebra"
 tags: ["Linear Algebra"]
 draft: false
-lang: en
-translationKey: ma-tran-so-cap
-tldrEn: "Each elementary row operation equals left-multiplication by an elementary matrix, so a whole elimination sequence collapses into one matrix product — and augmenting with the identity turns the same process into an algorithm for inverses."
-tldrVi: "Mỗi phép biến đổi hàng sơ cấp bằng một phép nhân ma trận sơ cấp ở bên trái, nên cả dãy phép khử gộp lại thành một phép nhân ma trận — và việc ghép ma trận đơn vị biến quá trình đó thành thuật toán tìm ma trận nghịch đảo."
-vocab:
-  - { en: "elementary matrix", vi: "ma trận sơ cấp" }
-  - { en: "elementary row operation", vi: "phép biến đổi hàng sơ cấp" }
-  - { en: "augmented matrix", vi: "ma trận bổ sung" }
-  - { en: "equivalent conditions", vi: "điều kiện tương đương" }
-  - { en: "left multiplication", vi: "phép nhân bên trái" }
-  - { en: "invertibility", vi: "tính khả nghịch" }
+tldr: "Each elementary row operation equals left-multiplication by an elementary matrix, so a whole elimination sequence collapses into one matrix product — and augmenting with the identity turns the same process into an algorithm for inverses."
 ---
 
-Last time we introduced the inverse matrix, along with its definition and a formula for $2\times 2$ matrices. One gap remains. For a larger matrix, how do we know whether it is invertible, and if it is, how do we compute the inverse?
+[Last time](/posts/inverse-matrix/) we introduced the [inverse matrix](/posts/inverse-matrix/#the-inverse-matrix), along with its definition and a formula for $2\times 2$ matrices. One gap remains. For a larger matrix, how do we know whether it is invertible, and if it is, how do we compute the inverse?
 
-The answer lies in the elimination algorithm we built in Parts 1 and 2 (before spending Parts 3 and 4 on matrix algebra and inverses). To connect elimination with inverses, we first need a fact the earlier parts never mentioned: every row operation is also a matrix multiplication.
+The answer lies in the elimination algorithm we built in [Part 1](/posts/systems-of-linear-equations/) and [Part 2](/posts/gauss-jordan-elimination/) (before spending [Part 3](/posts/matrices-and-matrix-operations/) and [Part 4](/posts/inverse-matrix/) on matrix algebra and inverses). To connect elimination with inverses, we first need a fact the earlier parts never mentioned: every row operation is also a matrix multiplication.
 
 ## A row operation is a multiplication
 
-Recall the three elementary row operations used since Part 1.
+Recall the three elementary row operations used since [Part 1](/posts/systems-of-linear-equations/#the-augmented-matrix-and-row-operations).
 
 1.  multiply a row by a nonzero number $c$;
 
@@ -34,7 +24,7 @@ Recall the three elementary row operations used since Part 1.
 
 Consider the third kind: add $3$ times the first row to the third row of an arbitrary $3\times n$ matrix $A$. The new third row equals three times the first row plus the old third row. In other words, it is a linear combination of the rows of $A$ with the fixed coefficient triple $(3,0,1)$, and that triple does not depend on what $A$ is.
 
-Now use the row–column rule from Part 3 for the product $EA$, with
+Now use [the row–column rule from Part 3](/posts/matrices-and-matrix-operations/#matrix-multiplication) for the product $EA$, with
 
 $$
 E=\left[ \begin{array}{rrr} 1 & 0 & 0\\ 0 & 1 & 0\\ 3 & 0 & 1 \end{array} \right].
@@ -58,7 +48,7 @@ $$
 
 **Theorem 1.** If $E$ is the elementary matrix obtained from one elementary row operation on $I_m$, and $A$ is an arbitrary $m\times n$ matrix, then $EA$ is the matrix obtained from $A$ by exactly that row operation.
 
-*Proof.* Let $R_1,\ldots,R_m$ denote the rows of $A$. By the row–column rule from Part 3, entry $(r,s)$ of $EA$ is $\sum_{t=1}^m e_{rt}a_{ts}$, so row $r$ of $EA$ is $e_{r1}R_1+\cdots+e_{rm}R_m$, the linear combination of the rows of $A$ with coefficients from row $r$ of $E$. Any row of $E$ that still equals the corresponding row of $I_m$ has $1$ in its own position and $0$ in every remaining entry, so that row of $EA$ equals $R_r$ unchanged. Now check the three types of operation:
+*Proof.* Let $R_1,\ldots,R_m$ denote the rows of $A$. By the row–column rule from [Part 3](/posts/matrices-and-matrix-operations/#matrix-multiplication), entry $(r,s)$ of $EA$ is $\sum_{t=1}^m e_{rt}a_{ts}$, so row $r$ of $EA$ is $e_{r1}R_1+\cdots+e_{rm}R_m$, the linear combination of the rows of $A$ with coefficients from row $r$ of $E$. Any row of $E$ that still equals the corresponding row of $I_m$ has $1$ in its own position and $0$ in every remaining entry, so that row of $EA$ equals $R_r$ unchanged. Now check the three types of operation:
 
 - *Multiply row $i$ by $c\neq 0$:* row $i$ of $E$ has $c$ in position $i$ and $0$ elsewhere, so row $i$ of $EA$ becomes $cR_i$, while the other $m-1$ rows stay unchanged.
 - *Swap rows $i$ and $j$ ($i\neq j$):* two rows of $E$ differ from $I_m$—row $i$ has $1$ in position $j$ (and $0$ elsewhere) and row $j$ has $1$ in position $i$ (and $0$ elsewhere)—so in $EA$, row $i$ becomes $R_j$ and row $j$ becomes $R_i$, while the remaining $m-2$ rows stay unchanged.
@@ -66,7 +56,7 @@ $$
 
 ## A whole sequence collapses into one multiplication
 
-Each row operation is a left multiplication. Performing $k$ row operations in succession amounts to $k$ successive left multiplications, and by associativity of matrix multiplication (Part 4) those multiplications collapse into a single product:
+Each row operation is a left multiplication. Performing $k$ row operations in succession amounts to $k$ successive left multiplications, and by [associativity of matrix multiplication (Part 4)](/posts/inverse-matrix/#the-laws-that-survive-and-four-that-do-not) those multiplications collapse into a single product:
 
 $$
 E_k\left(\cdots\left(E_2\left(E_1A\right)\right)\cdots\right)=E_k\cdots E_2E_1A.
@@ -92,7 +82,7 @@ $$
 E_k\cdots E_2E_1A=I_n.
 $$
 
-Set $P=E_k\cdots E_2E_1$. Because each elementary matrix $E_i$ is invertible, repeated application of Theorem 2 from Part 4, $(XY)^{-1}=Y^{-1}X^{-1}$ (with $k=1$ immediate), shows that $P$ is invertible and
+Set $P=E_k\cdots E_2E_1$. Because each elementary matrix $E_i$ is invertible, repeated application of [Theorem 2 from Part 4](/posts/inverse-matrix/#inverse-of-a-product), $(XY)^{-1}=Y^{-1}X^{-1}$ (with $k=1$ immediate), shows that $P$ is invertible and
 
 $$
 P^{-1}=\left(E_k\cdots E_2E_1\right)^{-1}=E_1^{-1}E_2^{-1}\cdots E_k^{-1}.
@@ -108,7 +98,7 @@ Since each $E_i^{-1}$ is an elementary matrix, (1) expresses $A$ as a product of
 
 ## Reading the inverse off the operation sequence
 
-From (1), $A=P^{-1}$ and $P$ is invertible, so $A$ and $P$ are inverses of each other (Part 4). Taking the inverse of both sides of (1) gives
+From (1), $A=P^{-1}$ and $P$ is invertible, so $A$ and $P$ are inverses of each other ([Part 4](/posts/inverse-matrix/#the-inverse-matrix)). Taking the inverse of both sides of (1) gives
 
 $$
 A^{-1}=\left(P^{-1}\right)^{-1}=P=E_k\cdots E_2E_1=E_k\cdots E_2E_1I_n. \tag{2}
@@ -134,7 +124,7 @@ Now back to the opening question. How do we know whether a square matrix is inve
 
 We prove this in a circle. Each arrow in the diagram below is one implication, and the last arrow brings us back to the starting condition.
 
-![Diagram of the four equivalent conditions](/images/ma-tran-so-cap/dong-tuong-duong.en.svg)
+![Diagram of the four equivalent conditions](/images/elementary-matrices/equivalent-conditions.svg)
 
 *(a) implies (b).* Suppose $A$ is invertible and $\mathbf{x}_0$ is a solution of $A\mathbf{x}=\mathbf{0}$. Multiply both sides of $A\mathbf{x}_0=\mathbf{0}$ on the left by $A^{-1}$:
 
@@ -144,15 +134,15 @@ $$
 
 that is, $(A^{-1}A)\mathbf{x}_0=\mathbf{0}$, or $I_n\mathbf{x}_0=\mathbf{0}$, so $\mathbf{x}_0=\mathbf{0}$.
 
-*(b) implies (c).* Suppose the system $A\mathbf{x}=\mathbf{0}$ has only the trivial solution. Reduce its augmented matrix $[A\mid\mathbf{0}]$ to reduced row echelon form by the Gauss–Jordan algorithm. The right-hand side column is all zeros from the start, so row operations leave it unchanged. Let $r$ be the number of nonzero rows in the reduced matrix ($r\le n$, since $A$ has $n$ rows). By Theorem 1 of Part 2, the system has $n-r$ free variables. Because there is only the trivial solution, there can be no free variables, so $n-r=0$ and hence $r=n$. By properties 1, 3, and 4 of reduced row echelon form, the $n$ nonzero rows give $n$ leading $1$'s in distinct columns of the $n\times n$ coefficient part, with zeros everywhere else in those columns. Thus the reduced row echelon form of $A$ is $I_n$ (matching the reduced system $x_1=0,\; x_2=0,\; \ldots,\; x_n=0$).
+*(b) implies (c).* Suppose the system $A\mathbf{x}=\mathbf{0}$ has only the trivial solution. Reduce its augmented matrix $[A\mid\mathbf{0}]$ to reduced row echelon form by the [Gauss–Jordan algorithm](/posts/gauss-jordan-elimination/#the-ordered-elimination-procedure). The right-hand side column is all zeros from the start, so row operations leave it unchanged. Let $r$ be the number of nonzero rows in the reduced matrix ($r\le n$, since $A$ has $n$ rows). By [Theorem 1 of Part 2](/posts/gauss-jordan-elimination/#homogeneous-systems), the system has $n-r$ free variables. Because there is only the trivial solution, there can be no free variables, so $n-r=0$ and hence $r=n$. By properties 1, 3, and 4 of reduced row echelon form, the $n$ nonzero rows give $n$ leading $1$'s in distinct columns of the $n\times n$ coefficient part, with zeros everywhere else in those columns. Thus the reduced row echelon form of $A$ is $I_n$ (matching the reduced system $x_1=0,\; x_2=0,\; \ldots,\; x_n=0$).
 
 *(c) implies (d).* Suppose the reduced row echelon form of $A$ is $I_n$, so $A$ is row equivalent to $I_n$ via elementary matrices $E_1,\ldots,E_k$ ($k\ge 1$; when $A=I_n$, take $k=1$ and $E_1=I_n$ by scaling row $1$ by $1$). By (1), $A=E_1^{-1}E_2^{-1}\cdots E_k^{-1}$, which is a product of elementary matrices.
 
-*(d) implies (a).* Suppose $A$ is a product of elementary matrices. Every elementary matrix is invertible, and by repeated application of Theorem 2 of Part 4 (with $k=1$ immediate), a product of invertible matrices is invertible.
+*(d) implies (a).* Suppose $A$ is a product of elementary matrices. Every elementary matrix is invertible, and by repeated application of [Theorem 2 of Part 4](/posts/inverse-matrix/#inverse-of-a-product) (with $k=1$ immediate), a product of invertible matrices is invertible.
 
 Thus (a) implies (b), (b) implies (c), (c) implies (d), and (d) implies (a) again. The four conditions are equivalent, meaning that if any one holds then the other three hold too.
 
-When we need to test a specific matrix for invertibility, condition (c) is the most convenient, because we already have the elimination algorithm from Part 2. Condition (b) adds one more piece of information. When $A$ is not invertible, the system $A\mathbf{x}=\mathbf{0}$ has nontrivial solutions, and they form an infinite family.
+When we need to test a specific matrix for invertibility, condition (c) is the most convenient, because we already have [the elimination algorithm from Part 2](/posts/gauss-jordan-elimination/#the-ordered-elimination-procedure). Condition (b) adds one more piece of information. When $A$ is not invertible, the system $A\mathbf{x}=\mathbf{0}$ has nontrivial solutions, and they form an infinite family.
 
 ## The algorithm for finding the inverse
 
@@ -230,7 +220,7 @@ $$
 \left[ \begin{array}{rrr|rrr} 1 & 2 & 3 & 1 & 0 & 0\\ 0 & -3 & -6 & -4 & 1 & 0\\ 0 & 0 & 0 & -2 & -1 & 3 \end{array} \right].
 $$
 
-The left half has a row of all zeros in row three, so we can stop before scaling row two ($-3$) to a leading $1$. Indeed, continuing to reduced row echelon form (dividing row two by $-3$ and subtracting twice the new row two from row one) leaves row three all zeros, so the reduced row echelon form of $A$ cannot be $I_3$. (Equivalently, if $P$ is the product of the elementary matrices applied so far, then $P$ is invertible and the left half $PA$ has an all-zero row, so $PA$ is singular by Part 4; hence $A$ cannot be invertible either—if $A$ were invertible, $PA$ would be invertible by Theorem 2 of Part 4.) By condition (c) of Theorem 2, $A$ is singular.
+The left half has a row of all zeros in row three, so we can stop before scaling row two ($-3$) to a leading $1$. Indeed, continuing to reduced row echelon form (dividing row two by $-3$ and subtracting twice the new row two from row one) leaves row three all zeros, so the reduced row echelon form of $A$ cannot be $I_3$. (Equivalently, if $P$ is the product of the elementary matrices applied so far, then $P$ is invertible and the left half $PA$ has an all-zero row, so $PA$ is singular by [Part 4](/posts/inverse-matrix/#which-matrices-have-no-inverse); hence $A$ cannot be invertible either—if $A$ were invertible, $PA$ would be invertible by [Theorem 2 of Part 4](/posts/inverse-matrix/#inverse-of-a-product).) By condition (c) of Theorem 2, $A$ is singular.
 
 The right half of row three, $(-2,-1,3)$, directly records why that zero row appeared: the row operations formed the combination $-2$ times row one, minus row two, plus $3$ times row three of $A$, giving
 
@@ -244,13 +234,13 @@ $$
 (4,\ 5,\ 6)\;=\;3\,(2,\ 3,\ 4)\;-\;2\,(1,\ 2,\ 3).
 $$
 
-In the language of Part 3, the three rows of $A$ are **linearly dependent**: there is a nontrivial linear relation among them, so the second row is a linear combination of the first and third and adds no new constraint beyond them.
+In the language of [Part 3](/posts/matrices-and-matrix-operations/#each-column-of-the-product-is-assembled-from-the-columns-of-the-first-matrix), the three rows of $A$ are **linearly dependent**: there is a nontrivial linear relation among them, so the second row is a linear combination of the first and third and adds no new constraint beyond them.
 
 When a row of all zeros appears on the left half, stop—do **not** delete that row from $[\,A\mid I_3\,]$. Unlike the homogeneous augmented matrix $[\,A\mid\mathbf{0}\,]$ (where a zero row $0=0$ imposes no condition on solutions), here the right-hand side entries $-2,-1,3$ record the exact linear relation $-2R_1-R_2+3R_3=\mathbf{0}$ among the rows $R_1,R_2,R_3$ of $A$, and the zero row on the left already settles the question: $A$ has no inverse.
 
 ## Homogeneous systems
 
-We met homogeneous systems in Part 2, and we know at once that they always have the trivial solution. The remaining question is whether, besides that solution, the system has any other solutions.
+We met [homogeneous systems in Part 2](/posts/gauss-jordan-elimination/#homogeneous-systems), and we know at once that they always have the trivial solution. The remaining question is whether, besides that solution, the system has any other solutions.
 
 For a square system, Theorem 2 answers this question. The homogeneous system has only the trivial solution if and only if the coefficient matrix is invertible.
 
@@ -278,7 +268,7 @@ $$
 \left[ \begin{array}{rrr} 1 & 2 & 3\\ 0 & -3 & -6\\ 0 & 0 & 0 \end{array} \right].
 $$
 
-We do not need to scale the second row by $-\tfrac13$ to reach full reduced row echelon form, because here we are only solving the system (as in back-substitution from Part 2). The last row represents the equation $0=0$ and can be dropped, leaving
+We do not need to scale the second row by $-\tfrac13$ to reach full reduced row echelon form, because here we are only solving the system (as in [back-substitution from Part 2](/posts/gauss-jordan-elimination/#eliminate-downward-only-then-substitute-back)). The last row represents the equation $0=0$ and can be dropped, leaving
 
 $$
 x_1+2x_2+3x_3=0,\qquad -3x_2-6x_3=0.
@@ -300,4 +290,4 @@ Although Theorem 1, the invertibility of elementary matrices, and row equivalenc
 
 But most systems of equations we meet are not square. With two equations and three unknowns there is no inverse to find, and the reduced row echelon form of the coefficient matrix cannot be an identity matrix because the shapes do not match. What about four equations and two unknowns?
 
-For non-square systems the inverse no longer applies, yet another tool works for matrices of every shape—one connected to the elimination process we built in Parts 1 and 2 and have kept building toward across all four earlier parts. The next part will turn to it.
+For non-square systems the inverse no longer applies, yet another tool works for matrices of every shape—one connected to the elimination process we built in [Part 1](/posts/systems-of-linear-equations/) and [Part 2](/posts/gauss-jordan-elimination/) and have kept building toward across all four earlier parts. The next part will turn to it.

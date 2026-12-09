@@ -1,0 +1,139 @@
+---
+import { SITE } from '../config/site';
+
+interface Props {
+  variant?: 'icon' | 'pill';
+}
+
+const { variant = 'icon' } = Astro.props;
+const targetUrl = new URL(Astro.url.pathname, Astro.site ?? SITE.url).toString();
+
+const LANGUAGES = [
+  { code: 'vi', label: 'Tiếng Việt' },
+  { code: 'ja', label: '日本語' },
+  { code: 'zh-CN', label: '中文' },
+  { code: 'ko', label: '한국어' },
+  { code: 'fr', label: 'Français' },
+  { code: 'de', label: 'Deutsch' },
+  { code: 'es', label: 'Español' },
+  { code: 'auto', label: 'Other…' },
+] as const;
+
+const translateHref = (code: string, pageUrl: string): string => {
+  const base = `https://translate.google.com/translate?sl=en&u=${encodeURIComponent(pageUrl)}`;
+  return code === 'auto' ? base : `${base}&tl=${encodeURIComponent(code)}`;
+};
+---
+
+<details class="translate-menu" translate="no" data-site-url={SITE.url}>
+  {
+    variant === 'pill' ? (
+      <summary class="translate-pill" aria-label="Translate page" title="Translate page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m5 8 6 6" />
+          <path d="m4 14 6-6 2-3" />
+          <path d="M2 5h12" />
+          <path d="M7 2h1" />
+          <path d="m22 22-5-10-5 10" />
+          <path d="M14 18h6" />
+        </svg>
+        <span>Translate</span>
+      </summary>
+    ) : (
+      <summary class="icon-btn" aria-label="Translate page" title="Translate page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m5 8 6 6" />
+          <path d="m4 14 6-6 2-3" />
+          <path d="M2 5h12" />
+          <path d="M7 2h1" />
+          <path d="m22 22-5-10-5 10" />
+          <path d="M14 18h6" />
+        </svg>
+      </summary>
+    )
+  }
+
+  <div class="translate-popover notranslate" role="group" aria-label="Translate page">
+    <p class="translate-popover__head">Translate page</p>
+    <p class="translate-popover__tip" data-translate-tip>
+      Tip: Right-click anywhere or use your browser's translate icon to translate in place—math stays untouched.
+    </p>
+    <div class="translate-popover__grid">
+      {
+        LANGUAGES.map(({ code, label }) => (
+          <a
+            class="translate-lang"
+            href={translateHref(code, targetUrl)}
+            data-translate-lang={code}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {label}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</details>
+
+<script>
+  const syncTranslateLinks = () => {
+    const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+    const tipText = isSafari
+      ? 'Tip: In Safari, tap the address bar menu and choose Translate Website—math formulas stay untouched.'
+      : 'Tip: Right-click anywhere or use your browser’s address bar translate button to translate in place—math formulas stay untouched.';
+
+    document.querySelectorAll<HTMLElement>('[data-translate-tip]').forEach((el) => {
+      el.textContent = tipText;
+    });
+
+    const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
+    document.querySelectorAll<HTMLDetailsElement>('.translate-menu').forEach((menu) => {
+      const siteUrl = menu.dataset.siteUrl || window.location.origin;
+      const baseOrigin = isLocal ? siteUrl : window.location.origin;
+      const pageUrl = new URL(window.location.pathname, baseOrigin).toString();
+      menu.querySelectorAll<HTMLAnchorElement>('a[data-translate-lang]').forEach((link) => {
+        const code = link.dataset.translateLang ?? 'auto';
+        const base = `https://translate.google.com/translate?sl=en&u=${encodeURIComponent(pageUrl)}`;
+        link.href = code === 'auto' ? base : `${base}&tl=${encodeURIComponent(code)}`;
+      });
+    });
+  };
+
+  const closeAllTranslateMenus = (except?: HTMLDetailsElement) => {
+    document.querySelectorAll<HTMLDetailsElement>('.translate-menu').forEach((menu) => {
+      if (menu !== except) menu.open = false;
+    });
+  };
+
+  const translateWindow = window as Window & { __mnTranslateInit?: boolean };
+  if (!translateWindow.__mnTranslateInit) {
+    translateWindow.__mnTranslateInit = true;
+    document.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      if (target.closest('.translate-lang')) {
+        closeAllTranslateMenus();
+        return;
+      }
+      document.querySelectorAll<HTMLDetailsElement>('.translate-menu').forEach((menu) => {
+        if (menu.open && !menu.contains(target)) menu.open = false;
+      });
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeAllTranslateMenus();
+    });
+    document.addEventListener(
+      'toggle',
+      (event) => {
+        const menu = event.target as HTMLDetailsElement;
+        if (menu.open && menu.classList.contains('translate-menu')) {
+          closeAllTranslateMenus(menu);
+        }
+      },
+      true,
+    );
+    document.addEventListener('astro:before-swap', () => closeAllTranslateMenus());
+    document.addEventListener('astro:page-load', syncTranslateLinks);
+  }
+  syncTranslateLinks();
+</script>

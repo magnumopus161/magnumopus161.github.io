@@ -5,23 +5,14 @@ date: 2026-09-28
 category: "Linear Algebra"
 tags: ["Linear Algebra"]
 draft: false
-lang: en
-translationKey: nghich-dao-ma-tran
-tldrEn: "The inverse undoes matrix multiplication: A-inverse times A equals the identity. A 2x2 matrix has an inverse exactly when its determinant is nonzero."
-tldrVi: "Ma trận nghịch đảo hoàn tác phép nhân ma trận: A nghịch đảo nhân A bằng ma trận đơn vị. Ma trận cỡ hai có ma trận nghịch đảo khi và chỉ khi định thức khác không."
-vocab:
-  - { en: "inverse matrix", vi: "ma trận nghịch đảo" }
-  - { en: "invertible", vi: "khả nghịch" }
-  - { en: "determinant", vi: "định thức" }
-  - { en: "identity matrix", vi: "ma trận đơn vị" }
-  - { en: "undo", vi: "hoàn tác" }
+tldr: "The inverse undoes matrix multiplication: A-inverse times A equals the identity. A 2x2 matrix has an inverse exactly when its determinant is nonzero."
 ---
 
-Last time, we left off with a question. With matrices, we had addition, subtraction, and multiplication, yet division was still missing.
+[Last time](/posts/matrices-and-matrix-operations/#what-dividing-by-a-matrix-means), we left off with a question. With matrices, we had addition, subtraction, and multiplication, yet division was still missing.
 
 For real numbers there is no issue, because every $a\neq0$ has a reciprocal.
 
-For two square matrices of the same size, it is harder. Last time we saw that $AB$ and $BA$ both exist yet may differ, so the question "divide $A$ by $B$" has no clear meaning.
+For two square matrices of the same size, it is harder. [Last time](/posts/matrices-and-matrix-operations/#matrix-multiplication) we saw that $AB$ and $BA$ both exist yet may differ, so the question "divide $A$ by $B$" has no clear meaning.
 
 So this time we try a different approach. Instead of asking how to divide, we look for something that can **undo** multiplication.
 
@@ -44,7 +35,7 @@ $$
 AI_3=\left[ \begin{array}{rrr} 1 & 2 & 4\\ 2 & 6 & 0 \end{array} \right]\left[ \begin{array}{rrr} 1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 1 \end{array} \right]=\left[ \begin{array}{rrr} 1 & 2 & 4\\ 2 & 6 & 0 \end{array} \right]=A.
 $$
 
-The reason lies right in the row–column rule from last time. Suppose $A$ has $n$ rows. The entry in row $i$, column $j$ of $I_nA$ is row $i$ of $I_n$ times column $j$ of $A$, namely
+The reason lies right in [the row–column rule from last time](/posts/matrices-and-matrix-operations/#matrix-multiplication). Suppose $A$ has $n$ rows. The entry in row $i$, column $j$ of $I_nA$ is row $i$ of $I_n$ times column $j$ of $A$, namely
 
 $$
 (I_nA)_{ij}=\sum_{k=1}^{n}(I_n)_{ik}\,a_{kj}.
@@ -96,7 +87,7 @@ $$
 (BA)C=IC.
 $$
 
-Regrouping by the associative law (proved in a later section), the left side becomes $B(AC)=BI=B$, while the right side is $C$. So $B=C$. $\square$
+Regrouping by the associative law ([proved in a later section](#the-laws-that-survive-and-four-that-do-not)), the left side becomes $B(AC)=BI=B$, while the right side is $C$. So $B=C$. $\square$
 
 Because the inverse is unique, we do not have to worry about which inverse we are using, and we write concisely
 
@@ -133,7 +124,7 @@ $$
 A=\left[ \begin{array}{rrr} 1 & 4 & 0\\ 2 & 5 & 0\\ 3 & 6 & 0 \end{array} \right].
 $$
 
-The third column of $A$ is all zeros. Call $\mathbf{c}_1,\mathbf{c}_2,\mathbf{0}$ the three columns of $A$. For every $3\times3$ matrix $B$, formula (4) from the previous part gives
+The third column of $A$ is all zeros. Call $\mathbf{c}_1,\mathbf{c}_2,\mathbf{0}$ the three columns of $A$. For every $3\times3$ matrix $B$, [formula (4) from the previous part](/posts/matrices-and-matrix-operations/#three-views-of-the-same-product) gives
 
 $$
 BA=B[\,\mathbf{c}_1\ \mathbf{c}_2\ \mathbf{0}\,]=[\,B\mathbf{c}_1\ B\mathbf{c}_2\ \mathbf{0}\,].
@@ -143,7 +134,7 @@ The third column of $BA$ is the zero vector, so $BA\neq I$. There is no $B$ sati
 
 Such a matrix is called a **singular matrix**.
 
-The argument above used only the column-wise product formula from the previous part, nothing new. In fact, it works whenever $A$ has a column of all zeros: if column $j$ of $A$ is $\mathbf{0}$, then column $j$ of $BA$ is $B\mathbf{0}=\mathbf{0}$, so $BA\neq I$. By the row-wise product view from the previous part, if instead row $i$ of $A$ is all zeros, then row $i$ of $AB$ is also all zeros, so $AB\neq I$. Therefore, a square matrix with a row or a column of all zeros is always singular.
+The argument above used only [the column-wise product formula from the previous part](/posts/matrices-and-matrix-operations/#three-views-of-the-same-product), nothing new. In fact, it works whenever $A$ has a column of all zeros: if column $j$ of $A$ is $\mathbf{0}$, then column $j$ of $BA$ is $B\mathbf{0}=\mathbf{0}$, so $BA\neq I$. By [the row-wise product view from the previous part](/posts/matrices-and-matrix-operations/#three-views-of-the-same-product), if instead row $i$ of $A$ is all zeros, then row $i$ of $AB$ is also all zeros, so $AB\neq I$. Therefore, a square matrix with a row or a column of all zeros is always singular.
 
 ## $2\times2$ matrices and the determinant
 
@@ -226,9 +217,9 @@ $$
 
 ## The determinant measures area
 
-The derivation above gave us a formula, and at the end of the previous part we already saw the expression $ad-bc$ appear without explanation. To understand why that combination shows up, and what $\det(A)=0$ means geometrically, let us view $A$ as a transformation of the plane and ask: by what factor does it change area?
+The derivation above gave us a formula, and [at the end of the previous part](/posts/matrices-and-matrix-operations/#trace) we already saw the expression $ad-bc$ appear without explanation. To understand why that combination shows up, and what $\det(A)=0$ means geometrically, let us view $A$ as a transformation of the plane and ask: by what factor does it change area?
 
-With $A=\left[ \begin{array}{cc} a & b\\ c & d \end{array} \right]$, the two columns of $A$ are $(a,c)^T$ and $(b,d)^T$. By the column-wise view of matrix–vector multiplication from the previous part, this matrix sends the vector $(x,y)^T$ to $(ax+by,\;cx+dy)^T$, namely
+With $A=\left[ \begin{array}{cc} a & b\\ c & d \end{array} \right]$, the two columns of $A$ are $(a,c)^T$ and $(b,d)^T$. By the [column-wise view of matrix–vector multiplication from the previous part](/posts/matrices-and-matrix-operations/#each-column-of-the-product-is-assembled-from-the-columns-of-the-first-matrix), this matrix sends the vector $(x,y)^T$ to $(ax+by,\;cx+dy)^T$, namely
 
 $$
 x(a,c)^T+y(b,d)^T.
@@ -238,7 +229,7 @@ In particular, $(1,0)^T$ goes to $(a,c)^T$ and $(0,1)^T$ goes to $(b,d)^T$, so t
 
 That parallelogram has area $|ad-bc|$. Taking $(a,c)^T$ as the base (with length $\sqrt{a^2+c^2}$ when nonzero), the height is the component of $(b,d)^T$ perpendicular to $(a,c)^T$, which equals $|ad-bc|/\sqrt{a^2+c^2}$ (the distance from $(b,d)^T$ to the line $cx-ay=0$ along the base; in the special case $c=0$, the base lies on the $Ox$ axis and the height is simply $|d|$ along the $Oy$ axis). Multiplying base by height gives $\sqrt{a^2+c^2}\cdot\frac{|ad-bc|}{\sqrt{a^2+c^2}}=|ad-bc|$ (and when $(a,c)^T=(0,0)^T$, both the area and $|ad-bc|$ are $0$).
 
-![The determinant measures area](/images/nghich-dao-ma-tran/dien-tich-dinh-thuc.en.svg)
+![The determinant measures area](/images/inverse-matrix/determinant-area.svg)
 
 With $A=\left[ \begin{array}{rr} 2 & 1\\ 0 & 1 \end{array} \right]$ we have $\det(A)=2$. The parallelogram has sides $(2,0)^T$ and $(1,1)^T$, with area twice that of the unit square.
 
@@ -275,7 +266,7 @@ $$
 x=\frac{du-bv}{ad-bc},\qquad y=\frac{av-cu}{ad-bc}. \tag{5}
 $$
 
-We already have Gauss–Jordan elimination from two parts ago; do we need to add this method?
+We already have [Gauss–Jordan elimination from two parts ago](/posts/gauss-jordan-elimination/#the-ordered-elimination-procedure); do we need to add this method?
 
 For a two-unknown system with concrete numerical coefficients, no: elimination is faster and avoids computing $A^{-1}$ first (only dividing by a pivot when normalizing to $1$, rather than carrying the determinant denominator from the outset). The inverse pays off when the coefficients are letters, as in (5). Running elimination on symbolic coefficients means tracking combinations of $a,b,c,d$ and fractions through every step, which is very error-prone, whereas (5) gives the answer directly.
 
@@ -299,7 +290,7 @@ $$
 
 In the other direction, $(B^{-1}A^{-1})(AB)=B^{-1}(A^{-1}A)B=B^{-1}IB=B^{-1}B=I$. So (6) holds. $\square$
 
-The order has been reversed, just like the transpose formula from the previous part. Two invertible matrices in general do not commute, so the order in (6) cannot be swapped.
+The order has been reversed, just like [the transpose formula from the previous part](/posts/matrices-and-matrix-operations/#the-transpose-matrix). Two invertible matrices in general do not commute, so the order in (6) cannot be swapped.
 
 **Example 3.** With
 
@@ -348,7 +339,7 @@ In other words, multiplying two invertible matrices never yields a singular matr
 
 ## The laws that survive, and four that do not
 
-In the previous part, matrix addition and scalar multiplication acted entry by entry, while each entry of a matrix product is a sum of products. Because of that, the laws of arithmetic that depend only on regrouping sums and distributing products **without changing the order of matrix factors** still carry over to matrices.
+[In the previous part](/posts/matrices-and-matrix-operations/#adding-and-subtracting-matrices-and-multiplying-a-matrix-by-a-number), matrix addition and scalar multiplication acted entry by entry, while each entry of a matrix product is a sum of products. Because of that, the laws of arithmetic that depend only on regrouping sums and distributing products **without changing the order of matrix factors** still carry over to matrices.
 
 Textbooks list more than two dozen such laws. They follow the same entry-wise mechanism, so checking a representative case shows how they work. Suppose $A$ has size $m\times r$ and $B,C$ have size $r\times n$. Then
 
@@ -385,7 +376,7 @@ Both expressions add the exact same terms $a_{ik}b_{k\ell}c_{\ell j}$ over $1\le
 
 There are four laws that no longer hold, each failing in its own way.
 
-**Multiplication does not commute.** The previous part already showed this with two concrete matrices.
+**Multiplication does not commute.** [The previous part](/posts/matrices-and-matrix-operations/#matrix-multiplication) already showed this with two concrete matrices.
 
 **The cancellation rule fails.** For real numbers, $ab=ac$ and $a\neq0$ imply $b=c$. For matrices it does not.
 
@@ -501,7 +492,7 @@ So $p(A)$ equals the zero matrix! Notice the contrast with real numbers: the sca
 
 ## Transpose and inverse
 
-In the transpose section of the previous part, we had $(AB)^T=B^TA^T$. Combining this with (2) gives one more identity.
+In [the transpose section of the previous part](/posts/matrices-and-matrix-operations/#the-transpose-matrix), we had $(AB)^T=B^TA^T$. Combining this with (2) gives one more identity.
 
 **Theorem 4.** If $A$ is invertible, then $A^{T}$ is also invertible, and
 
@@ -532,8 +523,8 @@ We already have the definition of the inverse, the uniqueness theorem, and an ex
 
 But that formula works only for size two. What about a $10\times10$ matrix? At size two, checking $ad-bc\neq0$ and rearranging four entries gives us everything immediately. For a larger matrix, we need another way to tell whether it is invertible and to compute its inverse.
 
-That way is actually already in our hands, waiting to be used. In the previous part, we saw that row $i$ of $A\mathbf{x}$ is the left side of equation $i$ in the system $A\mathbf{x}=\mathbf{b}$. So reducing a system by elementary row operations transforms the coefficient matrix $A$ itself.
+That way is actually already in our hands, waiting to be used. [In the previous part](/posts/matrices-and-matrix-operations/#systems-of-equations-in-matrix-form), we saw that row $i$ of $A\mathbf{x}$ is the left side of equation $i$ in the system $A\mathbf{x}=\mathbf{b}$. So reducing a system by [elementary row operations](/posts/systems-of-linear-equations/#the-augmented-matrix-and-row-operations) transforms the coefficient matrix $A$ itself.
 
-When we bring $A$ to reduced row echelon form, does it turn into the identity matrix $I$? If it does, each elementary row operation along the way corresponds to a matrix multiplication, so the whole sequence of row operations combines into a single matrix multiplied on the left—and that combined matrix turns out to be $A^{-1}$.
+When we bring $A$ to [reduced row echelon form](/posts/gauss-jordan-elimination/#what-matrix-form-are-we-aiming-for), does it turn into the identity matrix $I$? If it does, each elementary row operation along the way corresponds to a matrix multiplication, so the whole sequence of row operations combines into a single matrix multiplied on the left—and that combined matrix turns out to be $A^{-1}$.
 
-Turning that idea into a proof requires showing how each individual row operation becomes a matrix multiplication, so that an entire sequence collapses into one product on the left. That step is reserved for the next part.
+Turning that idea into a proof requires showing how each individual row operation becomes a matrix multiplication, so that an entire sequence collapses into one product on the left. That step is reserved for [the next part](/posts/elementary-matrices/).

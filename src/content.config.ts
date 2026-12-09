@@ -16,13 +16,7 @@ const posts = defineCollection({
     cover: z.string().optional(),
     coverAlt: z.string().optional(),
     draft: z.boolean().default(false),
-    lang: z.enum(['en', 'vi']).default('en'),
-    translationKey: z.string().optional(),
-    tldrEn: z.string().optional(),
-    tldrVi: z.string().optional(),
-    vocab: z
-      .array(z.object({ en: z.string(), vi: z.string() }))
-      .default([]),
+    tldr: z.string().optional(),
   }),
 });
 

@@ -5,17 +5,7 @@ date: 2026-09-18
 category: "Linear Algebra"
 tags: ["Linear Algebra"]
 draft: false
-lang: en
-translationKey: he-phuong-trinh-ma-tran
-tldrEn: "A system of linear equations collects several linear equations sharing the same unknowns; geometrically, two lines in the plane either meet once, are parallel, or coincide."
-tldrVi: "Hệ phương trình tuyến tính gom nhiều phương trình tuyến tính chung các ẩn số; về hình học, hai đường thẳng trong mặt phẳng hoặc cắt nhau tại một điểm, song song, hoặc trùng nhau."
-vocab:
-  - { en: "system of linear equations", vi: "hệ phương trình tuyến tính" }
-  - { en: "solution", vi: "nghiệm" }
-  - { en: "geometric picture", vi: "hình ảnh hình học" }
-  - { en: "parallel", vi: "song song" }
-  - { en: "coincide", vi: "trùng nhau" }
-  - { en: "unknown", vi: "ẩn số" }
+tldr: "A system of linear equations collects several linear equations sharing the same unknowns; geometrically, two lines in the plane either meet once, are parallel, or coincide."
 ---
 
 Most of us first encountered systems of two equations in two unknowns in middle school:
@@ -96,7 +86,7 @@ $$
 
 These three pairs are all solutions of $2x+3y=5$, so the three corresponding points all lie on that line.
 
-![Line in the Oxy plane](/images/he-phuong-trinh-ma-tran/duong-thang-oxy.svg)
+![Line in the Oxy plane](/images/systems-of-linear-equations/line-in-xy-plane.svg)
 
 ### Can new solutions be made from old ones?
 
@@ -112,7 +102,7 @@ $$
 (1,1)+(4,-1)=(5,0),\qquad L(5,0)=2\cdot5+3\cdot0=10.
 $$
 
-![Sum of two solutions](/images/he-phuong-trinh-ma-tran/tong-hai-nghiem.svg)
+![Sum of two solutions](/images/systems-of-linear-equations/sum-of-two-solutions.svg)
 
 Since $10\neq5$, the pair $(5,0)$ is not a solution. Where does $10$ come from, then? Notice that $10=5+5$; that is,
 
@@ -134,7 +124,7 @@ $$
 
 This time $9$ is neither twice $5$ nor twice $4$. It is exactly the sum $5+4$. So the $10$ above is $5+5$, and if this rule always holds, then adding two solutions of $2x+3y=5$ will always give $5+5=10$, never $5$.
 
-![Adding two vectors](/images/he-phuong-trinh-ma-tran/cong-hai-vector.svg)
+![Adding two vectors](/images/systems-of-linear-equations/adding-two-vectors.svg)
 
 The figure above shows what this property looks like. Each dashed line groups together the points giving the same value of $L$, and the lines $L=4$, $L=5$, $L=9$ are parallel to one another. The tip of $\vec{u}$ lies on the line $L=5$, and the tip of $\vec{v}$ lies on the line $L=4$. When we add the two vectors by the parallelogram rule, the fourth vertex of the parallelogram is the tip of $\vec{u}+\vec{v}$, and it lies exactly on the line $L=9$—the line with value $5+4$.
 
@@ -144,7 +134,7 @@ $$
 L(2,2)=10=2\cdot L(1,1).
 $$
 
-![Doubling a solution](/images/he-phuong-trinh-ma-tran/gap-doi.svg)
+![Doubling a solution](/images/systems-of-linear-equations/doubling-a-solution.svg)
 
 Doubling a vector doubles its distance from the origin, placing its tip on the line $L=10$, which lies twice as far from the origin as $L=5$.
 
@@ -192,7 +182,7 @@ $$
 
 The figure below illustrates these two properties for arbitrary vectors. When we add two vectors, the fourth vertex of the parallelogram lies on the line with value $L(\vec{u})+L(\vec{v})$. When we multiply a vector by $2$ or $3$, its tip lies on the line with value $2$ or $3$ times as large.
 
-![The two properties of solutions](/images/he-phuong-trinh-ma-tran/hai-tinh-chat.en.svg)
+![The two properties of solutions](/images/systems-of-linear-equations/two-properties-of-linearity.svg)
 
 More generally, a function between vector spaces that preserves vector addition and scalar multiplication is called a **linear map**, one of the central concepts of linear algebra.
 
@@ -228,9 +218,9 @@ L(\alpha\vec{u}+\beta\vec{v}) &= L(\alpha\vec{u})+L(\beta\vec{v}) \\
 \end{aligned}
 $$
 
-Every expression of the form $\alpha\vec{u}+\beta\vec{v}$ formed from two solutions—called a **linear combination** of $\vec{u}$ and $\vec{v}$—is therefore also a solution (and the same holds for any finite linear combination $\sum_{i=1}^{k}\alpha_i\vec{u}_i$). This property is known as the superposition principle. In the figure, $2x+3y=0$ is the line through the origin. Add two vectors lying on it, or stretch a vector threefold, and we stay on that line.
+Every expression of the form $\alpha\vec{u}+\beta\vec{v}$ formed from two solutions—called a [**linear combination**](/posts/matrices-and-matrix-operations/#each-column-of-the-product-is-assembled-from-the-columns-of-the-first-matrix) of $\vec{u}$ and $\vec{v}$—is therefore also a solution (and the same holds for any finite linear combination $\sum_{i=1}^{k}\alpha_i\vec{u}_i$). This property is known as the superposition principle. In the figure, $2x+3y=0$ is the line through the origin. Add two vectors lying on it, or stretch a vector threefold, and we stay on that line.
 
-![Homogeneous system through the origin](/images/he-phuong-trinh-ma-tran/thuan-nhat-qua-goc.en.svg)
+![Homogeneous system through the origin](/images/systems-of-linear-equations/homogeneous-line-through-origin.svg)
 
 An equation whose right-hand side is nonzero does not have this property. So, in the Definitions section, the case where the right-hand side equals $0$ will have its own name.
 
@@ -296,7 +286,7 @@ $$
 (x,y)=(1+3t,\;1-2t),\qquad t\in\mathbb{R}.
 $$
 
-![From two solutions to all solutions](/images/he-phuong-trinh-ma-tran/tu-hai-nghiem.svg)
+![From two solutions to all solutions](/images/systems-of-linear-equations/from-two-solutions-to-all.svg)
 
 In the figure, $\vec{a}$ lies on the line $2x+3y=0$ through the origin. Placing $\vec{a}$ at the tip of $\vec{p}$ moves us along the line $2x+3y=5$. Letting $t$ run over all real numbers, the point $\vec{p}+t\vec{a}$ runs over that entire line.
 
@@ -312,7 +302,7 @@ $$
 
 and (when $a_1,a_2,a_3$ are not simultaneously zero) the equation $L(x,y,z)=d$ is a plane in space, like the three equations of the grain-bundle problem. The figure below shows the first-octant triangular slice of the plane $x+y+z=3$, bounded by its three axis intercepts.
 
-![First-octant triangular slice of the plane x + y + z = 3 in Oxyz](/images/he-phuong-trinh-ma-tran/mat-phang-oxyz.svg)
+![First-octant triangular slice of the plane x + y + z = 3 in Oxyz](/images/systems-of-linear-equations/plane-in-xyz-space.svg)
 
 For instance, with $L(x,y,z)=2x-y+3z$ we have
 
@@ -320,7 +310,7 @@ $$
 L(1,2,4)=2\cdot1-2+3\cdot4=12.
 $$
 
-With $n$ unknowns, a vector has $n$ coordinates. An arrow can no longer be drawn, so we write vectors in bold as ordered $n$-tuples, $\mathbf{x}=(x_1,\ldots,x_n)$ (in Part 3 we will also write vectors as single-column matrices). Adding vectors and multiplying a vector by a number still act coordinate by coordinate.
+With $n$ unknowns, a vector has $n$ coordinates. An arrow can no longer be drawn, so we write vectors in bold as ordered $n$-tuples, $\mathbf{x}=(x_1,\ldots,x_n)$ (in [Part 3](/posts/matrices-and-matrix-operations/#what-is-a-matrix) we will also write vectors as single-column matrices). Adding vectors and multiplying a vector by a number still act coordinate by coordinate.
 
 $$
 L(\mathbf{x})=a_1x_1+\cdots+a_nx_n.
@@ -486,7 +476,7 @@ The two lines can:
 
 Correspondingly, the system has no solution, one solution, or infinitely many solutions.
 
-![Three solution cases of a system](/images/he-phuong-trinh-ma-tran/ba-kich-ban.en.svg)
+![Three solution cases of a system](/images/systems-of-linear-equations/three-solution-cases.svg)
 
 Can two distinct lines have exactly two common points?
 
@@ -508,7 +498,7 @@ Three planes can be positioned relative to one another in more ways than two lin
 
 4.  They have no common point at all. For instance, at least two planes may be distinct and parallel. However, the three planes may also have no common point even when every pair intersects—for example, when their pairwise intersections form three distinct parallel lines, enclosing a prism.
 
-![Three planes](/images/he-phuong-trinh-ma-tran/ba-mat-phang.en.svg)
+![Three planes](/images/systems-of-linear-equations/three-planes.svg)
 
 The prism case does not occur in two dimensions. Two non-parallel lines certainly intersect, while three planes, no two of which are parallel, can still have no common point. So with three unknowns, considering each pair of equations separately is not enough to know whether the system has a solution.
 
@@ -542,7 +532,7 @@ $$
 
 This gives $y = \frac{4}{3}$ and $x = \frac{7}{3}$, so the two lines intersect at the single point $\left(\frac{7}{3}, \frac{4}{3}\right)$.
 
-![Example 2: two lines intersecting](/images/he-phuong-trinh-ma-tran/vd2-cat-nhau.svg)
+![Example 2: two lines intersecting](/images/systems-of-linear-equations/example-2-intersecting-lines.svg)
 
 **Example 3.** No solution
 
@@ -584,7 +574,7 @@ $$
 
 They have the same slope $-1$ but different $y$-intercepts, so they are parallel and have no intersection point.
 
-![Example 3: two parallel lines](/images/he-phuong-trinh-ma-tran/vd3-song-song.en.svg)
+![Example 3: two parallel lines](/images/systems-of-linear-equations/example-3-parallel-lines.svg)
 
 When using elimination, this very contradiction appears in the form
 
@@ -606,7 +596,7 @@ $$
 
 What is worth noticing here is not the elimination step itself, but the fact that the second equation is already $4$ times the first: multiplying $4x-2y=1$ by $4$ gives exactly $16x-8y=4$. So the two equations are in fact the same condition written twice. Any point satisfying the first equation automatically satisfies the second, so the two lines coincide and the system is left with a single equation in two unknowns. Solving for $x$ gives $x = \frac{1}{4} + \frac{1}{2}y$. Here $y$ is free to take any value: choose $y = t$ arbitrarily, and then $x = \frac{1}{4} + \frac{1}{2}t$. The solution is $x = \frac{1}{4} + \frac{1}{2}t,\ y = t$ with $t\in\mathbb{R}$.
 
-![Example 4: two coincident lines](/images/he-phuong-trinh-ma-tran/vd4-trung-nhau.svg)
+![Example 4: two coincident lines](/images/systems-of-linear-equations/example-4-coincident-lines.svg)
 
 If we go ahead and subtract four times the first equation from the second, we obtain
 
@@ -702,7 +692,7 @@ $$
 \left[ \begin{array}{ccc|c} 1&1&2&9\\ 2&4&-3&1\\ 3&6&-5&0 \end{array} \right].
 $$
 
-This is the **augmented matrix** of the system.
+This is the **augmented matrix** of the system. (If you are unfamiliar with matrices as mathematical objects, see [Part 3: What is a matrix](/posts/matrices-and-matrix-operations/#what-is-a-matrix).)
 
 Each row of the augmented matrix is still just one equation of the system; we have only dropped the names of the unknowns, because the position of the column remembers them for us. The first column always contains the coefficients of $x$, the second column those of $y$, the third column those of $z$, and the last column contains the right-hand side:
 
@@ -721,7 +711,7 @@ a_{m1} & a_{m2} & \cdots & a_{mn} & b_m
 \end{array} \right]
 $$
 
-> **Historical note.** *The Nine Chapters on the Mathematical Art* is a Chinese mathematics book compiled about two thousand years ago. Chapter eight, titled *Fangcheng* ("Rectangular Arrays"), solves systems of linear equations; its Sino-Vietnamese reading, *phương trình*, became the modern Vietnamese word for "equation." Numbers were represented with counting rods, placed into square cells arranged in a rectangle on a counting board. Each equation occupied one column, the coefficients and right-hand side lying in a fixed order, and elimination was performed directly on that table of numbers. That is almost exactly the augmented matrix, only differing in that our rows are their columns. At that time there was as yet no concept of a matrix in the modern sense.
+> **Historical note.** *The Nine Chapters on the Mathematical Art* is a Chinese mathematics book compiled about two thousand years ago. Chapter eight, titled *Fangcheng* ("Rectangular Arrays"), solves systems of linear equations; its Sino-Vietnamese reading, *phương trình*, became the modern Vietnamese word for "equation." Numbers were represented with counting rods, placed into square cells arranged in a rectangle on a counting board. Each equation occupied one column, the coefficients and right-hand side lying in a fixed order, and elimination was performed directly on that table of numbers. That is almost exactly the augmented matrix, only differing in that our rows are their columns. At that time there was as yet no concept of a [matrix](/posts/matrices-and-matrix-operations/#what-is-a-matrix) in the modern sense.
 
 Before going further, there is a question that middle school rarely answers. Why does the elimination method not change the solutions of the system? Students know how to use it, but are rarely asked why it neither loses solutions nor creates extraneous ones.
 
@@ -765,7 +755,7 @@ that is, $2x_0-y_0=1$. So $(x_0,y_0)$ satisfies the old system.
 
 The two directions show that the old system and the new system have the same solution set.
 
-When we drop the names $x,y,z$, an equation is recorded only by a row of numbers. So the operations we previously performed on equations now become operations performed on rows. The three familiar operations become three **elementary row operations**:
+When we drop the names $x,y,z$, an equation is recorded only by a row of numbers. So the operations we previously performed on equations now become operations performed on rows. The three familiar operations become three **elementary row operations** (in [Part 5](/posts/elementary-matrices/#a-row-operation-is-a-multiplication), we will see that each one corresponds to left multiplication by a matrix):
 
 1.  swap two rows;
 
@@ -839,7 +829,7 @@ $$
 
 Now rows two and three contain only $y,z$. We make the coefficient of $y$ in row three into $0$, so that row three contains only $z$.
 
-Eliminate in column two: we divide row two by $2$ so that the coefficient of $y$ becomes $1$. Doing this right away is optional during hand elimination, though in Part 2 we will standardize on leading $1$'s so that every row echelon form has a uniform structure.
+Eliminate in column two: we divide row two by $2$ so that the coefficient of $y$ becomes $1$. Doing this right away is optional during hand elimination, though in [Part 2](/posts/gauss-jordan-elimination/#what-matrix-form-are-we-aiming-for) we will standardize on leading $1$'s so that every row echelon form has a uniform structure.
 
 $$
 R_2\leftarrow \frac12R_2
@@ -877,7 +867,7 @@ $$
 
 Then the last equation reads immediately as $z=3$.
 
-Now that we know $z$, we work from the bottom row upward to eliminate the entries above each row's leading $1$ (the entries we will call *pivots* in Part 2): first eliminating $z$ from the rows above, then eliminating $y$ from the first row. This is the backward phase of Gauss–Jordan elimination. First,
+Now that we know $z$, we work from the bottom row upward to eliminate the entries above each row's leading $1$ (the entries we will call *pivots* in [Part 2](/posts/gauss-jordan-elimination/#a-few-facts-about-row-echelon-form)): first eliminating $z$ from the rows above, then eliminating $y$ from the first row. This is the backward phase of [Gauss–Jordan elimination](/posts/gauss-jordan-elimination/#the-ordered-elimination-procedure). First,
 
 $$
 R_2\leftarrow R_2+\frac72R_3
@@ -977,4 +967,4 @@ One top-grade bundle yields $9\frac14$ *dou* of grain, one medium-grade bundle y
 
 Looking back at the grain-bundle solution, most steps rested on the solver's intuition. We swapped row one with row three because we saw row three had leading coefficient $1$. We subtracted $2$, $3$, and $4$ times one row from another because we saw those multiples eliminated an unknown. With three unknowns, a quick glance is enough. With twenty unknowns, relying on ad-hoc choices becomes impractical.
 
-Therefore, we need a fixed elimination order, so that anyone following it reaches the same result, and a canonical matrix form from which the solution can be read directly. In the next part, Gauss–Jordan elimination will help us achieve that.
+Therefore, we need a fixed elimination order, so that anyone following it reaches the same result, and a canonical matrix form from which the solution can be read directly. In the next part, [Gauss–Jordan elimination](/posts/gauss-jordan-elimination/) will help us achieve that.

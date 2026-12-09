@@ -5,23 +5,10 @@ date: 2026-09-27
 category: "Linear Algebra"
 tags: ["Linear Algebra"]
 draft: false
-lang: en
-translationKey: ma-tran-va-phep-toan
-tldrEn: "Matrices store rectangular data; they can be added entry-wise, scaled, and multiplied row-by-column (non-commutatively), alongside transposition and the trace."
-tldrVi: "Ma trận dùng để lưu dữ liệu dạng bảng; cộng theo từng phần tử, nhân với số vô hướng, và nhân hai ma trận theo quy tắc hàng–cột (không giao hoán), cùng với phép chuyển vị và vết."
-vocab:
-  - { en: "matrix", vi: "ma trận" }
-  - { en: "scalar multiplication", vi: "phép nhân với số vô hướng" }
-  - { en: "row-by-column", vi: "hàng–cột" }
-  - { en: "commutative", vi: "giao hoán" }
-  - { en: "outer product", vi: "tích ngoài" }
-  - { en: "linear combination", vi: "tổ hợp tuyến tính" }
-  - { en: "linearly dependent", vi: "phụ thuộc tuyến tính" }
-  - { en: "transpose", vi: "chuyển vị" }
-  - { en: "trace", vi: "vết" }
+tldr: "Matrices store rectangular data; they can be added entry-wise, scaled, and multiplied row-by-column (non-commutatively), alongside transposition and the trace."
 ---
 
-In the previous two parts, we used matrices to solve systems of equations. Matrices also have many other applications in recording and processing data. For example, we record a student's self-study hours by subject and by day of the week in the table below.
+In [Part 1](/posts/systems-of-linear-equations/#the-augmented-matrix-and-row-operations) and [Part 2](/posts/gauss-jordan-elimination/), we used matrices to solve systems of equations. Matrices also have many other applications in recording and processing data. For example, we record a student's self-study hours by subject and by day of the week in the table below.
 
 | | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
 |:---|---:|---:|---:|---:|---:|---:|---:|
@@ -55,11 +42,11 @@ A $1\times1$ matrix has both one row and one column, so it can also be viewed as
 
 In this part, we use capital letters to denote matrices and lowercase letters to denote numbers. Vectors are written in bold lowercase, such as $\mathbf{x}$.
 
-A column vector takes up many lines. To write it compactly in one line of text, we list the entries horizontally and add the superscript $T$ at the upper right. For example, $(1,2)^T$ is the column vector $\left(\begin{array}{r}1\\2\end{array}\right)$. The letter $T$ here means turning rows into columns. In the section *The transpose matrix*, we will use this very swap for matrices.
+A column vector takes up many lines. To write it compactly in one line of text, we list the entries horizontally and add the superscript $T$ at the upper right. For example, $(1,2)^T$ is the column vector $\left(\begin{array}{r}1\\2\end{array}\right)$. The letter $T$ here means turning rows into columns. In the section [*The transpose matrix*](#the-transpose-matrix), we will use this very swap for matrices.
 
 In contrast to matrices and vectors, ordinary numbers are called **scalars**. Unless otherwise stated, all scalars and matrix entries here are real numbers.
 
-We denote the entry in row $i$, column $j$ of the matrix $A$ by $a_{ij}$. In the first part, this notation meant the coefficient of the $j$-th unknown in the $i$-th equation. The numbering is the same, but now we use it to indicate the position of an entry in the array.
+We denote the entry in row $i$, column $j$ of the matrix $A$ by $a_{ij}$. In [the first part](/posts/systems-of-linear-equations/#systems-of-equations-and-solutions), this notation meant the coefficient of the $j$-th unknown in the $i$-th equation. The numbering is the same, but now we use it to indicate the position of an entry in the array.
 
 If the array has $m$ rows and $n$ columns, we write
 
@@ -78,7 +65,7 @@ A matrix with $n$ rows and $n$ columns—whose number of rows equals its number 
 
 > **Historical note.** The word "matrix" was coined by the English mathematician James Joseph Sylvester in 1850, in the paper *On a New Class of Theorems*. Before that, arrays of numbers like these were usually regarded merely as coefficient tables for computation, not yet as objects of study in their own right.
 >
-> ![Portrait of James Joseph Sylvester](/images/ma-tran-va-phep-toan/sylvester.jpg)
+> ![Portrait of James Joseph Sylvester](/images/matrices-and-matrix-operations/sylvester.jpg)
 >
 > *19th-century photograph of James Joseph Sylvester, image from Wikimedia Commons.*
 >
@@ -88,7 +75,7 @@ A matrix with $n$ rows and $n$ columns—whose number of rows equals its number 
 >
 > Cayley was admitted to the bar in 1849. He practiced law for fourteen years while simultaneously publishing around 250 mathematical works.
 >
-> ![Portrait of Arthur Cayley](/images/ma-tran-va-phep-toan/cayley.jpg)
+> ![Portrait of Arthur Cayley](/images/matrices-and-matrix-operations/cayley.jpg)
 >
 > *Portrait of Arthur Cayley, before 1883, by Herbert Rose Barraud, image from Wikimedia Commons.*
 >
@@ -150,7 +137,7 @@ Here $A$ has size $2\times3$, while $B$ has size $3\times4$: their row counts di
 
 In the study-hours table, however, we also formed weighted sums: we multiply each number in a row by the corresponding weight, then add the products up. When substituting values of the unknowns into the left-hand side of an equation, we perform those exact computations. We can use what we learned about systems of equations to understand matrix multiplication.
 
-In Part 1, we wrote the general linear system as
+In [Part 1](/posts/systems-of-linear-equations/#systems-of-equations-and-solutions), we wrote the general linear system as
 
 $$
 \begin{cases}
@@ -167,7 +154,7 @@ $$
 L_i(\mathbf{x})=a_{i1}x_1+a_{i2}x_2+\cdots+a_{in}x_n.
 $$
 
-Part 1 used the function $L$ to write the equation $ax+by=c$ as $L(x,y)=c$. Here we do the same with $n$ unknowns. The index $i$ tells which equation in the system that left-hand side belongs to.
+[Part 1](/posts/systems-of-linear-equations/#what-is-a-linear-equation) used the function $L$ to write the equation $ax+by=c$ as $L(x,y)=c$. Here we do the same with $n$ unknowns. The index $i$ tells which equation in the system that left-hand side belongs to.
 
 Given a vector $\mathbf{x}=(x_1,\ldots,x_n)^T$, we need to substitute the same set of numbers into all the equations to compute the $m$ values
 
@@ -213,7 +200,7 @@ To compute one entry of the product, we pair row $i$ of $A$ with column $j$ of $
 
 The figure below illustrates that pairing. Row $i$ of $A$ and column $j$ of $B$ are highlighted, and their entries are paired by index $k$. Entry $(i,j)$ of $AB$ is the sum of the products obtained.
 
-![Row times column](/images/ma-tran-va-phep-toan/nhan-hang-cot.en.svg)
+![Row times column](/images/matrices-and-matrix-operations/row-by-column.svg)
 
 With the two matrices just considered,
 
@@ -270,7 +257,7 @@ Both products have size $2\times2$, but $AB\neq BA$. Matrix multiplication is no
 
 ## Three views of the same product
 
-Formula (2) gives the computation of each entry of the product. We can also compute by whole rows or by whole columns. In Part 2, pivot columns helped identify the leading variables. When analyzing a new matrix, looking at whole columns is just as useful.
+Formula (2) gives the computation of each entry of the product. We can also compute by whole rows or by whole columns. In [Part 2](/posts/gauss-jordan-elimination/#a-few-facts-about-row-echelon-form), pivot columns helped identify the leading variables. When analyzing a new matrix, looking at whole columns is just as useful.
 
 **Column-wise view.** Write $\mathbf{b}_j$ for column $j$ of $B$. Then
 
@@ -291,7 +278,7 @@ $$
 (A\mathbf{x})_i=a_{i1}x_1+a_{i2}x_2+\cdots+a_{ir}x_r=\sum_{k=1}^{r}a_{ik}x_k.
 $$
 
-In Part 1, that formula was written for an $m$-equation, $n$-unknown system, so the sum ran to $n$ and the summation index was named $j$. Here the vector $\mathbf{b}_j$ has $r$ components, so the sum runs to $r$; and since we have already used $j$ for the column under consideration, the summation index is renamed $k$.
+In [Part 1](/posts/systems-of-linear-equations/#systems-of-equations-and-solutions), that formula was written for an $m$-equation, $n$-unknown system, so the sum ran to $n$ and the summation index was named $j$. Here the vector $\mathbf{b}_j$ has $r$ components, so the sum runs to $r$; and since we have already used $j$ for the column under consideration, the summation index is renamed $k$.
 
 Now take $\mathbf{x}=\mathbf{b}_j$. Column $j$ of $B$ has $k$-th component $b_{kj}$, so $x_k=(\mathbf{b}_j)_k=b_{kj}$. Substituting into the formula above gives
 
@@ -388,11 +375,11 @@ $$
 
 The figure below draws one term of that sum. Column $k$ of $A$ and row $k$ of $B$ multiplied together form an $m\times n$ matrix, whose entry $(i,j)$ is the product $a_{ik}b_{kj}$. Adding $r$ such matrices, for $k$ from $1$ to $r$, gives $AB$.
 
-![Column and row expansion](/images/ma-tran-va-phep-toan/khai-trien-cot-hang.en.svg)
+![Column and row expansion](/images/matrices-and-matrix-operations/column-row-expansion.svg)
 
 > **Historical note.** Many textbooks credit the German mathematician Gotthold Eisenstein with introducing matrix-like notation around 1844 to express linear substitutions compactly. While Eisenstein's MacTutor biography page focuses on other achievements—such as the theory of binary and ternary forms, higher reciprocity laws, and elliptic functions—and does not mention matrices, MacTutor's *Matrices and determinants* topic essay explicitly credits Eisenstein (1844) with denoting a linear substitution by a single letter and showing that such substitutions can be added and multiplied like numbers, while noting that multiplication is non-commutative. After years of chronic ill health, Eisenstein died of pulmonary tuberculosis in October 1852 at the age of 29.
 >
-> ![Portrait of Gotthold Eisenstein](/images/ma-tran-va-phep-toan/eisenstein.jpg)
+> ![Portrait of Gotthold Eisenstein](/images/matrices-and-matrix-operations/eisenstein.jpg)
 >
 > *Print of Gotthold Eisenstein, circa 1850, author unknown, image from Wikimedia Commons.*
 >
@@ -449,7 +436,7 @@ is called a **linear combination** of $\mathbf{a}_1,\ldots,\mathbf{a}_r$, and $c
 
 *Proof.* By (4), column $j$ of $AB$ is $A\mathbf{b}_j$. Setting $\mathbf{w}=\mathbf{b}_j$ in (6) gives $A\mathbf{b}_j=b_{1j}\mathbf{a}_1+b_{2j}\mathbf{a}_2+\cdots+b_{rj}\mathbf{a}_r$, which is a linear combination of the columns of $A$ with coefficients $b_{1j},b_{2j},\ldots,b_{rj}$ from column $j$ of $B$. $\square$
 
-Let us check this against the example in the matrix multiplication section, where $A=\left[ \begin{array}{rrr} 1 & 2 & 4\\ 2 & 6 & 0 \end{array} \right]$. Its three columns are $(1,2)^T$, $(2,6)^T$, and $(4,0)^T$, and column three of $B$ is $(4,3,5)^T$. By Theorem 1, column three of $AB$ must be
+Let us check this against the example in [the matrix multiplication section](#matrix-multiplication), where $A=\left[ \begin{array}{rrr} 1 & 2 & 4\\ 2 & 6 & 0 \end{array} \right]$. Its three columns are $(1,2)^T$, $(2,6)^T$, and $(4,0)^T$, and column three of $B$ is $(4,3,5)^T$. By Theorem 1, column three of $AB$ must be
 
 $$
 4\left(\begin{array}{r}1\\2\end{array}\right)
@@ -475,7 +462,7 @@ $$
 A(\lambda_1\mathbf{b}_1+\cdots+\lambda_n\mathbf{b}_n)=A\mathbf{0}.
 $$
 
-To pull the coefficients out on the left side, we need two properties of multiplication by $A$—the matrix counterparts of the additivity and scaling properties $L(\vec{u}+\vec{v})=L(\vec{u})+L(\vec{v})$ and $L(k\vec{u})=kL(\vec{u})$ we saw for linear functions in Part 1.
+To pull the coefficients out on the left side, we need two properties of multiplication by $A$—the matrix counterparts of the additivity and scaling properties $L(\vec{u}+\vec{v})=L(\vec{u})+L(\vec{v})$ and $L(k\vec{u})=kL(\vec{u})$ we saw for linear functions in [Part 1](/posts/systems-of-linear-equations/#what-is-a-linear-equation).
 
 The first property is $A(\mathbf{u}+\mathbf{v})=A\mathbf{u}+A\mathbf{v}$, where $\mathbf{u}$ and $\mathbf{v}$ are two vectors of the same size $r$. First, $\mathbf{u}+\mathbf{v}$ is the vector whose $k$-th component equals $u_k+v_k$, because adding two vectors means adding component by component. Now apply formula (1) to the vector $\mathbf{x}=\mathbf{u}+\mathbf{v}$. Entry $i$ of $A\mathbf{x}$ is $\sum_{k=1}^{r} a_{ik}x_k$, and here $x_k=u_k+v_k$, so entry $i$ of $A(\mathbf{u}+\mathbf{v})$ is
 
@@ -521,7 +508,7 @@ In short, a linear dependence relation among the columns of $B$ remains intact w
 
 ## Systems of equations in matrix form
 
-Let us apply the notation just learned to the grain-bundle problem from Part 1:
+Let us apply the notation just learned to [the grain-bundle problem from Part 1](/posts/systems-of-linear-equations/#back-to-the-grain-bundle-problem):
 
 $$
 \begin{cases}
@@ -553,7 +540,7 @@ $$
 
 Substituting $\mathbf{x}=(1,2,3)^T$ gives the three left-hand sides $10$, $11$, and $14$. Because this differs from $(39,34,26)^T$, the vector $(1,2,3)^T$ is not a solution of the system.
 
-In Part 1, elimination gave $x=\frac{37}{4}$, $y=\frac{17}{4}$, $z=\frac{11}{4}$. We use matrix multiplication to verify that answer:
+In [Part 1](/posts/systems-of-linear-equations/#back-to-the-grain-bundle-problem), elimination gave $x=\frac{37}{4}$, $y=\frac{17}{4}$, $z=\frac{11}{4}$. We use matrix multiplication to verify that answer:
 
 $$
 \left[ \begin{array}{rrr} 3 & 2 & 1\\ 2 & 3 & 1\\ 1 & 2 & 3 \end{array} \right]
@@ -572,7 +559,7 @@ $$
 
 We call $A$ the **coefficient matrix**, $\mathbf{x}$ the unknown vector, and $\mathbf{b}$ the vector of right-hand sides.
 
-Appending $\mathbf{b}$ to the right of $A$, we get the augmented matrix used in the previous part:
+Appending $\mathbf{b}$ to the right of $A$, we get the [augmented matrix](/posts/systems-of-linear-equations/#the-augmented-matrix-and-row-operations) used in the [previous part](/posts/gauss-jordan-elimination/):
 
 $$
 [A\mid \mathbf{b}]=\left[ \begin{array}{ccc|c} 3 & 2 & 1 & 39\\ 2 & 3 & 1 & 34\\ 1 & 2 & 3 & 26 \end{array} \right].
@@ -580,17 +567,17 @@ $$
 
 The vertical bar separates the coefficient part from the right-hand side column. When eliminating, we must transform both parts by the same row operation.
 
-In Part 2, we performed elimination directly on $[A\mid\mathbf{b}]$. Row $i$ recorded the coefficients for computing entry $i$ of $A\mathbf{x}$, together with the right-hand side $b_i$.
+In [Part 2](/posts/gauss-jordan-elimination/#the-ordered-elimination-procedure), we performed elimination directly on $[A\mid\mathbf{b}]$. Row $i$ recorded the coefficients for computing entry $i$ of $A\mathbf{x}$, together with the right-hand side $b_i$.
 
 ## The transpose matrix
 
-In Parts 1 and 2, we swapped, multiplied, and added rows. If we want to switch between writing a matrix by columns and writing it by rows, we can turn rows into columns. That swap is called transposition. For vectors, we have used it from the very beginning of this part to write $(1,2)^T$ concisely.
+In [Part 1](/posts/systems-of-linear-equations/#the-augmented-matrix-and-row-operations) and [Part 2](/posts/gauss-jordan-elimination/), we swapped, multiplied, and added rows. If we want to switch between writing a matrix by columns and writing it by rows, we can turn rows into columns. That swap is called transposition. For vectors, we have used it from the very beginning of this part to write $(1,2)^T$ concisely.
 
 **Definition 5.** If $A$ is an $m\times n$ matrix, the **transpose** of $A$, denoted $A^T$, is the $n\times m$ matrix obtained by turning rows into columns.
 
 The figure below draws that swap on an $m\times n$ matrix written in symbolic notation. Entry $a_{ij}$ in row $i$, column $j$ of $A$ moves to row $j$, column $i$ of $A^T$. In particular, $a_{12}$ and $a_{21}$ trade places, while entries with equal row and column indices (such as $a_{11}$ and $a_{22}$) keep their positions.
 
-![Transpose matrix](/images/ma-tran-va-phep-toan/chuyen-vi.en.svg)
+![Transpose matrix](/images/matrices-and-matrix-operations/matrix-transpose.svg)
 
 The entry in row $i$, column $j$ of $A^T$ is the entry in row $j$, column $i$ of $A$:
 
@@ -747,7 +734,7 @@ $$
 A=\left[ \begin{array}{cc} a & b\\ c & d \end{array} \right],
 $$
 
-then the trace is $a+d$, while the determinant is $ad-bc$. The trace is computed by adding the two diagonal entries. In the next part, we will examine why the determinant uses $ad-bc$ and when it equals $0$.
+then the trace is $a+d$, while the determinant is $ad-bc$. The trace is computed by adding the two diagonal entries. [In the next part](/posts/inverse-matrix/#the-determinant-measures-area), we will examine why the determinant uses $ad-bc$ and when it equals $0$.
 
 ## What dividing by a matrix means
 
@@ -759,8 +746,8 @@ $$
 ax=b\quad\Longrightarrow\quad x=\frac1a\,b.
 $$
 
-For $A\mathbf{x}=\mathbf{b}$, however, in Part 1 we had to perform a whole sequence of row operations to find $\mathbf{x}$. If we could divide by a matrix, we would only need to divide both sides by $A$.
+For $A\mathbf{x}=\mathbf{b}$, however, in [Part 1](/posts/systems-of-linear-equations/#back-to-the-grain-bundle-problem) we had to perform a whole sequence of row operations to find $\mathbf{x}$. If we could divide by a matrix, we would only need to divide both sides by $A$.
 
 Yet we still do not know what dividing by a matrix even means. Matrix multiplication is not commutative: as the example earlier showed, $AB\neq BA$, so multiplying on the left and multiplying on the right can give different results, leaving unclear which side "divide by $A$" would mean. Worse still, we do not yet have a matrix that plays the role of $1$, let alone a matrix playing the role of $1/a$—or know whether every nonzero matrix has one.
 
-The next part begins from those questions.
+[The next part](/posts/inverse-matrix/) begins from those questions.

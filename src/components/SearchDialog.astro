@@ -20,7 +20,6 @@
     title: string;
     description: string;
     category: string;
-    lang?: string;
     url: string;
   }
 
@@ -86,7 +85,7 @@
 
       const meta = document.createElement('span');
       meta.className = 'search-result__meta';
-      meta.textContent = item.lang === 'vi' ? `${item.category} · VI` : item.category;
+      meta.textContent = item.category;
 
       a.append(title, meta);
       li.append(a);

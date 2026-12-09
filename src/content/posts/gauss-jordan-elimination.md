@@ -5,20 +5,10 @@ date: 2026-09-19
 category: "Linear Algebra"
 tags: ["Linear Algebra"]
 draft: false
-lang: en
-translationKey: khu-gauss-jordan
-tldrEn: "Elementary row operations systematically reduce a matrix to reduced row echelon form, from which the solution set of the system can be read off directly."
-tldrVi: "Các phép biến đổi hàng sơ cấp đưa ma trận về dạng bậc thang rút gọn một cách hệ thống, từ đó đọc trực tiếp tập nghiệm của hệ."
-vocab:
-  - { en: "Gauss–Jordan elimination", vi: "khử Gauss–Jordan" }
-  - { en: "row echelon form", vi: "dạng bậc thang" }
-  - { en: "reduced row echelon form", vi: "dạng bậc thang rút gọn" }
-  - { en: "pivot", vi: "phần tử chốt" }
-  - { en: "leading entry", vi: "phần tử đầu hàng" }
-  - { en: "free variable", vi: "ẩn tự do" }
+tldr: "Elementary row operations systematically reduce a matrix to reduced row echelon form, from which the solution set of the system can be read off directly."
 ---
 
-In the previous part, we looked at linear equations and systems of linear equations. In particular, we learned how to represent a system of equations by a matrix, and then use the three elementary row operations to solve the system.
+In the [previous part](/posts/systems-of-linear-equations/), we looked at linear equations and systems of linear equations. In particular, we learned how to represent a system of equations by a [matrix](/posts/matrices-and-matrix-operations/#what-is-a-matrix), and then use the [three elementary row operations](/posts/systems-of-linear-equations/#the-augmented-matrix-and-row-operations) to solve the system.
 
 But so far, we have mostly chosen operations by intuition. Looking at the matrix, we picked whichever row seemed convenient to eliminate an unknown below (calling it the **pivot row** for that step, and its active entry the **pivot**) and performed whichever subtraction worked. With a system of only two or three unknowns, this approach is perfectly manageable. But what if the matrix has twenty, a hundred, or thousands of unknowns?
 
@@ -28,7 +18,7 @@ In this part, we will organize those operations into a fixed procedure, so that 
 
 ## What matrix form are we aiming for?
 
-In Example 6 of the previous part, we brought a three-unknown system to the matrix
+In [Example 6 of the previous part](/posts/systems-of-linear-equations/#the-augmented-matrix-and-row-operations), we brought a three-unknown system to the matrix
 
 $$
 \left[ \begin{array}{ccc|c} 1 & 0 & 0 & 1 \\ 0 & 1 & 0 & 2 \\ 0 & 0 & 1 & 3 \end{array} \right].
@@ -290,7 +280,7 @@ $$
 
 ## Homogeneous systems
 
-A linear system is called **homogeneous** if every right-hand side equals $0$.
+Extending the definition of a [homogeneous linear equation](/posts/systems-of-linear-equations/#definitions) from Part 1, a linear system is called **homogeneous** if every right-hand side equals $0$.
 
 The special feature of a homogeneous system is that we always know one solution in advance: all unknowns equal to $0$. This solution is called the **trivial solution**; the remaining solutions (if any) are called **nontrivial solutions**.
 
@@ -351,7 +341,7 @@ The system has at least one free variable, so it has infinitely many solutions. 
 
 **Theorem 2.** A homogeneous system in which the number of unknowns exceeds the number of equations has infinitely many solutions.
 
-This theorem holds only for homogeneous systems. A non-homogeneous system can still have no solution when its equations contradict each other. The two equations $x+y=4$ and $2x+2y=9$ from the previous part are an example. If we add an unknown $z$ that does not appear in them, we have three unknowns in two equations, yet the system remains inconsistent.
+This theorem holds only for homogeneous systems. A non-homogeneous system can still have no solution when its equations contradict each other. The two equations $x+y=4$ and $2x+2y=9$ [from the previous part](/posts/systems-of-linear-equations/#four-worked-examples) are an example. If we add an unknown $z$ that does not appear in them, we have three unknowns in two equations, yet the system remains inconsistent.
 
 Look back at Example 6: it has four equations in six unknowns. Without even eliminating, we already know it has infinitely many solutions.
 
@@ -441,6 +431,6 @@ The leading $1$'s are at positions (row 1, column 1), (row 2, column 3), (row 3,
 
 Computers approximate numbers, so every arithmetic step carries rounding error, and over thousands of steps that error can swell until the answer becomes useless (such algorithms are called **unstable**, and numerical analysis studies how to control this error—for example, through careful pivot selection). Alongside accuracy, computational cost also matters: for a large $n\times n$ system, the forward phase of Gaussian elimination takes roughly two-thirds as many arithmetic operations as full Gauss–Jordan elimination—meaning Gauss–Jordan elimination requires about 50% more operations than Gaussian elimination with back-substitution. For both speed and numerical accuracy, programs solving large systems usually run the forward phase only and then use back-substitution.
 
-The questions raised in the previous part—how to test whether a linear system is consistent, and what fixed elimination order and canonical matrix form can solve any system—now have answers. Yet throughout the first two parts, a matrix was merely a table for recording coefficients, and vectors were written as inline tuples. In the next part, we will treat matrices as mathematical objects in their own right, define operations on them, and view vectors as single-column matrices.
+The questions raised in [the previous part](/posts/systems-of-linear-equations/)—how to test whether a linear system is consistent, and what fixed elimination order and canonical matrix form can solve any system—now have answers. Yet throughout the first two parts, a matrix was merely a table for recording coefficients, and vectors were written as inline tuples. [In the next part](/posts/matrices-and-matrix-operations/), we will treat matrices as mathematical objects in their own right, define operations on them, and view vectors as single-column matrices.
 
 [^1]: **Historical note.** Although versions of this method were known earlier, systematic elimination gained prominence in scientific computation through the work of Carl Friedrich Gauss in astronomy. On 1 January 1801, the Sicilian astronomer and Catholic priest Giuseppe Piazzi (1746–1826) discovered a faint celestial body that he believed to be a "missing planet". He named it Ceres (now classified as a dwarf planet), obtained a limited arc of observations until February, and then lost sight of it as it approached the Sun. Gauss, then only 24 years old, recovered the orbit of Ceres from scant data using a three-observation nonlinear method, causing a sensation when Ceres was relocated in the constellation Virgo at the turn of 1801–1802—almost a year after its discovery and roughly ten and a half months after it was lost—close to the position he had predicted. Later, when refining orbits of Ceres and other bodies such as the asteroid Pallas from more observations than unknowns, Gauss applied the method of least squares (published in *Theoria Motus*, 1809) and solved the resulting systems of normal equations using the systematic elimination layout (featured in his 1810 Pallas paper, published in 1811) known today as "Gaussian elimination". The extension that also eliminates entries above the pivots—**Gauss–Jordan elimination**—was later presented and popularized by the German geodesist and engineer Wilhelm Jordan in the third edition of his geodesy handbook *Handbuch der Vermessungskunde*, published in 1888. *Sources:* NASA/JPL, "Ceres: Keeping Well-Guarded Secrets for 215 Years"; MacTutor, "Carl Friedrich Gauss"; S. C. Althoen and R. McLaughlin, "Gauss-Jordan Reduction: A Brief History," *The American Mathematical Monthly* 94(2), 1987, pp. 130–142, JSTOR 2322413; Stephen M. Stigler, "Gauss and the Invention of Least Squares," *The Annals of Statistics* 9(3), 1981, pp. 465–474, doi:10.1214/aos/1176345451.

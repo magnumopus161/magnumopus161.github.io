@@ -31,12 +31,20 @@ const items = headings.filter((heading) => heading.depth <= 3);
 }
 
 <script>
-  document.querySelectorAll<HTMLElement>('.toc').forEach((toc) => {
+  type TocWindow = Window & {
+    __mnTocObserver?: IntersectionObserver;
+    __mnTocInit?: boolean;
+  };
+  const tocWindow = window as TocWindow;
+
+  const initToc = () => {
+    tocWindow.__mnTocObserver?.disconnect();
+    const toc = document.querySelector<HTMLElement>('.toc');
+    if (!toc) return;
     const links = [...toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
     if (links.length === 0) return;
 
-    const lang = toc.closest<HTMLElement>('[data-lang-block]')?.dataset.langBlock ?? 'en';
-    const scope = document.querySelector<HTMLElement>(`.prose[data-lang-block="${lang}"]`);
+    const scope = document.querySelector<HTMLElement>('.prose');
 
     const byId = new Map<string, HTMLAnchorElement>();
     links.forEach((link) => {
@@ -60,5 +68,12 @@ const items = headings.filter((heading) => heading.depth <= 3);
     );
 
     targets.forEach((target) => observer.observe(target));
-  });
+    tocWindow.__mnTocObserver = observer;
+  };
+
+  if (!tocWindow.__mnTocInit) {
+    tocWindow.__mnTocInit = true;
+    document.addEventListener('astro:page-load', initToc);
+  }
+  initToc();
 </script>

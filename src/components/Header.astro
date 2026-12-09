@@ -2,6 +2,7 @@
 import { NAV, SITE } from '../config/site';
 import SettingsPanel from './SettingsPanel.astro';
 import SearchDialog from './SearchDialog.astro';
+import TranslateButton from './TranslateButton.astro';
 import { url } from '../lib/url';
 
 const base = import.meta.env.BASE_URL;
@@ -80,6 +81,8 @@ const navIcon = (href = ''): string => NAV_ICONS[href] ?? NAV_ICONS.default;
       </button>
 
       <SettingsPanel />
+
+      <TranslateButton variant="icon" />
 
       <button class="icon-btn theme-toggle" type="button" aria-label="Toggle light/dark theme" aria-pressed="false">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">

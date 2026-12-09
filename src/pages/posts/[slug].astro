@@ -5,62 +5,50 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Avatar from '../../components/Avatar.astro';
 import Sidebar from '../../components/Sidebar.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
+import TranslateButton from '../../components/TranslateButton.astro';
 import { SITE } from '../../config/site';
 import {
   formatDate,
-  getPostGroups,
   getPosts,
   postSlug,
   readingTime,
   wordCount,
-  type PostGroup,
+  type Post,
 } from '../../lib/posts';
 import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
-  const groups = await getPostGroups();
-  return groups.map((group) => ({
-    params: { slug: group.slug },
-    props: { group },
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { slug: postSlug(post) },
+    props: { post },
   }));
 }
 
 interface Props {
-  group: PostGroup;
+  post: Post;
 }
 
-const { group } = Astro.props;
-const primary = group.primary;
-const defaultLang = group.en ? 'en' : 'vi';
-
-const enRendered = group.en ? await render(group.en) : null;
-const viRendered = group.vi ? await render(group.vi) : null;
-
-const versions = [
-  group.en && enRendered
-    ? { lang: 'en' as const, entry: group.en, Content: enRendered.Content, headings: enRendered.headings }
-    : null,
-  group.vi && viRendered
-    ? { lang: 'vi' as const, entry: group.vi, Content: viRendered.Content, headings: viRendered.headings }
-    : null,
-].filter((v) => v !== null);
+const { post } = Astro.props;
+const slug = postSlug(post);
+const { Content, headings } = await render(post);
 
 const allPosts = await getPosts();
-const position = allPosts.findIndex((p) => postSlug(p) === group.slug);
+const position = allPosts.findIndex((p) => postSlug(p) === slug);
 const newer = position > 0 ? allPosts[position - 1] : null;
 const older = position >= 0 && position < allPosts.length - 1 ? allPosts[position + 1] : null;
 
 const related = allPosts
-  .filter((p) => postSlug(p) !== group.slug && p.data.tags.some((tag) => primary.data.tags.includes(tag)))
+  .filter((p) => postSlug(p) !== slug && p.data.tags.some((tag) => post.data.tags.includes(tag)))
   .slice(0, 4);
-const relatedPosts = related.length > 0 ? related : allPosts.filter((p) => postSlug(p) !== group.slug).slice(0, 4);
+const relatedPosts = related.length > 0 ? related : allPosts.filter((p) => postSlug(p) !== slug).slice(0, 4);
 
 const shareUrl = new URL(Astro.url.pathname, Astro.site ?? SITE.url).toString();
-const shareText = encodeURIComponent(primary.data.title);
+const shareText = encodeURIComponent(post.data.title);
 const shareLink = encodeURIComponent(shareUrl);
 ---
 
-<BaseLayout title={primary.data.title} description={primary.data.description}>
+<BaseLayout title={post.data.title} description={post.data.description}>
   <div class="container post-grid">
     <Sidebar />
 
@@ -71,15 +59,15 @@ const shareLink = encodeURIComponent(shareUrl);
           <span class="sep">/</span>
           <a href={url('archive')}>Posts</a>
           <span class="sep">/</span>
-          <span aria-current="page">{primary.data.category}</span>
+          <span aria-current="page">{post.data.category}</span>
         </nav>
 
         {
-          primary.data.cover && (
+          post.data.cover && (
             <div class="post-header__cover">
               <img
-                src={url(primary.data.cover)}
-                alt={primary.data.coverAlt ?? ''}
+                src={url(post.data.cover)}
+                alt={post.data.coverAlt ?? ''}
                 loading="eager"
                 decoding="async"
               />
@@ -87,47 +75,22 @@ const shareLink = encodeURIComponent(shareUrl);
           )
         }
 
-        {
-          versions.map((v) => (
-            <div data-lang-block={v.lang} hidden={v.lang !== defaultLang}>
-              <h1>{v.entry.data.title}</h1>
-              <div class="post-meta">
-                <time datetime={v.entry.data.date.toISOString()}>{formatDate(v.entry.data.date)}</time>
-                <span>{readingTime(v.entry.body ?? '')} min read</span>
-                <span>{wordCount(v.entry.body ?? '')} words</span>
-                <span class="chip">{v.entry.data.category}</span>
-              </div>
-            </div>
-          ))
-        }
+        <h1>{post.data.title}</h1>
+        <div class="post-meta">
+          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+          <span>{readingTime(post.body ?? '')} min read</span>
+          <span>{wordCount(post.body ?? '')} words</span>
+          <span class="chip">{post.data.category}</span>
+        </div>
 
-        {
-          versions.length > 1 && (
-            <div class="lang-toggle-row" data-site-title={SITE.title}>
-              <div class="lang-toggle" role="group" aria-label="Language / Ngôn ngữ">
-                {group.en && (
-                  <button type="button" data-lang-btn="en" aria-pressed={defaultLang === 'en'}>
-                    EN
-                  </button>
-                )}
-                {group.vi && (
-                  <button type="button" data-lang-btn="vi" aria-pressed={defaultLang === 'vi'}>
-                    VI
-                  </button>
-                )}
-              </div>
-            </div>
-          )
-        }
+        <div class="post-translate-row">
+          <TranslateButton variant="pill" />
+        </div>
       </header>
 
-      {
-        versions.map((v) => (
-          <div class="post-body prose card" data-lang-block={v.lang} hidden={v.lang !== defaultLang}>
-            <v.Content />
-          </div>
-        ))
-      }
+      <div class="post-body prose card">
+        <Content />
+      </div>
 
       <footer class="post-footer">
         <div class="post-actions card">
@@ -207,106 +170,45 @@ const shareLink = encodeURIComponent(shareUrl);
     </article>
 
     <aside class="toc-column" aria-label="On this page">
-      {
-        versions.map((v) => (
-          <div data-lang-block={v.lang} hidden={v.lang !== defaultLang}>
-            <TableOfContents headings={v.headings} />
-          </div>
-        ))
-      }
+      <TableOfContents headings={headings} />
     </aside>
   </div>
 
   <script>
-    document.querySelectorAll<HTMLElement>('.prose pre').forEach((pre) => {
-      if (pre.dataset.language === 'mermaid' || pre.querySelector('code.language-mermaid')) return;
-      if (pre.dataset.language) pre.dataset.lang = pre.dataset.language;
-      const code = pre.querySelector('code');
-      if (!code) return;
-
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'copy-btn';
-      btn.textContent = 'Copy';
-      btn.setAttribute('aria-label', 'Copy code');
-
-      btn.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(code.innerText);
-          btn.textContent = 'Copied ✓';
-        } catch {
-          btn.textContent = 'Copy failed';
-        }
-        window.setTimeout(() => {
-          btn.textContent = 'Copy';
-        }, 1600);
-      });
-
-      pre.appendChild(btn);
-    });
-
-    document
-      .querySelectorAll<HTMLHeadingElement>('.prose h2[id], .prose h3[id], .prose h4[id]')
-      .forEach((heading) => {
-        const anchor = document.createElement('a');
-        anchor.className = 'heading-anchor';
-        anchor.href = `#${heading.id}`;
-        anchor.textContent = '#';
-        anchor.setAttribute('aria-hidden', 'true');
-        anchor.tabIndex = -1;
-        heading.appendChild(anchor);
-      });
-
-    const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-link]');
-    copyBtn?.addEventListener('click', async () => {
-      const label = copyBtn.querySelector<HTMLElement>('[data-copy-label]');
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-      } catch {
-        if (label) label.textContent = 'Could not copy';
-        return;
-      }
-      if (label) label.textContent = 'Link copied ✓';
-      window.setTimeout(() => {
-        if (label) label.textContent = 'Copy link';
-      }, 1600);
-    });
-
     interface MermaidBlock {
       node: HTMLDivElement;
       source: string;
     }
 
-    const mermaidBlocks: MermaidBlock[] = [];
+    const renderMermaidDiagrams = async () => {
+      const blocks: MermaidBlock[] = [];
 
-    const replaceWithMermaid = (target: Element, source: string) => {
-      const node = document.createElement('div');
-      node.className = 'mermaid';
-      node.textContent = source;
-      target.replaceWith(node);
-      mermaidBlocks.push({ node, source });
-    };
+      const replaceWithMermaid = (target: Element, source: string) => {
+        const node = document.createElement('div');
+        node.className = 'mermaid';
+        node.dataset.source = source;
+        node.textContent = source;
+        target.replaceWith(node);
+        blocks.push({ node, source });
+      };
 
-    document.querySelectorAll<HTMLElement>('pre[data-language="mermaid"]').forEach((pre) => {
-      replaceWithMermaid(pre, pre.textContent ?? '');
-    });
+      document.querySelectorAll<HTMLElement>('pre[data-language="mermaid"]').forEach((pre) => {
+        replaceWithMermaid(pre, pre.textContent ?? '');
+      });
 
-    document.querySelectorAll<HTMLElement>('pre > code.language-mermaid').forEach((code) => {
-      const pre = code.closest('pre');
-      if (pre) replaceWithMermaid(pre, code.textContent ?? '');
-    });
+      document.querySelectorAll<HTMLElement>('pre > code.language-mermaid').forEach((code) => {
+        const pre = code.closest('pre');
+        if (pre) replaceWithMermaid(pre, code.textContent ?? '');
+      });
 
-    const renderedLangs = new Set<string>();
+      document.querySelectorAll<HTMLDivElement>('.mermaid').forEach((node) => {
+        const source = node.dataset.source ?? node.textContent ?? '';
+        if (!blocks.some((b) => b.node === node)) {
+          blocks.push({ node, source });
+        }
+      });
 
-    const renderDiagramsFor = async (lang: string) => {
-      if (renderedLangs.has(lang)) return;
-      const blocks = mermaidBlocks.filter(
-        ({ node }) => node.closest<HTMLElement>('[data-lang-block]')?.dataset.langBlock === lang,
-      );
-      if (blocks.length === 0) {
-        renderedLangs.add(lang);
-        return;
-      }
+      if (blocks.length === 0) return;
       const mermaid = (await import('mermaid')).default;
       const dark = document.documentElement.classList.contains('dark');
       mermaid.initialize({
@@ -317,92 +219,88 @@ const shareLink = encodeURIComponent(shareUrl);
       });
       blocks.forEach(({ node, source }) => {
         node.removeAttribute('data-processed');
-        node.innerHTML = source;
+        node.textContent = source;
       });
       await mermaid.run({ nodes: blocks.map((block) => block.node) });
-      renderedLangs.add(lang);
     };
 
-    const langButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-lang-btn]')];
-    if (langButtons.length > 0) {
-      const siteTitle =
-        document.querySelector<HTMLElement>('.lang-toggle-row')?.dataset.siteTitle ?? '';
-      const available = langButtons
-        .map((btn) => btn.dataset.langBtn)
-        .filter((value): value is string => Boolean(value));
-
-      const applyLang = (lang: string, updateUrl = true) => {
-        document.querySelectorAll<HTMLElement>('[data-lang-block]').forEach((el) => {
-          el.hidden = el.dataset.langBlock !== lang;
-        });
-        langButtons.forEach((btn) => {
-          btn.setAttribute('aria-pressed', String(btn.dataset.langBtn === lang));
-        });
-        document.documentElement.lang = lang;
-        const heading = document.querySelector<HTMLElement>(`[data-lang-block="${lang}"] h1`);
-        if (heading?.textContent && siteTitle) {
-          document.title = `${heading.textContent} · ${siteTitle}`;
+    const initPostPage = () => {
+      document.querySelectorAll<HTMLElement>('.prose pre').forEach((pre) => {
+        if (
+          pre.dataset.enhanced === 'true' ||
+          pre.dataset.language === 'mermaid' ||
+          pre.querySelector('code.language-mermaid')
+        ) {
+          return;
         }
-        try {
-          localStorage.setItem('magnusopus-lang', lang);
-        } catch {
-          console.debug('MagnusOpus: could not save language preference');
-        }
-        if (updateUrl) {
-          const next = new URL(window.location.href);
-          next.searchParams.set('lang', lang);
-          next.hash = '';
-          history.replaceState(null, '', next);
-        }
-        void renderDiagramsFor(lang);
-      };
+        pre.dataset.enhanced = 'true';
+        if (pre.dataset.language) pre.dataset.lang = pre.dataset.language;
+        const code = pre.querySelector('code');
+        if (!code) return;
 
-      const param = new URLSearchParams(window.location.search).get('lang');
-      let stored: string | null = null;
-      try {
-        stored = localStorage.getItem('magnusopus-lang');
-      } catch {
-        stored = null;
-      }
-      const initial =
-        param && available.includes(param)
-          ? param
-          : stored && available.includes(stored)
-            ? stored
-            : (available[0] ?? 'en');
-      applyLang(initial, false);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'copy-btn';
+        btn.textContent = 'Copy';
+        btn.setAttribute('aria-label', 'Copy code');
 
-      langButtons.forEach((btn) => {
-        btn.addEventListener('click', () => applyLang(btn.dataset.langBtn ?? 'en'));
-      });
-
-      document.querySelectorAll<HTMLAnchorElement>('.toc a[href^="#"]').forEach((link) => {
-        link.addEventListener('click', (event) => {
-          const id = link.getAttribute('href')?.slice(1);
-          if (!id) return;
-          const lang = link.closest<HTMLElement>('[data-lang-block]')?.dataset.langBlock;
-          if (!lang) return;
-          const scope = document.querySelector<HTMLElement>(`.prose[data-lang-block="${lang}"]`);
-          const target = scope?.querySelector<HTMLElement>(`[id="${CSS.escape(id)}"]`);
-          if (target) {
-            event.preventDefault();
-            target.scrollIntoView({ behavior: 'smooth' });
-            history.replaceState(null, '', `#${id}`);
+        btn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(code.innerText);
+            btn.textContent = 'Copied ✓';
+          } catch {
+            btn.textContent = 'Copy failed';
           }
+          window.setTimeout(() => {
+            btn.textContent = 'Copy';
+          }, 1600);
         });
-      });
-    } else {
-      const onlyLang =
-        document.querySelector<HTMLElement>('[data-lang-block]')?.dataset.langBlock ?? 'en';
-      void renderDiagramsFor(onlyLang);
-    }
 
-    document.addEventListener('theme-change', () => {
-      renderedLangs.clear();
-      const active =
-        document.querySelector<HTMLButtonElement>('[data-lang-btn][aria-pressed="true"]')
-          ?.dataset.langBtn ?? 'en';
-      void renderDiagramsFor(active);
-    });
+        pre.appendChild(btn);
+      });
+
+      document
+        .querySelectorAll<HTMLHeadingElement>('.prose h2[id], .prose h3[id], .prose h4[id]')
+        .forEach((heading) => {
+          if (heading.querySelector('.heading-anchor')) return;
+          const anchor = document.createElement('a');
+          anchor.className = 'heading-anchor';
+          anchor.href = `#${heading.id}`;
+          anchor.textContent = '#';
+          anchor.setAttribute('aria-hidden', 'true');
+          anchor.tabIndex = -1;
+          heading.appendChild(anchor);
+        });
+
+      const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-link]');
+      if (copyBtn && copyBtn.dataset.enhanced !== 'true') {
+        copyBtn.dataset.enhanced = 'true';
+        copyBtn.addEventListener('click', async () => {
+          const label = copyBtn.querySelector<HTMLElement>('[data-copy-label]');
+          try {
+            await navigator.clipboard.writeText(window.location.href);
+          } catch {
+            if (label) label.textContent = 'Could not copy';
+            return;
+          }
+          if (label) label.textContent = 'Link copied ✓';
+          window.setTimeout(() => {
+            if (label) label.textContent = 'Copy link';
+          }, 1600);
+        });
+      }
+
+      void renderMermaidDiagrams();
+    };
+
+    const postWindow = window as Window & { __mnPostPageInit?: boolean };
+    if (!postWindow.__mnPostPageInit) {
+      postWindow.__mnPostPageInit = true;
+      document.addEventListener('astro:page-load', initPostPage);
+      document.addEventListener('theme-change', () => {
+        void renderMermaidDiagrams();
+      });
+    }
+    initPostPage();
   </script>
 </BaseLayout>
