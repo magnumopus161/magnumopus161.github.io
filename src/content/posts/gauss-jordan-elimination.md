@@ -197,8 +197,10 @@ $$
 **Step 5.** Cover the top row and return to Step 1 with the remaining submatrix below it. Repeat until either no uncovered rows remain or the remaining submatrix is all zeros; because each pass covers one row of a finite matrix, the loop terminates in finitely many steps, leaving the whole matrix in row echelon form. With the two remaining rows, the leftmost nonzero column is the third column: multiply row two by $-1/2$ to get a leading $1$, then subtract $5$ times the new row two from row three:
 
 $$
-\left[ \begin{array}{ccccc|c} 1 & 2 & -5 & 3 & 6 & 14 \\ 0 & 0 & 1 & 0 & -\frac72 & -6 \\ 0 & 0 & 5 & 0 & -17 & -29 \end{array} \right],\qquad
+\begin{gathered}
+\left[ \begin{array}{ccccc|c} 1 & 2 & -5 & 3 & 6 & 14 \\ 0 & 0 & 1 & 0 & -\frac72 & -6 \\ 0 & 0 & 5 & 0 & -17 & -29 \end{array} \right],\\[0.7em]
 \left[ \begin{array}{ccccc|c} 1 & 2 & -5 & 3 & 6 & 14 \\ 0 & 0 & 1 & 0 & -\frac72 & -6 \\ 0 & 0 & 0 & 0 & \frac12 & 1 \end{array} \right].
+\end{gathered}
 $$
 
 Cover row two next, leaving row three $[0\;0\;0\;0\;\frac12 \mid 1]$: multiply by $2$ to get a leading $1$:
@@ -212,9 +214,11 @@ The matrix is now in row echelon form.
 **Step 6.** If there are nonzero rows, start from the last nonzero row and go upward, adding a suitable multiple of each row to the rows above to create zeros *above* the leading $1$'s. (If the whole matrix is all zeros, it is already in reduced row echelon form.) Add $7/2$ times row three to row two, subtract $6$ times row three from row one, then add $5$ times the new row two to row one:
 
 $$
-\left[ \begin{array}{ccccc|c} 1 & 2 & -5 & 3 & 6 & 14 \\ 0 & 0 & 1 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 & 1 & 2 \end{array} \right],\qquad
-\left[ \begin{array}{ccccc|c} 1 & 2 & -5 & 3 & 0 & 2 \\ 0 & 0 & 1 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 & 1 & 2 \end{array} \right],\qquad
+\begin{gathered}
+\left[ \begin{array}{ccccc|c} 1 & 2 & -5 & 3 & 6 & 14 \\ 0 & 0 & 1 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 & 1 & 2 \end{array} \right],\\[0.7em]
+\left[ \begin{array}{ccccc|c} 1 & 2 & -5 & 3 & 0 & 2 \\ 0 & 0 & 1 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 & 1 & 2 \end{array} \right],\\[0.7em]
 \left[ \begin{array}{ccccc|c} 1 & 2 & 0 & 3 & 0 & 7 \\ 0 & 0 & 1 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 & 1 & 2 \end{array} \right].
+\end{gathered}
 $$
 
 The final matrix is in reduced row echelon form.
@@ -275,13 +279,20 @@ $$
 The all-zero row is the equation $0=0$, so it can be dropped. The remaining system is
 
 $$
-x_1+3x_2+4x_4+2x_5=0,\qquad x_3+2x_4=0,\qquad x_6=\frac13. \tag{1}
+\begin{aligned}
+x_1+3x_2+4x_4+2x_5 &= 0,\\
+x_3+2x_4 &= 0,\\
+x_6 &= \frac13.
+\end{aligned} \tag{1}
 $$
 
 The leading variables are $x_1,x_3,x_6$; the free variables are $x_2,x_4,x_5$. Solve for the leading variables in terms of the free ones, then set $x_2=r$, $x_4=s$, $x_5=t$:
 
 $$
-x_1=-3r-4s-2t,\quad x_2=r,\quad x_3=-2s,\quad x_4=s,\quad x_5=t,\quad x_6=\frac13.
+\begin{aligned}
+x_1 &= -3r-4s-2t, & x_2 &= r, & x_3 &= -2s,\\
+x_4 &= s, & x_5 &= t, & x_6 &= \frac13.
+\end{aligned}
 $$
 
 ## Homogeneous systems
@@ -320,7 +331,10 @@ $$
 The remaining system is $x_1+3x_2+4x_4+2x_5=0$, $x_3+2x_4=0$, $x_6=0$. Setting $x_2=r$, $x_4=s$, $x_5=t$:
 
 $$
-x_1=-3r-4s-2t,\quad x_2=r,\quad x_3=-2s,\quad x_4=s,\quad x_5=t,\quad x_6=0. \tag{3}
+\begin{aligned}
+x_1 &= -3r-4s-2t, & x_2 &= r, & x_3 &= -2s,\\
+x_4 &= s, & x_5 &= t, & x_6 &= 0.
+\end{aligned} \tag{3}
 $$
 
 Setting $r=s=t=0$ recovers the trivial solution.
@@ -332,7 +346,11 @@ All-zero rows also add no condition on solutions, since they correspond only to 
 Consider an $n$-unknown homogeneous system whose augmented matrix in reduced form has $r$ nonzero rows (with $r\le n$). Each nonzero row has a leading $1$, and each leading $1$ corresponds to a leading variable. So the system has $r$ leading variables and $n-r$ free variables:
 
 $$
-x_{k_1}+(\text{linear combination of free variables})=0,\quad x_{k_2}+(\text{linear combination of free variables})=0,\quad\ldots \tag{4}
+\begin{gathered}
+x_{k_1}+(\text{linear combination of free variables})=0,\\
+x_{k_2}+(\text{linear combination of free variables})=0,\\
+\vdots
+\end{gathered} \tag{4}
 $$
 
 **Theorem 1.** If a homogeneous system has $n$ unknowns and the reduced form of its augmented matrix has $r$ nonzero rows, then the system has $n-r$ free variables.
@@ -366,13 +384,21 @@ $$
 that is,
 
 $$
-x_1+3x_2-2x_3+2x_5=0,\qquad x_3+2x_4+3x_6=1,\qquad x_6=\frac13.
+\begin{aligned}
+x_1+3x_2-2x_3+2x_5 &= 0,\\
+x_3+2x_4+3x_6 &= 1,\\
+x_6 &= \frac13.
+\end{aligned}
 $$
 
 *Step 1.* Solve each equation for its leading variable:
 
 $$
-x_1=-3x_2+2x_3-2x_5,\qquad x_3=1-2x_4-3x_6,\qquad x_6=\frac13.
+\begin{aligned}
+x_1 &= -3x_2+2x_3-2x_5,\\
+x_3 &= 1-2x_4-3x_6,\\
+x_6 &= \frac13.
+\end{aligned}
 $$
 
 *Step 2.* Substitute upward from the last equation. Substitute $x_6=\frac13$ into the middle equation:
@@ -390,7 +416,10 @@ $$
 *Step 3.* Set the free variables $x_2=r$, $x_4=s$, $x_5=t$:
 
 $$
-x_1=-3r-4s-2t,\quad x_2=r,\quad x_3=-2s,\quad x_4=s,\quad x_5=t,\quad x_6=\frac13,
+\begin{aligned}
+x_1 &= -3r-4s-2t, & x_2 &= r, & x_3 &= -2s,\\
+x_4 &= s, & x_5 &= t, & x_6 &= \frac13,
+\end{aligned}
 $$
 
 exactly the answer of Example 5.

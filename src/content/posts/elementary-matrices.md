@@ -101,7 +101,10 @@ Since each $E_i^{-1}$ is an elementary matrix, (1) expresses $A$ as a product of
 From (1), $A=P^{-1}$ and $P$ is invertible, so $A$ and $P$ are inverses of each other ([Part 4](/posts/inverse-matrix/#the-inverse-matrix)). Taking the inverse of both sides of (1) gives
 
 $$
-A^{-1}=\left(P^{-1}\right)^{-1}=P=E_k\cdots E_2E_1=E_k\cdots E_2E_1I_n. \tag{2}
+\begin{aligned}
+A^{-1} &= \left(P^{-1}\right)^{-1}=P\\
+       &= E_k\cdots E_2E_1=E_k\cdots E_2E_1I_n.
+\end{aligned} \tag{2}
 $$
 
 Reading (2) from right to left starting at $I_n$, we see that $A^{-1}$ is obtained by performing on the identity matrix $I_n$ **exactly that sequence of operations, in exactly that order**.
@@ -195,7 +198,10 @@ $$
 Check by multiplying.
 
 $$
-AA^{-1}=\left[ \begin{array}{rrr} 1 & 2 & 3\\ 2 & 5 & 3\\ 1 & 0 & 8 \end{array} \right]\left[ \begin{array}{rrr} -40 & 16 & 9\\ 13 & -5 & -3\\ 5 & -2 & -1 \end{array} \right]=\left[ \begin{array}{rrr} 1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 1 \end{array} \right]=I_3.
+\begin{aligned}
+AA^{-1} &= \left[ \begin{array}{rrr} 1 & 2 & 3\\ 2 & 5 & 3\\ 1 & 0 & 8 \end{array} \right]\left[ \begin{array}{rrr} -40 & 16 & 9\\ 13 & -5 & -3\\ 5 & -2 & -1 \end{array} \right]\\[0.5em]
+&= \left[ \begin{array}{rrr} 1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 1 \end{array} \right]=I_3.
+\end{aligned}
 $$
 
 ## When it cannot be found
@@ -247,17 +253,19 @@ For a square system, Theorem 2 answers this question. The homogeneous system has
 Consider the two systems below. Both have three equations and three unknowns, and differ only in their coefficients.
 
 $$
+\begin{gathered}
 \begin{cases}
 x_1+2x_2+3x_3=0\\
 2x_1+5x_2+3x_3=0\\
 x_1+8x_3=0
-\end{cases}
-\qquad\text{and}\qquad
+\end{cases}\\[0.6em]
+\text{and}\\[0.6em]
 \begin{cases}
 x_1+2x_2+3x_3=0\\
 4x_1+5x_2+6x_3=0\\
 2x_1+3x_2+4x_3=0.
 \end{cases}
+\end{gathered}
 $$
 
 The coefficient matrix of the first system is the matrix in Example 1, and we already know it is invertible. So the first system has only the trivial solution.

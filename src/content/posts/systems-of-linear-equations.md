@@ -335,7 +335,11 @@ $$
 For any number $k$, $k\mathbf{u}=(ku_1,\ldots,ku_n)$, so
 
 $$
-L(k\mathbf{u})=a_1(ku_1)+\cdots+a_n(ku_n)=k(a_1u_1+\cdots+a_nu_n)=kL(\mathbf{u}).
+\begin{aligned}
+L(k\mathbf{u}) &= a_1(ku_1)+\cdots+a_n(ku_n) \\
+               &= k(a_1u_1+\cdots+a_nu_n) \\
+               &= kL(\mathbf{u}).
+\end{aligned}
 $$
 
 The argument is the same as in the two-variable case; the only difference is that there are more terms to expand and regroup.
@@ -343,7 +347,10 @@ The argument is the same as in the two-variable case; the only difference is tha
 With these two properties, the superposition principle still holds. If $L(\mathbf{u})=0$ and $L(\mathbf{v})=0$, then for any numbers $\alpha,\beta$,
 
 $$
-L(\alpha \mathbf{u}+\beta \mathbf{v})=L(\alpha \mathbf{u})+L(\beta \mathbf{v})=\alpha L(\mathbf{u})+\beta L(\mathbf{v})=0.
+\begin{aligned}
+L(\alpha \mathbf{u}+\beta \mathbf{v}) &= L(\alpha \mathbf{u})+L(\beta \mathbf{v}) \\
+        &= \alpha L(\mathbf{u})+\beta L(\mathbf{v}) = 0.
+\end{aligned}
 $$
 
 ### Definitions
@@ -367,11 +374,17 @@ a **linear equation** in the $n$ unknowns $x_1, x_2, \dots, x_n$. The numbers $a
 If the equation is used to represent a line or a plane, the coefficients $a_i$ must not simultaneously equal $0$.
 
 $$
-a_1x + a_2y = b \quad (a_1, a_2 \text{ not simultaneously } 0) \tag{2}
+\begin{gathered}
+a_1x + a_2y = b \\
+(a_1, a_2 \text{ not simultaneously } 0)
+\end{gathered} \tag{2}
 $$
 
 $$
-a_1x + a_2y + a_3z = b \quad (a_1, a_2, a_3 \text{ not simultaneously } 0). \tag{3}
+\begin{gathered}
+a_1x + a_2y + a_3z = b \\
+(a_1, a_2, a_3 \text{ not simultaneously } 0).
+\end{gathered} \tag{3}
 $$
 
 In the special case $b = 0$, equation (1) becomes

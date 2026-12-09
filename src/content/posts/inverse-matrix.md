@@ -185,9 +185,11 @@ $$
 The four equations just solved say that all four entries of $AX-I$ equal $0$, so the matrix $X$ in (3) satisfies $AX=I$. To meet Definition 1, we also check $XA=I$ directly:
 
 $$
-XA=\frac{1}{ad-bc}\left[ \begin{array}{rr} d & -b\\ -c & a \end{array} \right]\left[ \begin{array}{cc} a & b\\ c & d \end{array} \right]
-=\frac{1}{ad-bc}\left[ \begin{array}{cc} ad-bc & bd-bd\\ -ca+ca & ad-bc \end{array} \right]
-=\left[ \begin{array}{rr} 1 & 0\\ 0 & 1 \end{array} \right]=I.
+\begin{aligned}
+XA &= \frac{1}{ad-bc}\left[ \begin{array}{rr} d & -b\\ -c & a \end{array} \right]\left[ \begin{array}{cc} a & b\\ c & d \end{array} \right]\\[0.5em]
+&= \frac{1}{ad-bc}\left[ \begin{array}{cc} ad-bc & bd-bd\\ -ca+ca & ad-bc \end{array} \right]\\[0.5em]
+&= \left[ \begin{array}{rr} 1 & 0\\ 0 & 1 \end{array} \right]=I.
+\end{aligned}
 $$
 
 Both $AX=I$ and $XA=I$ hold, so by Definition 1, $X$ is indeed the inverse of $A$.
@@ -302,8 +304,10 @@ $$
 we have
 
 $$
-AB=\left[ \begin{array}{rr} 7 & 6\\ 9 & 8 \end{array} \right],\qquad
+\begin{gathered}
+AB=\left[ \begin{array}{rr} 7 & 6\\ 9 & 8 \end{array} \right],\\[0.6em]
 (AB)^{-1}=\frac12\left[ \begin{array}{rr} 8 & -6\\ -9 & 7 \end{array} \right]=\left[ \begin{array}{rr} 4 & -3\\ -\frac92 & \frac72 \end{array} \right].
+\end{gathered}
 $$
 
 On the other hand, $\det(A)=1$ and $\det(B)=2$, so
@@ -365,11 +369,19 @@ $$
 Associativity of matrix multiplication, $A(BC)=(AB)C$, uses the same idea across a double sum. Let $A$ be $m\times r$, $B$ be $r\times p$, and $C$ be $p\times n$. Comparing entry $(i,j)$ on both sides gives
 
 $$
-((AB)C)_{ij}=\sum_{\ell=1}^{p}(AB)_{i\ell}\,c_{\ell j}=\sum_{\ell=1}^{p}\left(\sum_{k=1}^{r}a_{ik}b_{k\ell}\right)c_{\ell j}=\sum_{\ell=1}^{p}\sum_{k=1}^{r}a_{ik}b_{k\ell}c_{\ell j},
+\begin{aligned}
+((AB)C)_{ij} &= \sum_{\ell=1}^{p}(AB)_{i\ell}\,c_{\ell j}\\
+             &= \sum_{\ell=1}^{p}\left(\sum_{k=1}^{r}a_{ik}b_{k\ell}\right)c_{\ell j}\\
+             &= \sum_{\ell=1}^{p}\sum_{k=1}^{r}a_{ik}b_{k\ell}c_{\ell j},
+\end{aligned}
 $$
 
 $$
-(A(BC))_{ij}=\sum_{k=1}^{r}a_{ik}\,(BC)_{kj}=\sum_{k=1}^{r}a_{ik}\left(\sum_{\ell=1}^{p}b_{k\ell}c_{\ell j}\right)=\sum_{k=1}^{r}\sum_{\ell=1}^{p}a_{ik}b_{k\ell}c_{\ell j}.
+\begin{aligned}
+(A(BC))_{ij} &= \sum_{k=1}^{r}a_{ik}\,(BC)_{kj}\\
+             &= \sum_{k=1}^{r}a_{ik}\left(\sum_{\ell=1}^{p}b_{k\ell}c_{\ell j}\right)\\
+             &= \sum_{k=1}^{r}\sum_{\ell=1}^{p}a_{ik}b_{k\ell}c_{\ell j}.
+\end{aligned}
 $$
 
 Both expressions add the exact same terms $a_{ik}b_{k\ell}c_{\ell j}$ over $1\le k\le r$ and $1\le \ell\le p$, differing only in summation order. Hence $(AB)C=A(BC)$, completing the proof needed in Theorem 1.
@@ -418,10 +430,12 @@ and it reduces to $A^2+2AB+B^2$ only when $AB=BA$.
 With the two matrices $A$ and $B$ from Example 3, we compute
 
 $$
+\begin{gathered}
 A^2=\left[ \begin{array}{rr} 3 & 8\\ 4 & 11 \end{array} \right],\qquad
-B^2=\left[ \begin{array}{rr} 13 & 10\\ 10 & 8 \end{array} \right],\qquad
+B^2=\left[ \begin{array}{rr} 13 & 10\\ 10 & 8 \end{array} \right],\\[0.6em]
 AB=\left[ \begin{array}{rr} 7 & 6\\ 9 & 8 \end{array} \right],\qquad
 BA=\left[ \begin{array}{rr} 5 & 12\\ 4 & 10 \end{array} \right].
+\end{gathered}
 $$
 
 Hence
@@ -438,7 +452,10 @@ These two matrices are not equal.
 For an $n\times n$ square matrix $A$, we define the non-negative powers for integers $k\ge 1$ in the familiar way:
 
 $$
-A^0=I_n,\qquad A^1=A,\qquad A^2=AA,\qquad A^k=\underbrace{AA\cdots A}_{k\text{ matrices}}.
+\begin{gathered}
+A^0=I_n,\qquad A^1=A,\qquad A^2=AA,\\[0.4em]
+A^k=\underbrace{AA\cdots A}_{k\text{ matrices}}.
+\end{gathered}
 $$
 
 And if $A$ is invertible, then for any integer $k\ge 1$ the negative powers are
@@ -482,10 +499,12 @@ $$
 we have
 
 $$
-A^2=\left[ \begin{array}{rr} 1 & 4\\ 0 & 9 \end{array} \right],\qquad
+\begin{aligned}
+A^2 &= \left[ \begin{array}{rr} 1 & 4\\ 0 & 9 \end{array} \right],\\[0.6em]
 A^2-2A-3I
-=\left[ \begin{array}{rr} 1 & 4\\ 0 & 9 \end{array} \right]-\left[ \begin{array}{rr} -2 & 4\\ 0 & 6 \end{array} \right]-\left[ \begin{array}{rr} 3 & 0\\ 0 & 3 \end{array} \right]
-=\left[ \begin{array}{rr} 0 & 0\\ 0 & 0 \end{array} \right].
+&= \left[ \begin{array}{rr} 1 & 4\\ 0 & 9 \end{array} \right]-\left[ \begin{array}{rr} -2 & 4\\ 0 & 6 \end{array} \right]-\left[ \begin{array}{rr} 3 & 0\\ 0 & 3 \end{array} \right]\\[0.5em]
+&= \left[ \begin{array}{rr} 0 & 0\\ 0 & 0 \end{array} \right].
+\end{aligned}
 $$
 
 So $p(A)$ equals the zero matrix! Notice the contrast with real numbers: the scalar polynomial $p(x)=x^2-2x-3=(x-3)(x+1)$ vanishes at only two numbers, $x=3$ and $x=-1$. For matrices, $p(A)=(A-3I)(A+I)=0$ can hold even when neither $A-3I$ nor $A+I$ is the zero matrix (a direct consequence of nonzero factors having a zero product, as we saw in the previous section). In fact, replacing the upper-right entry $2$ in $A$ with any real number $t$ still gives $p(A)=0$, so a degree-$2$ polynomial can have infinitely many matrix roots even though a scalar quadratic has at most two.

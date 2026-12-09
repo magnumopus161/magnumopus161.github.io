@@ -165,8 +165,10 @@ $$
 Take the first row of the coefficient table, multiply by the corresponding unknowns, then add them up, and we get $L_1(\mathbf{x})$. Do the same with the second row and we get $L_2(\mathbf{x})$. For row $i$, the computation is
 
 $$
-L_i(\mathbf{x})=a_{i1}x_1+a_{i2}x_2+\cdots+a_{in}x_n=
-\sum_{j=1}^{n}a_{ij}x_j. \tag{1}
+\begin{aligned}
+L_i(\mathbf{x}) &= a_{i1}x_1+a_{i2}x_2+\cdots+a_{in}x_n\\
+                &= \sum_{j=1}^{n}a_{ij}x_j.
+\end{aligned} \tag{1}
 $$
 
 Here the symbol $\sum_{j=1}^{n}$ (capital Greek sigma) is shorthand for adding the terms as the index $j$ runs from $1$ to $n$.
@@ -192,8 +194,10 @@ Calling the coefficient matrix $A$ and the vector of right-hand sides $\mathbf{b
 **Definition 4.** Let $A$ have size $m\times r$ and $B$ have size $r\times n$. The product $AB$ is the $m\times n$ matrix whose entry in row $i$, column $j$ is
 
 $$
-(AB)_{ij}=a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots+a_{ir}b_{rj}
-=\sum_{k=1}^{r}a_{ik}b_{kj}. \tag{2}
+\begin{aligned}
+(AB)_{ij} &= a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots+a_{ir}b_{rj}\\
+          &= \sum_{k=1}^{r}a_{ik}b_{kj}.
+\end{aligned} \tag{2}
 $$
 
 To compute one entry of the product, we pair row $i$ of $A$ with column $j$ of $B$. Multiply the corresponding pairs of entries, then add the products together.
@@ -214,14 +218,14 @@ Computing all eight entries gives
 
 $$
 \begin{aligned}
-(AB)_{11}&=(1)(4)+(2)(0)+(4)(2)=12, &
-(AB)_{12}&=(1)(1)+(2)(-1)+(4)(7)=27,\\
-(AB)_{13}&=(1)(4)+(2)(3)+(4)(5)=30, &
-(AB)_{14}&=(1)(3)+(2)(1)+(4)(2)=13,\\
-(AB)_{21}&=(2)(4)+(6)(0)+(0)(2)=8, &
-(AB)_{22}&=(2)(1)+(6)(-1)+(0)(7)=-4,\\
-(AB)_{23}&=26, &
-(AB)_{24}&=(2)(3)+(6)(1)+(0)(2)=12.
+(AB)_{11} &= (1)(4)+(2)(0)+(4)(2)=12,\\
+(AB)_{12} &= (1)(1)+(2)(-1)+(4)(7)=27,\\
+(AB)_{13} &= (1)(4)+(2)(3)+(4)(5)=30,\\
+(AB)_{14} &= (1)(3)+(2)(1)+(4)(2)=13,\\
+(AB)_{21} &= (2)(4)+(6)(0)+(0)(2)=8,\\
+(AB)_{22} &= (2)(1)+(6)(-1)+(0)(7)=-4,\\
+(AB)_{23} &= 26,\\
+(AB)_{24} &= (2)(3)+(6)(1)+(0)(2)=12.
 \end{aligned}
 $$
 
@@ -262,8 +266,10 @@ Formula (2) gives the computation of each entry of the product. We can also comp
 **Column-wise view.** Write $\mathbf{b}_j$ for column $j$ of $B$. Then
 
 $$
-AB=A[\,\mathbf{b}_1\ \mathbf{b}_2\ \cdots\ \mathbf{b}_n\,]
-=[\,A\mathbf{b}_1\ A\mathbf{b}_2\ \cdots\ A\mathbf{b}_n\,]. \tag{4}
+\begin{aligned}
+AB &= A[\,\mathbf{b}_1\ \mathbf{b}_2\ \cdots\ \mathbf{b}_n\,]\\
+   &= [\,A\mathbf{b}_1\ A\mathbf{b}_2\ \cdots\ A\mathbf{b}_n\,].
+\end{aligned} \tag{4}
 $$
 
 We prove this equality by comparing column by column. By (2), entry $i$ of column $j$ in $AB$ is
@@ -366,10 +372,10 @@ $$
 \begin{aligned}
 AB
 &= \left( \begin{array}{c} 1\\ 2 \end{array} \right)(2,0,4)
-+ \left( \begin{array}{c} 3\\ -1 \end{array} \right)(-3,5,1) \\
++ \left( \begin{array}{c} 3\\ -1 \end{array} \right)(-3,5,1) \\[0.5em]
 &= \left[ \begin{array}{rrr} 2 & 0 & 4\\ 4 & 0 & 8 \end{array} \right]
-+ \left[ \begin{array}{rrr} -9 & 15 & 3\\ 3 & -5 & -1 \end{array} \right]
-= \left[ \begin{array}{rrr} -7 & 15 & 7\\ 7 & -5 & 7 \end{array} \right].
++ \left[ \begin{array}{rrr} -9 & 15 & 3\\ 3 & -5 & -1 \end{array} \right] \\[0.5em]
+&= \left[ \begin{array}{rrr} -7 & 15 & 7\\ 7 & -5 & 7 \end{array} \right].
 \end{aligned}
 $$
 
