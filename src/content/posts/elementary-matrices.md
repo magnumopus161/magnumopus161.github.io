@@ -1,6 +1,6 @@
 ---
 title: "A Letter to My Sixteen-Year-Old Self: If Only Linear Algebra Had Been Taught This Way — Part 5: Elementary Matrices and Finding an Inverse"
-description: "Part 5 of a linear algebra series for high school: every elementary row operation is a left multiplication by an elementary matrix, sequences of operations become one product, four equivalent conditions for invertibility, and the augmented-matrix algorithm for finding inverses."
+description: "Every row operation is a matrix multiplication in disguise—giving four equivalent tests for invertibility and the [A | I] inverse algorithm."
 date: 2026-09-29
 category: "Linear Algebra"
 tags: ["Linear Algebra"]

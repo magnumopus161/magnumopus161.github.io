@@ -24,15 +24,15 @@
   --text: hsl(var(--hue-hsl), 26%, 13%);
   --text-muted: hsl(var(--hue-hsl), 10%, 39%);
   --text-strong: hsl(var(--hue-hsl), 100%, 29%);
-  --border: rgb(0 0 0 / 0.08);
-  --border-strong: rgb(0 0 0 / 0.14);
+  --border: rgb(0 0 0 / 0.11);
+  --border-strong: rgb(0 0 0 / 0.18);
   --glass: #ffffff;
   --glass-strong: #ffffff;
-  --glass-border: rgb(255 255 255 / 0.6);
-  --panel: rgb(255 255 255 / 0.8);
-  --shadow: 0 1px 3px rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --glass-border: var(--border);
+  --panel: var(--surface);
+  --shadow: none;
+  --shadow-sm: none;
+  --shadow-lg: none;
 
   /* Tints & translucent surfaces (HSL/RGBA fallbacks for Safari <= 16.1) */
   --border-soft: rgba(0, 0, 0, 0.05);
@@ -113,15 +113,15 @@ html.dark {
   --text: hsl(var(--hue-hsl), 21%, 91%);
   --text-muted: rgb(255 255 255 / 0.6);
   --text-strong: hsl(var(--hue-hsl), 100%, 74%);
-  --border: rgb(255 255 255 / 0.08);
-  --border-strong: rgb(255 255 255 / 0.16);
+  --border: rgb(255 255 255 / 0.12);
+  --border-strong: rgb(255 255 255 / 0.22);
   --glass: hsl(var(--hue-hsl), 22%, 11%);
   --glass-strong: hsl(var(--hue-hsl), 22%, 11%);
-  --glass-border: rgb(255 255 255 / 0.06);
-  --panel: rgb(23 23 23 / 0.8);
-  --shadow: 0 1px 3px rgb(0 0 0 / 0.4);
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4);
+  --glass-border: var(--border);
+  --panel: var(--surface);
+  --shadow: none;
+  --shadow-sm: none;
+  --shadow-lg: none;
 
   --primary: hsl(var(--hue-hsl), 98%, 64%);
   --accent: var(--primary);
@@ -236,9 +236,9 @@ html.dark {
     --accent-3-text: color-mix(in srgb, var(--accent-3) 85%, var(--text));
     --announcement-bg-1: color-mix(in srgb, var(--accent) 16%, var(--glass));
     --announcement-bg-2: color-mix(in srgb, var(--accent-2) 12%, var(--glass));
-    --announcement-border: color-mix(in srgb, var(--accent) 25%, var(--glass-border));
+    --announcement-border: color-mix(in srgb, var(--accent) 30%, var(--border));
     --primary-hover-surface: color-mix(in srgb, var(--primary) 22%, var(--surface));
     --filter-chip-hover: color-mix(in srgb, var(--primary) 18%, var(--surface));
-    --card-hover-border: color-mix(in srgb, var(--accent) 40%, var(--glass-border));
+    --card-hover-border: color-mix(in srgb, var(--accent) 45%, var(--border));
   }
 }

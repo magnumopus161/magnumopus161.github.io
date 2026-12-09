@@ -1,6 +1,6 @@
 ---
 title: "A Letter to My Sixteen-Year-Old Self: If Only Linear Algebra Had Been Taught This Way — Part 2: Gauss and Gauss–Jordan Elimination"
-description: "Part 2 of a linear algebra series for high school: Gauss and Gauss–Jordan elimination, row echelon form, reduced row echelon form, and how to read a system's solutions directly from the matrix."
+description: "Turning ad-hoc elimination into a fixed algorithm: echelon forms, pivots, free variables, homogeneous systems, and reading off solutions."
 date: 2026-09-19
 category: "Linear Algebra"
 tags: ["Linear Algebra"]
@@ -164,7 +164,7 @@ When a system has infinitely many solutions, we usually describe the entire solu
 
 ## The ordered elimination procedure
 
-We already know what form to bring the matrix to. But how do we eliminate without looking at the matrix and guessing the next step?
+We already know what form we want to reach. Now we need a fixed rule that tells us what to do at every step, instead of relying on guesswork or ad-hoc choices.
 
 We will proceed from left to right and from top to bottom.
 

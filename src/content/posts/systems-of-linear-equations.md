@@ -1,6 +1,6 @@
 ---
 title: "A Letter to My Sixteen-Year-Old Self: If Only Linear Algebra Had Been Taught This Way — Part 1: Systems of Linear Equations"
-description: "Part 1 of a linear algebra series for high school: what a system of linear equations is, the geometric picture of two equations in two unknowns, the three possible solution cases, and why we write systems in matrix form."
+description: "Why linear equations behave like lines and planes, why solutions come in 0, 1, or infinitely many, and how row operations preserve them."
 date: 2026-09-18
 category: "Linear Algebra"
 tags: ["Linear Algebra"]

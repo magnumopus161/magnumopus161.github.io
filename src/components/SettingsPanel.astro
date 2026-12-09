@@ -15,7 +15,7 @@ import { DEFAULT_HUE } from '../config/site';
     <div class="settings-group">
       <label class="settings-label" for="hue-range">Theme color</label>
       <div class="settings-hue">
-        <input id="hue-range" type="range" min="0" max="360" step="1" value={DEFAULT_HUE} />
+        <input id="hue-range" type="range" min="0" max="360" step="0.5" value={DEFAULT_HUE} />
         <output class="settings-hue__value" for="hue-range" data-hue-value>{DEFAULT_HUE}</output>
       </div>
     </div>
@@ -59,10 +59,25 @@ import { DEFAULT_HUE } from '../config/site';
     wide: boolean;
   }
 
+  const supportsOklch =
+    typeof CSS !== 'undefined' && CSS.supports('color', 'oklch(70% 0.14 240)');
+
+  const applyHue = (hue: number, syncFallbacks: boolean) => {
+    const root = document.documentElement;
+    root.style.setProperty('--hue', String(hue));
+    if (!supportsOklch || syncFallbacks) {
+      root.style.setProperty('--hue-hsl', String((((hue - 36) % 360) + 360) % 360));
+      root.style.setProperty('--hue-hsl-2', String((((hue + 24) % 360) + 360) % 360));
+      root.style.setProperty('--hue-hsl-3', String((((hue + 110) % 360) + 360) % 360));
+    }
+  };
+
   const readState = (): SettingsState => {
     const root = document.documentElement;
+    const rawHue = root.style.getPropertyValue('--hue').trim();
+    const parsedHue = rawHue === '' ? NaN : Number(rawHue);
     return {
-      hue: Number(root.style.getPropertyValue('--hue')) || DEFAULT_HUE,
+      hue: Number.isFinite(parsedHue) ? parsedHue : DEFAULT_HUE,
       wallpaper: root.dataset.wallpaper ?? 'banner',
       layout: root.dataset.layout ?? 'list',
       wide: root.classList.contains('wide'),
@@ -91,7 +106,7 @@ import { DEFAULT_HUE } from '../config/site';
     const hueInput = document.getElementById('hue-range') as HTMLInputElement | null;
     if (hueInput) hueInput.value = String(state.hue);
     const hueValue = document.querySelector<HTMLElement>('[data-hue-value]');
-    if (hueValue) hueValue.textContent = String(state.hue);
+    if (hueValue) hueValue.textContent = String(Math.round(state.hue));
     const wideToggle = document.getElementById('wide-toggle') as HTMLInputElement | null;
     if (wideToggle) wideToggle.checked = state.wide;
     syncButtons(state);
@@ -100,6 +115,42 @@ import { DEFAULT_HUE } from '../config/site';
   const controlsWindow = window as Window & { __mnSettingsInit?: boolean };
   if (!controlsWindow.__mnSettingsInit) {
     controlsWindow.__mnSettingsInit = true;
+    let pendingHue: number | null = null;
+    let hueRafId = 0;
+
+    const finishHueDrag = (committedHue?: number) => {
+      const hueInput = document.getElementById('hue-range') as HTMLInputElement | null;
+      const wasDragging =
+        document.documentElement.hasAttribute('data-hue-dragging') || pendingHue !== null;
+      if (!wasDragging && committedHue === undefined) return;
+      if (hueRafId) {
+        cancelAnimationFrame(hueRafId);
+        hueRafId = 0;
+      }
+      const raw =
+        committedHue ?? pendingHue ?? (hueInput ? Number(hueInput.value) : readState().hue);
+      pendingHue = null;
+      const finalHue = Number.isFinite(raw) ? raw : DEFAULT_HUE;
+      const rounded = Math.round(finalHue);
+      applyHue(finalHue, true);
+      const hueValue = document.querySelector<HTMLElement>('[data-hue-value]');
+      if (hueValue) hueValue.textContent = String(rounded);
+      delete document.documentElement.dataset.hueDragging;
+      persist({ ...readState(), hue: rounded });
+    };
+
+    document.addEventListener('pointerdown', (event) => {
+      const target = event.target as HTMLElement;
+      if (target.id === 'hue-range') {
+        document.documentElement.dataset.hueDragging = 'true';
+      }
+    });
+    window.addEventListener('pointerup', () => finishHueDrag());
+    window.addEventListener('pointercancel', () => finishHueDrag());
+    document.addEventListener('focusout', (event) => {
+      if ((event.target as HTMLElement).id === 'hue-range') finishHueDrag();
+    });
+
     document.addEventListener('click', (event) => {
       const target = event.target as HTMLElement;
       // Scope to the buttons: <html> itself carries data-wallpaper/data-layout,
@@ -124,17 +175,24 @@ import { DEFAULT_HUE } from '../config/site';
       const target = event.target as HTMLInputElement;
       if (target.id !== 'hue-range') return;
       const hue = Number(target.value);
-      const root = document.documentElement;
-      root.style.setProperty('--hue', String(hue));
-      root.style.setProperty('--hue-hsl', String((((hue - 36) % 360) + 360) % 360));
-      root.style.setProperty('--hue-hsl-2', String((((hue + 24) % 360) + 360) % 360));
-      root.style.setProperty('--hue-hsl-3', String((((hue + 110) % 360) + 360) % 360));
+      if (!Number.isFinite(hue)) return;
+      document.documentElement.dataset.hueDragging = 'true';
       const hueValue = document.querySelector<HTMLElement>('[data-hue-value]');
-      if (hueValue) hueValue.textContent = String(hue);
-      persist({ ...readState(), hue });
+      if (hueValue) hueValue.textContent = String(Math.round(hue));
+      pendingHue = hue;
+      if (!hueRafId) {
+        hueRafId = requestAnimationFrame(() => {
+          hueRafId = 0;
+          if (pendingHue !== null) applyHue(pendingHue, false);
+        });
+      }
     });
     document.addEventListener('change', (event) => {
       const target = event.target as HTMLInputElement;
+      if (target.id === 'hue-range') {
+        finishHueDrag(Number(target.value));
+        return;
+      }
       if (target.id !== 'wide-toggle') return;
       document.documentElement.classList.toggle('wide', target.checked);
       persist({ ...readState(), wide: target.checked });

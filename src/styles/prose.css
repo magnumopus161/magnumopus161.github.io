@@ -173,8 +173,7 @@
 
 .prose kbd {
   padding: 0.1em 0.45em;
-  border: 1px solid var(--border);
-  border-bottom-width: 2px;
+  border: 1px solid var(--border-strong);
   border-radius: 6px;
   background: var(--surface-2);
   font-family: var(--font-mono);

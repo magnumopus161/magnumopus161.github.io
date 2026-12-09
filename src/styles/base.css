@@ -112,8 +112,7 @@ a:hover {
   padding: 0.6rem 1rem;
   border-radius: var(--r-full);
   background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-strong);
   transform: translateY(-200%);
   transition: transform 0.2s ease;
 }
@@ -135,10 +134,9 @@ a:hover {
 }
 
 .card {
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--r-lg);
-  box-shadow: var(--shadow-sm);
 }
 
 /* Nội dung chính khi không có banner */
@@ -176,7 +174,7 @@ a:hover {
   height: 3px;
   margin-top: 0.45rem;
   border-radius: var(--r-full);
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  background: var(--accent);
 }
 
 .section-head a {

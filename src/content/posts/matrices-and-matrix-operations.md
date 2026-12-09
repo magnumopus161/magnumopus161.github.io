@@ -1,6 +1,6 @@
 ---
 title: "A Letter to My Sixteen-Year-Old Self: If Only Linear Algebra Had Been Taught This Way — Part 3: Matrices and Matrix Operations"
-description: "Part 3 of a linear algebra series for high school: what a matrix is, addition and scalar multiplication, row-by-column matrix multiplication, column combinations and outer products, transposition, and the trace."
+description: "Beyond coefficient tables: why matrix multiplication pairs rows with columns (and breaks commutativity), plus outer products, transposes, and trace."
 date: 2026-09-27
 category: "Linear Algebra"
 tags: ["Linear Algebra"]
