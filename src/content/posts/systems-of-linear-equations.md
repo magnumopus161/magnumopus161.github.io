@@ -54,7 +54,7 @@ $$
 a_1x+a_2y+a_3z=d
 $$
 
-represents a plane in $Oxyz$. So each equation of the grain-bundle problem is a plane, and a solution of the system is a common point of those three planes.
+represents a plane in $xyz$-space. So each equation of the grain-bundle problem is a plane, and a solution of the system is a common point of those three planes.
 
 With one fewer unknown, for $a,b$ not simultaneously zero, the equation
 
@@ -62,7 +62,7 @@ $$
 ax+by=c
 $$
 
-represents a line in $Oxy$. A plane is much harder to draw and to visualize than a line, so the following sections work with two unknowns first, then return to three unknowns in the "More unknowns" section.
+represents a line in the $xy$-plane. A plane is much harder to draw and to visualize than a line, so the following sections work with two unknowns first, then return to three unknowns in the "More unknowns" section.
 
 Let's introduce notation for the left-hand side. With two unknowns, define
 
@@ -86,7 +86,7 @@ $$
 
 These three pairs are all solutions of $2x+3y=5$, so the three corresponding points all lie on that line.
 
-![Line in the Oxy plane](/images/systems-of-linear-equations/line-in-xy-plane.svg)
+![Line in the xy-plane](/images/systems-of-linear-equations/line-in-xy-plane.svg)
 
 ### Can new solutions be made from old ones?
 
@@ -302,7 +302,7 @@ $$
 
 and (when $a_1,a_2,a_3$ are not simultaneously zero) the equation $L(x,y,z)=d$ is a plane in space, like the three equations of the grain-bundle problem. The figure below shows the first-octant triangular slice of the plane $x+y+z=3$, bounded by its three axis intercepts.
 
-![First-octant triangular slice of the plane x + y + z = 3 in Oxyz](/images/systems-of-linear-equations/plane-in-xyz-space.svg)
+![First-octant triangular slice of the plane x + y + z = 3 in xyz-space](/images/systems-of-linear-equations/plane-in-xyz-space.svg)
 
 For instance, with $L(x,y,z)=2x-y+3z$ we have
 
@@ -499,7 +499,7 @@ No. If the system had two different solutions, the two lines would have to pass 
 
 ## Three-unknown systems seen geometrically
 
-With three unknowns, each equation is a plane in $Oxyz$, and a solution of the system is a common point of those planes. The grain-bundle problem is exactly three such planes.
+With three unknowns, each equation is a plane in $xyz$-space, and a solution of the system is a common point of those planes. The grain-bundle problem is exactly three such planes.
 
 Three planes can be positioned relative to one another in more ways than two lines can:
 
@@ -724,7 +724,7 @@ a_{m1} & a_{m2} & \cdots & a_{mn} & b_m
 \end{array} \right]
 $$
 
-> **Historical note.** *The Nine Chapters on the Mathematical Art* is a Chinese mathematics book compiled about two thousand years ago. Chapter eight, titled *Fangcheng* ("Rectangular Arrays"), solves systems of linear equations; its Sino-Vietnamese reading, *phương trình*, became the modern Vietnamese word for "equation." Numbers were represented with counting rods, placed into square cells arranged in a rectangle on a counting board. Each equation occupied one column, the coefficients and right-hand side lying in a fixed order, and elimination was performed directly on that table of numbers. That is almost exactly the augmented matrix, only differing in that our rows are their columns. At that time there was as yet no concept of a [matrix](/posts/matrices-and-matrix-operations/#what-is-a-matrix) in the modern sense.
+> **Historical note.** *The Nine Chapters on the Mathematical Art* is a Chinese mathematics book compiled about two thousand years ago. Chapter eight, titled *Fangcheng* ("Rectangular Arrays"), solves systems of linear equations. Numbers were represented with counting rods, placed into square cells arranged in a rectangle on a counting board. Each equation occupied one column, the coefficients and right-hand side lying in a fixed order, and elimination was performed directly on that table of numbers. That is almost exactly the augmented matrix, only differing in that our rows are their columns. At that time there was as yet no concept of a [matrix](/posts/matrices-and-matrix-operations/#what-is-a-matrix) in the modern sense.
 
 Before going further, there is a question that middle school rarely answers. Why does the elimination method not change the solutions of the system? Students know how to use it, but are rarely asked why it neither loses solutions nor creates extraneous ones.
 
@@ -952,7 +952,7 @@ $$
 \left[ \begin{array}{ccc|c} 1 & 2 & 3 & 26 \\ 0 & -1 & -5 & -18 \\ 0 & -4 & -8 & -39 \end{array} \right]
 $$
 
-Negative numbers have just appeared. Someone working on a counting board met exactly this situation, and the "equations" chapter of *The Nine Chapters on the Mathematical Art* is where the earliest rule for adding and subtracting negative numbers known to us appears. According to Liu Hui's commentary (3rd century), red rods were used for positive numbers and black rods for negative numbers. Here, negative numbers appear precisely because elimination needs them.
+Negative numbers have just appeared. Someone working on a counting board met exactly this situation, and the *Fangcheng* ("Rectangular Arrays") chapter of *The Nine Chapters on the Mathematical Art* is where the earliest rule for adding and subtracting negative numbers known to us appears. According to Liu Hui's commentary (3rd century), red rods were used for positive numbers and black rods for negative numbers. Here, negative numbers appear precisely because elimination needs them.
 
 Eliminate $y$ from row three.
 

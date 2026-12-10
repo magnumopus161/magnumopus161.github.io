@@ -313,10 +313,10 @@ $$
 \sum_{k=1}^{r}a_{ik}b_{kj}.
 $$
 
-**Column and row expansion.** Write $A$ as $r$ column vectors $\mathbf{c}_1,\ldots,\mathbf{c}_r$, and $B$ as $r$ row vectors $\mathbf{d}_1,\ldots,\mathbf{d}_r$ (here $\mathbf{c}$ stands for column, and $\mathbf{d}$ follows it in the alphabet—from the Vietnamese *dòng*, meaning row). Then
+**Column and row expansion.** Write $A$ as $r$ column vectors $\mathbf{c}_1,\ldots,\mathbf{c}_r$, and $B$ as $r$ row vectors $\mathbf{r}_1,\ldots,\mathbf{r}_r$ (with $\mathbf{c}_k$ for column $k$ of $A$ and $\mathbf{r}_k$ for row $k$ of $B$). Then
 
 $$
-AB=\mathbf{c}_1\mathbf{d}_1+\mathbf{c}_2\mathbf{d}_2+\cdots+\mathbf{c}_r\mathbf{d}_r. \tag{5}
+AB=\mathbf{c}_1\mathbf{r}_1+\mathbf{c}_2\mathbf{r}_2+\cdots+\mathbf{c}_r\mathbf{r}_r. \tag{5}
 $$
 
 The right side of (5) multiplies a column vector by a row vector. Since an $m$-entry column vector is an $m\times 1$ matrix and an $n$-entry row vector is a $1\times n$ matrix, Definition 4 (with $r=1$) already tells us what this product must be: it is an $m\times n$ matrix whose entry in row $i$, column $j$ is the single product of entry $i$ in the column and entry $j$ in the row:
@@ -328,23 +328,23 @@ $$
 
 This product of a column vector and a row vector is called the **outer product**. Read by rows, the number $u$ times the whole row $(p,q,s)$ gives the first row, while the number $v$ times that same row gives the second row. It can also be read entry by entry: the entry in row $i$, column $j$ is the product of entry $i$ in the column with entry $j$ in the row—for instance, the entry in row two, column one is $vp$.
 
-Now apply this to $\mathbf{c}_k\mathbf{d}_k$. The matrix $A$ has size $m\times r$, so column $\mathbf{c}_k$ has $m$ components. The matrix $B$ has size $r\times n$, so row $\mathbf{d}_k$ has $n$ components. Multiplying an $m$-component column by an $n$-component row gives an $m\times n$ matrix, and its entry in row $i$, column $j$ is the product of component $i$ in $\mathbf{c}_k$ with component $j$ in $\mathbf{d}_k$:
+Now apply this to $\mathbf{c}_k\mathbf{r}_k$. The matrix $A$ has size $m\times r$, so column $\mathbf{c}_k$ has $m$ components. The matrix $B$ has size $r\times n$, so row $\mathbf{r}_k$ has $n$ components. Multiplying an $m$-component column by an $n$-component row gives an $m\times n$ matrix, and its entry in row $i$, column $j$ is the product of component $i$ in $\mathbf{c}_k$ with component $j$ in $\mathbf{r}_k$:
 
 $$
-(\mathbf{c}_k\mathbf{d}_k)_{ij}=(\mathbf{c}_k)_i\,(\mathbf{d}_k)_j.
+(\mathbf{c}_k\mathbf{r}_k)_{ij}=(\mathbf{c}_k)_i\,(\mathbf{r}_k)_j.
 $$
 
 The right side of (5) is the sum of $r$ such matrices. The entry in row $i$, column $j$ of a sum is the sum of the entries in the same positions of the summands, so
 
 $$
-\left(\sum_{k=1}^{r}\mathbf{c}_k\mathbf{d}_k\right)_{ij}
-=\sum_{k=1}^{r}(\mathbf{c}_k)_i\,(\mathbf{d}_k)_j.
+\left(\sum_{k=1}^{r}\mathbf{c}_k\mathbf{r}_k\right)_{ij}
+=\sum_{k=1}^{r}(\mathbf{c}_k)_i\,(\mathbf{r}_k)_j.
 $$
 
-Now replace the two factors by entries of $A$ and $B$. The vector $\mathbf{c}_k$ is column $k$ of $A$, and column $k$ consists of $a_{1k},a_{2k},\ldots,a_{mk}$, so its $i$-th component is $(\mathbf{c}_k)_i=a_{ik}$. The vector $\mathbf{d}_k$ is row $k$ of $B$, and row $k$ consists of $b_{k1},b_{k2},\ldots,b_{kn}$, so its $j$-th component is $(\mathbf{d}_k)_j=b_{kj}$. Substituting gives
+Now replace the two factors by entries of $A$ and $B$. The vector $\mathbf{c}_k$ is column $k$ of $A$, and column $k$ consists of $a_{1k},a_{2k},\ldots,a_{mk}$, so its $i$-th component is $(\mathbf{c}_k)_i=a_{ik}$. The vector $\mathbf{r}_k$ is row $k$ of $B$, and row $k$ consists of $b_{k1},b_{k2},\ldots,b_{kn}$, so its $j$-th component is $(\mathbf{r}_k)_j=b_{kj}$. Substituting gives
 
 $$
-(\mathbf{c}_k)_i\,(\mathbf{d}_k)_j=a_{ik}b_{kj}.
+(\mathbf{c}_k)_i\,(\mathbf{r}_k)_j=a_{ik}b_{kj}.
 $$
 
 So the entry in row $i$, column $j$ of the right side equals
@@ -356,7 +356,7 @@ $$
 which is $(AB)_{ij}$ by (2). The two matrices have the same size $m\times n$ and all corresponding entries equal, so
 
 $$
-AB=\mathbf{c}_1\mathbf{d}_1+\mathbf{c}_2\mathbf{d}_2+\cdots+\mathbf{c}_r\mathbf{d}_r.
+AB=\mathbf{c}_1\mathbf{r}_1+\mathbf{c}_2\mathbf{r}_2+\cdots+\mathbf{c}_r\mathbf{r}_r.
 $$
 
 With
