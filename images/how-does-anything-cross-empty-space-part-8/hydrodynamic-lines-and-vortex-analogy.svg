@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 355" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5">
+  <defs>
+    <marker id="h1-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="h1-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e11d48"/>
+    </marker>
+    <marker id="h1-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#059669"/>
+    </marker>
+    <marker id="h1-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#78350f"/>
+    </marker>
+  </defs>
+
+  <rect width="780" height="355" rx="12" fill="#ffffff"/>
+
+  <!-- LEFT PANEL: Maxwell 1855-56 incompressible fluid flow tube -->
+  <rect x="20" y="16" width="358" height="323" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="199" y="42" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.5">(a) Maxwell (1855-56): Fluid Flow Tube</text>
+  <text x="199" y="60" text-anchor="middle" fill="#475569" font-size="11">Incompressible fluid velocity v maps to B (or D)</text>
+
+  <!-- Narrowing flow tube (wide left, narrow right) -->
+  <path d="M 48,100 C 145,100 185,124 334,124 L 334,186 C 185,186 145,210 48,210 Z"
+        fill="#dbeafe" fill-opacity="0.55" stroke="#2563eb" stroke-width="2"/>
+  <!-- Streamlines inside tube -->
+  <path d="M 48,122 C 145,122 185,136 334,136" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <path d="M 48,155 L 334,155" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <path d="M 48,188 C 145,188 185,174 334,174" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5 3"/>
+
+  <!-- Cross-section ellipses -->
+  <ellipse cx="78" cy="155" rx="11" ry="55" fill="#93c5fd" fill-opacity="0.4" stroke="#1d4ed8" stroke-width="1.8"/>
+  <ellipse cx="298" cy="155" rx="8" ry="31" fill="#93c5fd" fill-opacity="0.55" stroke="#1d4ed8" stroke-width="1.8"/>
+
+  <!-- Velocity vectors (short on wide side, long on narrow side: exact v1*A1 = v2*A2) -->
+  <line x1="82" y1="142" x2="116" y2="142" stroke="#2563eb" stroke-width="2.4" marker-end="url(#h1-blue)"/>
+  <line x1="82" y1="168" x2="116" y2="168" stroke="#2563eb" stroke-width="2.4" marker-end="url(#h1-blue)"/>
+  <text x="128" y="131" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="bold">v<tspan dy="2" font-size="78%">1</tspan><tspan dy="-2">&#8203;</tspan> (weak)</text>
+
+  <line x1="256" y1="145" x2="318" y2="145" stroke="#2563eb" stroke-width="2.6" marker-end="url(#h1-blue)"/>
+  <line x1="256" y1="165" x2="318" y2="165" stroke="#2563eb" stroke-width="2.6" marker-end="url(#h1-blue)"/>
+  <text x="292" y="114" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="bold">v<tspan dy="2" font-size="78%">2</tspan><tspan dy="-2">&#8203;</tspan> (strong)</text>
+
+  <text x="78" y="226" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="bold">area A<tspan dy="2" font-size="78%">1</tspan><tspan dy="-2">&#8203;</tspan></text>
+  <text x="298" y="206" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="bold">area A<tspan dy="2" font-size="78%">2</tspan><tspan dy="-2">&#8203;</tspan></text>
+
+  <!-- Sources and sinks sub-box for D -->
+  <rect x="42" y="242" width="314" height="80" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="199" y="261" text-anchor="middle" fill="#0f172a" font-size="11.2" font-weight="bold">Flow conservation: |B| &#8733; 1/A  (div B = 0, no sources)</text>
+  <circle cx="96" cy="292" r="14" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="96" y="297" text-anchor="middle" fill="#be123c" font-weight="bold" font-size="13">+</text>
+  <line x1="112" y1="292" x2="142" y2="292" stroke="#e11d48" stroke-width="1.8" marker-end="url(#h1-rose)"/>
+  <line x1="80" y1="292" x2="54" y2="292" stroke="#e11d48" stroke-width="1.8" marker-end="url(#h1-rose)"/>
+  <text x="96" y="315" text-anchor="middle" fill="#be123c" font-size="9.6">source (q &gt; 0)</text>
+
+  <text x="199" y="295" text-anchor="middle" fill="#475569" font-size="10.2">For D = &#949;E:</text>
+  <text x="199" y="309" text-anchor="middle" fill="#475569" font-size="10">div D = 4&#960;&#961;</text>
+
+  <circle cx="302" cy="292" r="14" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="302" y="297" text-anchor="middle" fill="#1e3a8a" font-weight="bold" font-size="14">&#8722;</text>
+  <line x1="256" y1="292" x2="286" y2="292" stroke="#2563eb" stroke-width="1.8" marker-end="url(#h1-blue)"/>
+  <line x1="344" y1="292" x2="318" y2="292" stroke="#2563eb" stroke-width="1.8" marker-end="url(#h1-blue)"/>
+  <text x="302" y="315" text-anchor="middle" fill="#1e3a8a" font-size="9.6">sink (q &lt; 0)</text>
+
+  <!-- RIGHT PANEL: Helmholtz 1858 vortex filament analogy -->
+  <rect x="402" y="16" width="358" height="323" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="581" y="42" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.5">(b) Helmholtz (1858): Vortex Filament</text>
+  <text x="581" y="60" text-anchor="middle" fill="#475569" font-size="11">Closed vortex ring maps to electric current loop</text>
+
+  <!-- Spanning surface (magnetic shell / double layer) -->
+  <ellipse cx="581" cy="156" rx="88" ry="30" fill="#fef3c7" fill-opacity="0.72" stroke="#d97706" stroke-width="1" stroke-dasharray="4 3"/>
+  <!-- Little dipoles on spanning surface (N on top, S on bottom) -->
+  <g font-size="9" font-weight="bold" text-anchor="middle">
+    <text x="546" y="151" fill="#be123c">N</text><text x="546" y="167" fill="#1d4ed8">S</text>
+    <text x="581" y="151" fill="#be123c">N</text><text x="581" y="167" fill="#1d4ed8">S</text>
+    <text x="616" y="151" fill="#be123c">N</text><text x="616" y="167" fill="#1d4ed8">S</text>
+  </g>
+
+  <!-- Back half of current / vortex ring -->
+  <path d="M 493,156 A 88,30 0 0 1 669,156" fill="none" stroke="#b45309" stroke-width="5.5" opacity="0.65"/>
+
+  <!-- Circulating H / fluid velocity loops wrapping around the wire -->
+  <!-- Left wire cross-section loop -->
+  <ellipse cx="493" cy="156" rx="22" ry="42" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="4 2"/>
+  <line x1="471" y1="149" x2="471" y2="162" stroke="#059669" stroke-width="2.2" marker-end="url(#h1-green)"/>
+  <line x1="515" y1="162" x2="515" y2="149" stroke="#059669" stroke-width="2.2" marker-end="url(#h1-green)"/>
+  <ellipse cx="669" cy="156" rx="22" ry="42" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="4 2"/>
+  <line x1="691" y1="149" x2="691" y2="162" stroke="#059669" stroke-width="2.2" marker-end="url(#h1-green)"/>
+  <line x1="647" y1="162" x2="647" y2="149" stroke="#059669" stroke-width="2.2" marker-end="url(#h1-green)"/>
+
+  <!-- Front half of current / vortex ring -->
+  <path d="M 493,156 A 88,30 0 0 0 669,156" fill="none" stroke="#d97706" stroke-width="6.5"/>
+  <!-- Current direction arrow on front edge pointing RIGHT (CCW from top -> B points UP through center!) -->
+  <line x1="564" y1="186" x2="599" y2="186" stroke="#78350f" stroke-width="2.5" marker-end="url(#h1-amber)"/>
+  <text x="581" y="210" text-anchor="middle" fill="#92400e" font-size="11" font-weight="bold">current I (vortex filament)</text>
+
+  <!-- Central H / fluid velocity arrow UP through ring -->
+  <line x1="581" y1="140" x2="581" y2="88" stroke="#059669" stroke-width="2.6" marker-end="url(#h1-green)"/>
+  <text x="593" y="102" fill="#065f46" font-size="11" font-weight="bold">H (fluid v)</text>
+  <text x="454" y="114" text-anchor="middle" fill="#065f46" font-size="10">curl H = 4&#960;s</text>
+
+  <!-- Dictionary box comparing hydrodynamics & electromagnetism -->
+  <rect x="424" y="242" width="314" height="80" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="581" y="261" text-anchor="middle" fill="#0f172a" font-size="11.2" font-weight="bold">Linear-magnetism dictionary</text>
+  <g font-size="10.6" fill="#334155">
+    <text x="440" y="281"><tspan font-weight="bold" fill="#065f46">Fluid velocity v</tspan> &#8596; magnetic field <tspan font-weight="bold">H</tspan></text>
+    <text x="440" y="298"><tspan font-weight="bold" fill="#b45309">Vortex filament</tspan> &#8596; electric current <tspan font-weight="bold">s</tspan></text>
+    <text x="440" y="315"><tspan font-weight="bold" fill="#be123c">Doublet sheet</tspan> &#8596; Amp&#232;re magnetic shell</text>
+  </g>
+</svg>

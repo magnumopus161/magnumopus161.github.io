@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 355" font-family="'Segoe UI', Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="dp-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="dp-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e11d48"/>
+    </marker>
+    <marker id="dp-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="760" height="355" rx="12" fill="#ffffff"/>
+
+  <!-- Panel (a): Hoek's 1868 water-tube interferometer -->
+  <rect x="20" y="16" width="335" height="323" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="187.5" y="42" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="14">(a) Hoek's Water Tube (1868)</text>
+
+  <!-- Beam splitter & mirror schematic -->
+  <rect x="115" y="98" width="136" height="44" rx="10" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+  <ellipse cx="115" cy="120" rx="7" ry="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <ellipse cx="251" cy="120" rx="7" ry="22" fill="#7dd3fc" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="183" y="88" text-anchor="middle" fill="#0c4a6e" font-weight="bold" font-size="11.2">water (n, length l)</text>
+  <text x="115" y="88" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="12">A</text>
+  <text x="251" y="88" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="12">B</text>
+
+  <!-- Mirror C on right -->
+  <line x1="306" y1="90" x2="306" y2="218" stroke="#334155" stroke-width="4.5"/>
+  <text x="316" y="156" fill="#0f172a" font-weight="bold" font-size="12">C</text>
+  <text x="316" y="170" fill="#475569" font-size="9.5">mirror</text>
+
+  <!-- Beam 1 (blue): A -> B (water) -> C -> air return -->
+  <line x1="78" y1="112" x2="300" y2="112" stroke="#2563eb" stroke-width="2" marker-end="url(#dp-b)"/>
+  <line x1="303" y1="118" x2="303" y2="188" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="303" y1="188" x2="84" y2="188" stroke="#2563eb" stroke-width="2" marker-end="url(#dp-b)"/>
+  <text x="183" y="162" text-anchor="middle" fill="#1d4ed8" font-size="10.2" font-weight="bold">Path 1: water &#8594;, air &#8592;</text>
+
+  <!-- Beam 2 (rose): air -> C -> B -> A (water) -->
+  <line x1="78" y1="198" x2="299" y2="198" stroke="#e11d48" stroke-width="2" marker-end="url(#dp-r)"/>
+  <line x1="297" y1="198" x2="297" y2="128" stroke="#e11d48" stroke-width="1.8"/>
+  <line x1="297" y1="128" x2="108" y2="128" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#dp-r)"/>
+  <text x="183" y="214" text-anchor="middle" fill="#be123c" font-size="10.2" font-weight="bold">Path 2: air &#8594;, water &#8592;</text>
+
+  <!-- Earth motion arrow w -->
+  <line x1="120" y1="242" x2="246" y2="242" stroke="#059669" stroke-width="2.6" marker-end="url(#dp-g)"/>
+  <text x="183" y="258" text-anchor="middle" fill="#065f46" font-weight="bold" font-size="11.2">Earth motion w (A &#8594; C)</text>
+
+  <!-- Result card -->
+  <rect x="34" y="268" width="307" height="58" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="187.5" y="287" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="11.2">Null shift: t<tspan dy="2" font-size="78%">1</tspan><tspan dy="-2">&#8203;</tspan> = t<tspan dy="2" font-size="78%">2</tspan><tspan dy="-2">&#8203;</tspan> to O(w/c) &#8658; unique drag &#966;:</text>
+  <text x="187.5" y="308" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-size="12.5">&#966; = (n&#178; - 1) w / n&#178; = (1 - 1/n&#178;) w</text>
+
+  <!-- Panel (b): Fresnel's 1818 Moving Prism -->
+  <rect x="373" y="16" width="367" height="323" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="556.5" y="42" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="14">(b) Fresnel's Moving Prism (1818)</text>
+
+  <!-- Incident starlight arrow -->
+  <line x1="388" y1="170" x2="429" y2="170" stroke="#2563eb" stroke-width="2.2" marker-end="url(#dp-b)"/>
+  <text x="408" y="159" text-anchor="middle" fill="#1d4ed8" font-size="9.5" font-weight="bold">starlight</text>
+
+  <!-- Prism at t=0: A0 C0 B0 -->
+  <polygon points="435.0,250.0 435.0,92.0 577.3,92.0" fill="#dbeafe" fill-opacity="0.38" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <!-- Prism at t=tau: A1 C1 B1 -->
+  <polygon points="459.0,250.0 459.0,92.0 601.3,92.0" fill="#bfdbfe" fill-opacity="0.45" stroke="#1d4ed8" stroke-width="2"/>
+
+  <!-- Huygens circular arc centered at A0, radius tau*c -->
+  <path d="M 583.6,84.0 A 222.8,222.8 0 0,1 640.2,163.1" fill="none" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="5,3"/>
+
+  <!-- Ray A0 -> D (radius tau*c) -->
+  <line x1="435.0" y1="250.0" x2="628.3" y2="139.1" stroke="#e11d48" stroke-width="2.1"/>
+  <!-- Segment A1 -> D -->
+  <line x1="459.0" y1="250.0" x2="628.3" y2="139.1" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <!-- Emergent wavefront B1 -> D -->
+  <line x1="601.3" y1="92.0" x2="628.3" y2="139.1" stroke="#059669" stroke-width="2.5"/>
+  <!-- Right angle at D -->
+  <polyline points="619.6,144.1 614.6,135.4 623.3,130.5" fill="none" stroke="#0f172a" stroke-width="1.3"/>
+
+  <!-- Angle arc i + delta1 at B1 -->
+  <path d="M 578.5,117.3 A 34,34 0 0,0 618.2,121.5" fill="none" stroke="#0f172a" stroke-width="1.3"/>
+  <text x="573.3" y="141.0" fill="#0f172a" font-size="10.2" font-weight="bold">i+&#948;&#8321;</text>
+
+  <!-- Motion shift arrow at bottom A0 -> A1 -->
+  <line x1="435.0" y1="268.0" x2="457.0" y2="268.0" stroke="#e11d48" stroke-width="2" marker-end="url(#dp-r)"/>
+  <text x="447.0" y="282.0" text-anchor="middle" fill="#be123c" font-size="9.8" font-weight="bold">&#964;w</text>
+
+  <!-- Vertex labels -->
+  <text x="431.0" y="85.0" text-anchor="end" fill="#475569" font-size="11" font-weight="bold">C&#8320;</text>
+  <text x="463.0" y="85.0" fill="#1d4ed8" font-size="11" font-weight="bold">C&#8321;</text>
+  <text x="573.3" y="85.0" text-anchor="end" fill="#475569" font-size="11" font-weight="bold">B&#8320;</text>
+  <text x="606.3" y="85.0" fill="#1d4ed8" font-size="11" font-weight="bold">B&#8321;</text>
+  <text x="429.0" y="262.0" text-anchor="end" fill="#475569" font-size="11" font-weight="bold">A&#8320;</text>
+  <text x="464.0" y="264.0" fill="#1d4ed8" font-size="11" font-weight="bold">A&#8321;</text>
+  <text x="636.3" y="144.1" fill="#065f46" font-size="11.5" font-weight="bold">D</text>
+
+  <!-- Equation labels -->
+  <rect x="543.6" y="207.6" width="60" height="16" rx="3" fill="#f8fafc" fill-opacity="0.92"/>
+  <text x="573.6" y="219.6" text-anchor="middle" fill="#be123c" font-size="10" font-weight="bold">A&#8320;D = &#964;c</text>
+  <text x="628.8" y="115.6" fill="#065f46" font-size="9.8" font-weight="bold">wavefront</text>
+  <text x="628.8" y="127.6" fill="#065f46" font-size="9.5">B&#8321;D</text>
+
+  <rect x="389" y="294" width="335" height="33" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="556.5" y="308" text-anchor="middle" fill="#0f172a" font-size="10.2">Prism shift: (&#948; - &#948;&#8321;) = (w/c) sin &#948;</text>
+  <text x="556.5" y="321" text-anchor="middle" fill="#065f46" font-size="10" font-weight="bold">+ telescope aberration (+w/c sin &#948;) = ZERO net change!</text>
+</svg>

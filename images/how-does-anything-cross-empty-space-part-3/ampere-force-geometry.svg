@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 352" font-family="'Segoe UI', Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a4r" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.2,5 L0,9 z" fill="#e11d48"/></marker>
+    <marker id="a4b" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.2,5 L0,9 z" fill="#2563eb"/></marker>
+    <marker id="a4g" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.2,5 L0,9 z" fill="#059669"/></marker>
+    <marker id="a4p" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.2,5 L0,9 z" fill="#7c3aed"/></marker>
+    <marker id="a4s" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.2,5 L0,9 z" fill="#334155"/></marker>
+  </defs>
+  <rect width="780" height="352" rx="12" fill="#ffffff"/>
+
+  <!-- Panel (a): Parallel wires (18 September 1820) -->
+  <rect x="18" y="16" width="332" height="320" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="184" y="42" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.8">(a) Parallel Wires (Sept. 18, 1820)</text>
+
+  <!-- Sub-box 1: Same direction -> attract -->
+  <rect x="34" y="62" width="142" height="206" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="105" y="81" text-anchor="middle" fill="#065f46" font-weight="bold" font-size="10.8">Same direction</text>
+  <!-- Wires -->
+  <line x1="68" y1="226" x2="68" y2="104" stroke="#2563eb" stroke-width="3.2" marker-end="url(#a4b)"/>
+  <line x1="142" y1="226" x2="142" y2="104" stroke="#2563eb" stroke-width="3.2" marker-end="url(#a4b)"/>
+  <text x="58" y="114" text-anchor="end" fill="#1d4ed8" font-size="10" font-weight="bold">i</text>
+  <text x="152" y="114" fill="#1d4ed8" font-size="10" font-weight="bold">i'</text>
+  <!-- Attractive force arrows (exact equal length = 26px) -->
+  <line x1="70" y1="168" x2="96" y2="168" stroke="#059669" stroke-width="2.8" marker-end="url(#a4g)"/>
+  <line x1="140" y1="168" x2="114" y2="168" stroke="#059669" stroke-width="2.8" marker-end="url(#a4g)"/>
+  <text x="105" y="156" text-anchor="middle" fill="#065f46" font-size="9.8" font-weight="bold">F</text>
+  <text x="105" y="250" text-anchor="middle" fill="#065f46" font-weight="bold" font-size="11.2">ATTRACT</text>
+
+  <!-- Sub-box 2: Opposite direction -> repel -->
+  <rect x="192" y="62" width="142" height="206" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="263" y="81" text-anchor="middle" fill="#9f1239" font-weight="bold" font-size="10.8">Opposite direction</text>
+  <line x1="226" y1="226" x2="226" y2="104" stroke="#2563eb" stroke-width="3.2" marker-end="url(#a4b)"/>
+  <line x1="300" y1="104" x2="300" y2="226" stroke="#2563eb" stroke-width="3.2" marker-end="url(#a4b)"/>
+  <text x="216" y="114" text-anchor="end" fill="#1d4ed8" font-size="10" font-weight="bold">i</text>
+  <text x="310" y="220" fill="#1d4ed8" font-size="10" font-weight="bold">i'</text>
+  <!-- Repulsive force arrows (26px outward) -->
+  <line x1="224" y1="168" x2="198" y2="168" stroke="#e11d48" stroke-width="2.8" marker-end="url(#a4r)"/>
+  <line x1="302" y1="168" x2="328" y2="168" stroke="#e11d48" stroke-width="2.8" marker-end="url(#a4r)"/>
+  <text x="263" y="156" text-anchor="middle" fill="#be123c" font-size="9.8" font-weight="bold">F</text>
+  <text x="263" y="250" text-anchor="middle" fill="#be123c" font-weight="bold" font-size="11.2">REPEL</text>
+
+  <text x="184" y="294" text-anchor="middle" fill="#334155" font-size="10.3">Force per unit length: F/L = 2ii'/d (cgs-emu)</text>
+  <text x="184" y="311" text-anchor="middle" fill="#64748b" font-size="9.6">SI units: F/L = &#956;<tspan dy="3" font-size="76%">0</tspan><tspan dy="-3">&#8203;</tspan>II' / (2&#960;d). Exact same for all variants!</text>
+
+  <!-- Panel (b): Non-uniqueness for unclosed elements -->
+  <rect x="368" y="16" width="394" height="320" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="565" y="42" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.8">(b) Element Force Ambiguity: Amp&#232;re vs Grassmann</text>
+  <text x="565" y="60" text-anchor="middle" fill="#475569" font-size="10.3">Closed-loop integrals match, yet single-element forces point differently!</text>
+
+  <!-- Case 1: Ampère's central force (ds perpendicular to r, ds' parallel to r -> T-junction test!) -->
+  <!-- Wait: check force for ds = (0, 1, 0), r = (1, 0, 0), ds' = (1, 0, 0)! -->
+  <!-- Ampere: ds.ds' = 0, ds.r = 0 => F_Amp = 0! Let's tilt ds by 45 deg so BOTH are nonzero and visibly distinct! -->
+  <!-- Let r = (1, 0, 0) from ds to ds'. Let ds = (0, 1, 0) (UP in page), ds' = (cos35, sin35, 0) = (0.819, 0.574, 0) -->
+  <!-- Check Ampere: ds.r = 0, ds.ds' = +0.574 => F_Amp = -ii' r (2/r^3)(0.574) = (-1.148, 0, 0) -> strictly LEFT along -r! -->
+  <!-- Check Grassmann: B from ds = (0,1,0) x (1,0,0) = (0,0,-1) (into page). -->
+  <!--   F_G = ds' x B = (0.819, 0.574, 0) x (0, 0, -1) = (-0.574, +0.819, 0)! -->
+  <!--   Notice F_G . ds' = 0 (strictly PERPENDICULAR to ds'!) and points UP-LEFT! -->
+  <!--   Verify BAC-CAB: (ds'.r)ds - (ds.ds')r = (0.819)(0,1,0) - (0.574)(1,0,0) = (-0.574, +0.819, 0)! EXACT! -->
+  <rect x="384" y="76" width="362" height="148" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+
+  <!-- Line joining ds to ds' (r along +x) -->
+  <line x1="454" y1="162" x2="624" y2="162" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#a4s)"/>
+  <text x="539" y="179" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">r (from ds to ds')</text>
+
+  <!-- Element ds pointing straight UP -->
+  <line x1="454" y1="184" x2="454" y2="136" stroke="#2563eb" stroke-width="3.2" marker-end="url(#a4b)"/>
+  <text x="444" y="148" text-anchor="end" fill="#1d4ed8" font-size="11.2" font-weight="bold">ds</text>
+
+  <!-- Element ds' tilted at 35 deg UP-RIGHT: (cos35, -sin35) in SVG -->
+  <line x1="604" y1="176" x2="650" y2="144" stroke="#2563eb" stroke-width="3.2" marker-end="url(#a4b)"/>
+  <circle cx="624" cy="162" r="3" fill="#0f172a"/>
+  <text x="656" y="144" fill="#1d4ed8" font-size="11.2" font-weight="bold">ds'</text>
+
+  <!-- Ampère force vector on ds': strictly along -r: (-1.148, 0) scaled by 52 => (-59.7, 0) -->
+  <line x1="624" y1="162" x2="564.3" y2="162" stroke="#e11d48" stroke-width="3.2" marker-end="url(#a4r)"/>
+  <text x="560" y="146" text-anchor="end" fill="#be123c" font-size="10.2" font-weight="bold">F<tspan dy="3" font-size="76%">Amp&#232;re</tspan><tspan dy="-3">&#8203;</tspan></text>
+  <text x="556" y="198" text-anchor="middle" fill="#be123c" font-size="9.1">(along r; obeys Newton III)</text>
+
+  <!-- Grassmann force vector on ds': (-0.574, -0.819) in SVG scaled by 52 => (-29.8, -42.6) -->
+  <line x1="624" y1="162" x2="594.2" y2="119.4" stroke="#059669" stroke-width="3.2" marker-end="url(#a4g)"/>
+  <text x="602" y="108" fill="#065f46" font-size="10.2" font-weight="bold">F<tspan dy="3" font-size="76%">Grassmann</tspan><tspan dy="-3">&#8203;</tspan> &#8869; ds'</text>
+
+  <!-- Right-angle tick between ds' (0.819, -0.574) and F_G (-0.574, -0.819) -->
+  <polyline points="632.2,156.3 626.5,148.1 618.3,153.8" fill="none" stroke="#059669" stroke-width="1.3"/>
+
+  <!-- Difference arrow note -->
+  <line x1="564.3" y1="160" x2="592" y2="122" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <text x="415" y="100" fill="#6d28d9" font-size="9.3" font-weight="bold">B at ds' points</text>
+  <text x="415" y="112" fill="#6d28d9" font-size="9.3">into page &#8855;</text>
+
+  <!-- Comparison formulas -->
+  <rect x="384" y="236" width="362" height="86" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="396" y="256" fill="#be123c" font-size="10.2" font-weight="bold">Amp&#232;re (1826):</text>
+  <text x="488" y="256" fill="#0f172a" font-size="10.2">F = -ii'r {2(ds&#183;ds')/r<tspan dy="-4" font-size="74%">3</tspan><tspan dy="4">&#8203;</tspan> - 3(ds&#183;r)(ds'&#183;r)/r<tspan dy="-4" font-size="74%">5</tspan><tspan dy="4">&#8203;</tspan>}</text>
+  <text x="396" y="276" fill="#065f46" font-size="10.2" font-weight="bold">Grassmann (1845):</text>
+  <text x="506" y="276" fill="#0f172a" font-size="10.2">F = (ii'/r<tspan dy="-4" font-size="74%">3</tspan><tspan dy="4">&#8203;</tspan>) ds' &#215; (ds &#215; r)</text>
+  <line x1="396" y1="288" x2="734" y2="288" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="565" y="305" text-anchor="middle" fill="#475569" font-size="9.5">Wait: Amp&#232;re also predicts collinear wires repel; for any closed circuit s,</text>
+  <text x="565" y="317" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="bold">both integrate to F' = i'(ds' &#215; B) identically.</text>
+</svg>

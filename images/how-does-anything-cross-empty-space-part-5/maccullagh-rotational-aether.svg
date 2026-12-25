@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" font-family="'Segoe UI', Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="mr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="mr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#d97706"/>
+    </marker>
+    <marker id="mr-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#059669"/>
+    </marker>
+    <marker id="mr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e11d48"/>
+    </marker>
+  </defs>
+
+  <rect width="820" height="350" rx="12" fill="#ffffff"/>
+  <text x="410" y="29" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="15.5">MacCullagh&#39;s Rotationally Elastic Aether (1839) and Kelvin&#39;s Gyrostatic Model (1889)</text>
+
+  <!-- PANEL 1: ORDINARY ELASTIC SOLID -->
+  <rect x="18" y="46" width="248" height="286" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="142" y="70" text-anchor="middle" fill="#334155" font-weight="bold" font-size="13.2">(a) Ordinary Elastic Solid</text>
+  <text x="142" y="88" text-anchor="middle" fill="#64748b" font-size="11">Resists compression &amp; shear</text>
+
+  <!-- Sheared square (responds!) -->
+  <rect x="44" y="114" width="66" height="66" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <polygon points="58,114 124,114 110,180 44,180" fill="#dbeafe" fill-opacity="0.7" stroke="#2563eb" stroke-width="2"/>
+  <line x1="48" y1="106" x2="72" y2="106" stroke="#2563eb" stroke-width="2" marker-end="url(#mr-blue)"/>
+  <text x="84" y="200" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="bold">shear: restoring</text>
+  <text x="84" y="213" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="bold">force (energy &gt; 0)</text>
+
+  <!-- Rigidly rotated square (no restoring torque!) -->
+  <rect x="158" y="118" width="62" height="62" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <g transform="translate(189 149) rotate(24)">
+    <rect x="-31" y="-31" width="62" height="62" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  </g>
+  <path d="M 192,107 A 38,38 0 0,1 217,118" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#mr-amber)"/>
+  <text x="192" y="200" text-anchor="middle" fill="#64748b" font-size="10.5" font-weight="bold">pure rotation:</text>
+  <text x="192" y="213" text-anchor="middle" fill="#64748b" font-size="10.5">zero torque</text>
+
+  <rect x="34" y="232" width="216" height="84" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="142" y="253" text-anchor="middle" fill="#0f172a" font-size="11.2" font-weight="bold">Green (1837): &#966;(e<tspan dy="2" font-size="76%">ij</tspan><tspan dy="-2">&#8203;</tspan>)</text>
+  <text x="142" y="273" text-anchor="middle" fill="#475569" font-size="10.5">Always allows longitudinal</text>
+  <text x="142" y="289" text-anchor="middle" fill="#475569" font-size="10.5">waves; fails Fresnel&#39;s</text>
+  <text x="142" y="305" text-anchor="middle" fill="#be123c" font-size="10.5" font-weight="bold">tangent law at Brewster&#39;s angle</text>
+
+  <!-- PANEL 2: MACCULLAGH ROTATIONAL AETHER -->
+  <rect x="286" y="46" width="248" height="286" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="410" y="70" text-anchor="middle" fill="#065f46" font-weight="bold" font-size="13.2">(b) MacCullagh&#39;s Aether</text>
+  <text x="410" y="88" text-anchor="middle" fill="#059669" font-size="11">Resists ONLY local rotation</text>
+
+  <!-- Unstressed reference + rotated cube responding with torque -->
+  <rect x="371" y="114" width="78" height="78" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <g transform="translate(410 153) rotate(24)">
+    <rect x="-36" y="-36" width="72" height="72" fill="#d1fae5" fill-opacity="0.72" stroke="#059669" stroke-width="2.2"/>
+    <line x1="0" y1="0" x2="0" y2="-28" stroke="#065f46" stroke-width="2"/>
+    <circle cx="0" cy="0" r="4" fill="#065f46"/>
+  </g>
+  <!-- Applied rotation arc -->
+  <path d="M 412,102 A 52,52 0 0,1 446,118" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#mr-amber)"/>
+  <text x="454" y="110" fill="#b45309" font-size="10" font-weight="bold">curl e</text>
+  <!-- Restoring torque arc -->
+  <path d="M 380,198 A 48,48 0 0,1 356,162" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#mr-em)"/>
+  <text x="333" y="182" text-anchor="middle" fill="#065f46" font-size="10" font-weight="bold">torque</text>
+  <text x="333" y="194" text-anchor="middle" fill="#065f46" font-size="10" font-weight="bold">&#8733; &#956; curl e</text>
+
+  <text x="410" y="216" text-anchor="middle" fill="#065f46" font-size="10.8" font-weight="bold">&#966; = &#189; &#956; |curl e|&#178;</text>
+
+  <rect x="302" y="232" width="216" height="84" rx="7" fill="#ffffff" stroke="#059669" stroke-width="1.2"/>
+  <text x="410" y="253" text-anchor="middle" fill="#0f172a" font-size="11.2" font-weight="bold">&#961; &#8706;&#178;e/&#8706;t&#178; = &#8722;&#956; curl curl e</text>
+  <text x="410" y="272" text-anchor="middle" fill="#475569" font-size="10.5">No longitudinal wave if div e = 0.</text>
+  <text x="410" y="288" text-anchor="middle" fill="#065f46" font-size="10.5" font-weight="bold">Exact match to Fresnel &amp; Maxwell:</text>
+  <text x="410" y="304" text-anchor="middle" fill="#334155" font-size="10.3">e&#775; &#8596; H,   &#956; curl e &#8596; E,   &#961; &#8596; &#956;<tspan dy="2" font-size="76%">mag</tspan><tspan dy="-2">&#8203;</tspan></text>
+
+  <!-- PANEL 3: KELVIN'S GYROSTATIC TETRAHEDRON -->
+  <rect x="554" y="46" width="248" height="286" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="678" y="70" text-anchor="middle" fill="#b45309" font-weight="bold" font-size="13.2">(c) Kelvin&#39;s Gyrostatic Model</text>
+  <text x="678" y="88" text-anchor="middle" fill="#64748b" font-size="11">Tetrahedral bars + flywheels (1889)</text>
+
+  <!-- Tetrahedron vertices: top(678,108), left(604,198), right(752,198), back(696,174), center(678,166) -->
+  <!-- Back dashed edges -->
+  <line x1="604" y1="198" x2="696" y2="174" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="752" y1="198" x2="696" y2="174" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="678" y1="108" x2="696" y2="174" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <!-- Outer frame subtle -->
+  <polygon points="678,108 604,198 752,198" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+  <!-- Rigid bars from center (678,166) to 4 neighbors -->
+  <line x1="678" y1="166" x2="678" y2="108" stroke="#334155" stroke-width="3.2"/>
+  <line x1="678" y1="166" x2="604" y2="198" stroke="#334155" stroke-width="3.2"/>
+  <line x1="678" y1="166" x2="752" y2="198" stroke="#334155" stroke-width="3.2"/>
+  <line x1="678" y1="166" x2="696" y2="174" stroke="#64748b" stroke-width="2.4"/>
+
+  <!-- Pair of counter-rotating gyro flywheels on vertical bar -->
+  <ellipse cx="678" cy="127" rx="14" ry="5" fill="#fde68a" stroke="#d97706" stroke-width="1.8"/>
+  <ellipse cx="678" cy="144" rx="14" ry="5" fill="#fed7aa" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="698" y="131" fill="#b45309" font-size="9.5" font-weight="bold">+&#969;</text>
+  <text x="698" y="148" fill="#be123c" font-size="9.5" font-weight="bold">&#8722;&#969;</text>
+
+  <!-- Flywheels on lower-left bar -->
+  <g transform="translate(648 179) rotate(-23.4)">
+    <ellipse cx="-8" cy="0" rx="4.2" ry="11.5" fill="#fde68a" stroke="#d97706" stroke-width="1.6"/>
+    <ellipse cx="7" cy="0" rx="4.2" ry="11.5" fill="#fed7aa" stroke="#e11d48" stroke-width="1.6"/>
+  </g>
+  <!-- Flywheels on lower-right bar -->
+  <g transform="translate(715 182) rotate(23.4)">
+    <ellipse cx="-7" cy="0" rx="4.2" ry="11.5" fill="#fde68a" stroke="#d97706" stroke-width="1.6"/>
+    <ellipse cx="8" cy="0" rx="4.2" ry="11.5" fill="#fed7aa" stroke="#e11d48" stroke-width="1.6"/>
+  </g>
+
+  <!-- Corner spheres & center sphere with spherical sliding caps -->
+  <circle cx="678" cy="108" r="7.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="604" cy="198" r="7.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="752" cy="198" r="7.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="696" cy="174" r="6" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+  <circle cx="678" cy="166" r="8.5" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.8"/>
+
+  <text x="678" y="218" text-anchor="middle" fill="#475569" font-size="10.2">sliding caps + equal opposite flywheels</text>
+
+  <rect x="570" y="232" width="216" height="84" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.2"/>
+  <text x="678" y="253" text-anchor="middle" fill="#0f172a" font-size="11.1" font-weight="bold">Why physicists doubted it</text>
+  <text x="678" y="272" text-anchor="middle" fill="#475569" font-size="10.4">Hard to picture a body with pure</text>
+  <text x="678" y="288" text-anchor="middle" fill="#475569" font-size="10.4">rotational stiffness until Kelvin&#39;s</text>
+  <text x="678" y="304" text-anchor="middle" fill="#92400e" font-size="10.4" font-weight="bold">1889/1890 gyrostatic lattices.</text>
+</svg>

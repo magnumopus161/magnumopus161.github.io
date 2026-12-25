@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 365" font-family="'Segoe UI', Arial, sans-serif" font-size="13">
+  <rect width="760" height="365" rx="12" fill="#ffffff"/>
+  <rect x="20" y="16" width="720" height="333" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="380" y="42" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="15">Huygens' Double Refraction in Iceland Spar (1690)</text>
+
+  <!-- Calcite crystal below surface AT -->
+  <rect x="34" y="168" width="440" height="164" fill="#eef2ff" fill-opacity="0.7"/>
+  <line x1="34" y1="168" x2="474" y2="168" stroke="#334155" stroke-width="2.2"/>
+  <text x="462" y="318" text-anchor="end" fill="#4338ca" font-size="11.5" font-weight="bold">Iceland spar (calcite)</text>
+
+  <!-- Oblate spheroid (flattened along optic axis!) -->
+  <ellipse cx="148" cy="168" rx="82.0" ry="114.0" transform="rotate(34.00 148 168)" fill="#ffe4e6" fill-opacity="0.32" stroke="#e11d48" stroke-width="2"/>
+  <!-- Ordinary sphere -->
+  <circle cx="148" cy="168" r="82.0" fill="#dbeafe" fill-opacity="0.35" stroke="#2563eb" stroke-width="2"/>
+
+  <!-- Re-mask upper half softly with air background so crystal half stands out -->
+  <rect x="35" y="48" width="438" height="119" fill="#f8fafc" fill-opacity="0.72"/>
+  <!-- Re-draw surface & faint dashed upper arcs? Keep clean: draw surface on top -->
+  <line x1="34" y1="168" x2="474" y2="168" stroke="#334155" stroke-width="2.2"/>
+  <text x="44" y="160" fill="#475569" font-size="11.5" font-weight="bold">Air</text>
+
+  <!-- Optic axis dashed line + tangent poles -->
+  <line x1="68.4" y1="114.3" x2="232.6" y2="225.0" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <circle cx="216.0" cy="213.9" r="3.2" fill="#475569"/>
+  <text x="236.6" y="229.0" fill="#475569" font-size="10.5" font-weight="bold">optic axis</text>
+
+  <!-- Incident wave-front AB and ray BT -->
+  <line x1="148" y1="168" x2="284.6" y2="61.3" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="284.6" y1="61.3" x2="368" y2="168" stroke="#0f172a" stroke-width="1.9"/>
+
+  <!-- Ordinary ray AN + tangent front TN (90 deg!) -->
+  <line x1="148" y1="168" x2="178.6" y2="244.1" stroke="#2563eb" stroke-width="2.5"/>
+  <line x1="368" y1="168" x2="178.6" y2="244.1" stroke="#2563eb" stroke-width="1.8"/>
+  <polyline points="175.2,235.7 183.6,232.4 186.9,240.7" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+
+  <!-- Extraordinary ray AM + tangent front TM (oblique!) -->
+  <line x1="148" y1="168" x2="158.7" y2="264.1" stroke="#e11d48" stroke-width="2.5"/>
+  <line x1="368" y1="168" x2="158.7" y2="264.1" stroke="#e11d48" stroke-width="1.8"/>
+
+  <!-- Points & labels A, B, T, N, M -->
+  <g font-weight="bold" font-size="13.5">
+    <circle cx="148" cy="168" r="4" fill="#0f172a"/><text x="131" y="162" fill="#0f172a">A</text>
+    <circle cx="284.6" cy="61.3" r="4" fill="#0f172a"/><text x="288.6" y="55.3" fill="#0f172a">B</text>
+    <circle cx="368" cy="168" r="4" fill="#0f172a"/><text x="376" y="162" fill="#0f172a">T</text>
+    <circle cx="178.6" cy="244.1" r="4" fill="#2563eb"/><text x="166.6" y="263.1" fill="#2563eb">N</text>
+    <circle cx="158.7" cy="264.1" r="4" fill="#e11d48"/><text x="155.7" y="283.1" fill="#e11d48">M</text>
+  </g>
+
+  <!-- Right-side legend card -->
+  <rect x="492" y="64" width="230" height="264" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="607" y="88" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">Two Waves at Once</text>
+
+  <line x1="508" y1="112" x2="536" y2="112" stroke="#2563eb" stroke-width="3"/>
+  <text x="544" y="116" fill="#1e3a8a" font-weight="bold" font-size="12">Ordinary ray AN</text>
+  <text x="508" y="135" fill="#475569" font-size="11">Spherical wave-front (same speed</text>
+  <text x="508" y="150" fill="#475569" font-size="11">in all directions). Ray AN is exact</text>
+  <text x="508" y="165" fill="#2563eb" font-weight="bold" font-size="11">90&#176; to tangent front TN.</text>
+
+  <line x1="508" y1="194" x2="536" y2="194" stroke="#e11d48" stroke-width="3"/>
+  <text x="544" y="198" fill="#9f1239" font-weight="bold" font-size="12">Extraordinary ray AM</text>
+  <text x="508" y="217" fill="#475569" font-size="11"><tspan font-weight="bold">Oblate spheroid</tspan> (flattened along</text>
+  <text x="508" y="232" fill="#475569" font-size="11">the optic axis, tangent to sphere at</text>
+  <text x="508" y="247" fill="#475569" font-size="11">its poles). Ray AM meets TM at</text>
+  <text x="508" y="262" fill="#e11d48" font-weight="bold" font-size="11">~72&#176; (NOT perpendicular!)</text>
+
+  <text x="508" y="294" fill="#64748b" font-size="10.2" font-style="italic">Note: ratio v&#8337;/v&#8338; exaggerated</text>
+  <text x="508" y="309" fill="#64748b" font-size="10.2" font-style="italic">slightly for clarity (calcite: 1.12).</text>
+</svg>

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390" font-family="'Segoe UI', Arial, sans-serif" font-size="12">
+  <defs>
+    <marker id="gdR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="gdO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e11d48"/>
+    </marker>
+    <linearGradient id="negGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="posCol" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#e879f9" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="glassShine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="25%" stop-color="#0f172a"/>
+      <stop offset="75%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="780" height="390" rx="12" fill="#ffffff"/>
+
+  <!-- Panel (a): Moderate vacuum (Faraday 1838) -->
+  <rect x="16" y="16" width="748" height="162" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="390" y="40" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="14">(a) Moderate Vacuum (~1 mmHg): Faraday's Dark Space (1838)</text>
+
+  <!-- Outer glass tube -->
+  <rect x="104" y="64" width="572" height="72" rx="34" fill="url(#glassShine)" stroke="#64748b" stroke-width="2.6"/>
+
+  <!-- Cathode wire & plate -->
+  <line x1="60" y1="100" x2="128" y2="100" stroke="#334155" stroke-width="3"/>
+  <rect x="128" y="76" width="12" height="48" rx="2" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="61" y="85" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-size="11">Cathode (-)</text>
+
+  <!-- Anode wire & plate -->
+  <line x1="652" y1="100" x2="720" y2="100" stroke="#334155" stroke-width="3"/>
+  <rect x="640" y="76" width="12" height="48" rx="2" fill="#f87171" stroke="#fecaca" stroke-width="1"/>
+  <text x="720" y="85" text-anchor="middle" fill="#be123c" font-weight="bold" font-size="11">Anode (+)</text>
+
+  <!-- Thin Aston/Crookes gap + Negative glow -->
+  <rect x="142" y="74" width="18" height="52" rx="4" fill="#1e293b"/>
+  <rect x="162" y="74" width="76" height="52" rx="6" fill="url(#negGlow)"/>
+
+  <!-- Faraday dark space (dark!) -->
+  <rect x="238" y="74" width="72" height="52" fill="#0f172a"/>
+  <line x1="238" y1="74" x2="238" y2="126" stroke="#475569" stroke-width="1" stroke-dasharray="3 2"/>
+  <line x1="310" y1="74" x2="310" y2="126" stroke="#475569" stroke-width="1" stroke-dasharray="3 2"/>
+
+  <!-- Positive column with striations -->
+  <rect x="314" y="74" width="318" height="52" rx="8" fill="url(#posCol)"/>
+  <g fill="#f5d0fe" fill-opacity="0.45">
+    <ellipse cx="348" cy="100" rx="16" ry="24"/>
+    <ellipse cx="404" cy="100" rx="16" ry="24"/>
+    <ellipse cx="460" cy="100" rx="16" ry="24"/>
+    <ellipse cx="516" cy="100" rx="16" ry="24"/>
+    <ellipse cx="572" cy="100" rx="16" ry="24"/>
+    <ellipse cx="614" cy="100" rx="13" ry="24"/>
+  </g>
+
+  <!-- Labels below tube (a) -->
+  <line x1="192" y1="136" x2="192" y2="149" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="192" y="162" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-size="10.8">Negative glow</text>
+  <text x="272" y="150" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="10.4">Faraday dark space</text>
+  <text x="272" y="163" text-anchor="middle" fill="#64748b" font-size="9.5">(low-energy gap)</text>
+  <text x="480" y="162" text-anchor="middle" fill="#86198f" font-weight="bold" font-size="10.8">Striated positive column (purple-pink haze)</text>
+  <text x="128" y="150" text-anchor="middle" fill="#475569" font-size="9.3">narrow</text>
+  <text x="128" y="161" text-anchor="middle" fill="#475569" font-size="9.3">Crookes gap</text>
+
+  <!-- Panel (b): High vacuum (Crookes 1879 + Hittorf 1869 + Goldstein 1886) -->
+  <rect x="16" y="194" width="748" height="180" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="390" y="218" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="14">(b) High Vacuum (~0.01 mmHg): Crookes Dark Space, Shadows &amp; Canal Rays</text>
+
+  <!-- Outer glass tube -->
+  <rect x="52" y="236" width="676" height="86" rx="38" fill="url(#glassShine)" stroke="#64748b" stroke-width="2.6"/>
+
+  <!-- Green glass fluorescence at right end wall, interrupted by shadow! -->
+  <path d="M 702,240 A 38,43 0 0 1 702,318" fill="none" stroke="#4ade80" stroke-width="6" stroke-opacity="0.85"/>
+  <!-- Shadow gap directly behind obstacle (y=263..295) -->
+  <rect x="708" y="263" width="22" height="32" fill="#0f172a" fill-opacity="0.95"/>
+
+  <!-- Perforated cathode at x=212 -->
+  <rect x="208" y="248" width="12" height="16" fill="#94a3b8" stroke="#e2e8f0" stroke-width="0.9"/>
+  <rect x="208" y="271" width="12" height="16" fill="#94a3b8" stroke="#e2e8f0" stroke-width="0.9"/>
+  <rect x="208" y="294" width="12" height="16" fill="#94a3b8" stroke="#e2e8f0" stroke-width="0.9"/>
+  <line x1="214" y1="236" x2="214" y2="248" stroke="#94a3b8" stroke-width="2.5"/>
+  <text x="214" y="231" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-size="10">Perforated cathode (-)</text>
+
+  <!-- Side anode (+) out of the cathode-ray beam! -->
+  <rect x="440" y="238" width="38" height="9" rx="2" fill="#f87171" stroke="#fecaca" stroke-width="1"/>
+  <line x1="459" y1="226" x2="459" y2="238" stroke="#be123c" stroke-width="2.5"/>
+  <text x="518" y="232" text-anchor="middle" fill="#be123c" font-weight="bold" font-size="10">Anode (+)</text>
+
+  <!-- Canal rays (positive ions streaming LEFT through holes in cathode!) -->
+  <line x1="206" y1="267.5" x2="104" y2="267.5" stroke="#fb7185" stroke-width="3" stroke-opacity="0.8" marker-end="url(#gdO)"/>
+  <line x1="206" y1="290.5" x2="104" y2="290.5" stroke="#fb7185" stroke-width="3" stroke-opacity="0.8" marker-end="url(#gdO)"/>
+  <text x="132" y="256" text-anchor="middle" fill="#fda4af" font-size="9.8" font-weight="bold">Canal rays (+)</text>
+  <text x="132" y="308" text-anchor="middle" fill="#cbd5e1" font-size="9">Goldstein 1886, Wien 1898</text>
+
+  <!-- Cathode rays going normal to cathode (RIGHT), stopped by Maltese cross / obstacle at x=546 -->
+  <line x1="222" y1="256" x2="692" y2="256" stroke="#60a5fa" stroke-width="2.1" stroke-dasharray="7 4" marker-end="url(#gdR)"/>
+  <line x1="222" y1="279" x2="538" y2="279" stroke="#60a5fa" stroke-width="2.1" stroke-dasharray="7 4" marker-end="url(#gdR)"/>
+  <line x1="222" y1="302" x2="692" y2="302" stroke="#60a5fa" stroke-width="2.1" stroke-dasharray="7 4" marker-end="url(#gdR)"/>
+
+  <!-- Obstacle / Maltese cross -->
+  <rect x="542" y="264" width="12" height="30" rx="2" fill="#e2e8f0" stroke="#64748b" stroke-width="1.3"/>
+  <text x="548" y="313" text-anchor="middle" fill="#e2e8f0" font-size="9">obstacle</text>
+
+  <!-- Shadow label -->
+  <text x="646" y="282" text-anchor="middle" fill="#94a3b8" font-size="9.8" font-weight="bold">sharp shadow</text>
+  <text x="720" y="338" text-anchor="middle" fill="#15803d" font-size="9.5" font-weight="bold">green glow</text>
+
+  <!-- Labels below tube (b) -->
+  <text x="132" y="340" text-anchor="middle" fill="#be123c" font-weight="bold" font-size="10.1">Positive gas ions</text>
+  <text x="132" y="355" text-anchor="middle" fill="#475569" font-size="9.5">(heavy, gas-dependent m/e)</text>
+  <line x1="226" y1="330" x2="226" y2="360" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="454" y="340" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="10.6">Crookes dark space expands across the whole tube</text>
+  <text x="454" y="355" text-anchor="middle" fill="#475569" font-size="9.8">Hittorf (1869) &amp; Goldstein (1876): rays leave cathode normally &amp; travel straight.</text>
+</svg>

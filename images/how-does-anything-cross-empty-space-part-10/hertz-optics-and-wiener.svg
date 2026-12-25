@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 344" font-family="'Segoe UI', Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e11d48"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="780" height="344" rx="12" fill="#ffffff"/>
+  <!-- Left Panel: Hertz 1888 Wire-Grid Polarizer -->
+  <rect x="20" y="16" width="360" height="312" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="200" y="42" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-size="14">(a) Hertz's Wire-Grid Polarizer (1888)</text>
+  <text x="200" y="59" text-anchor="middle" fill="#475569" font-size="11">Parallel wires absorb E&#8741; and transmit E&#8869;</text>
+
+  <!-- Incoming wave (45 deg -> vertical + horizontal components) -->
+  <line x1="48" y1="163" x2="146" y2="163" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-slate)"/>
+  <!-- Vertical component E_parallel (BLOCKED) -->
+  <line x1="92" y1="163" x2="92" y2="108" stroke="#e11d48" stroke-width="2.6" marker-end="url(#arr-rose)"/>
+  <line x1="92" y1="163" x2="92" y2="218" stroke="#e11d48" stroke-width="2.6" marker-end="url(#arr-rose)"/>
+  <text x="72" y="114" text-anchor="end" fill="#be123c" font-size="10.2" font-weight="bold">E&#8741;</text>
+  <!-- Horizontal component E_perp (oblique out-of-page, PASSED) -->
+  <line x1="92" y1="163" x2="124" y2="140" stroke="#059669" stroke-width="2.6" marker-end="url(#arr-emerald)"/>
+  <line x1="92" y1="163" x2="60" y2="186" stroke="#059669" stroke-width="2.6" marker-end="url(#arr-emerald)"/>
+  <text x="128" y="136" fill="#065f46" font-size="10.2" font-weight="bold">E&#8869;</text>
+  <text x="92" y="246" text-anchor="middle" fill="#334155" font-size="9.8" font-weight="bold">incident wave</text>
+
+  <!-- Grid frame -->
+  <rect x="156" y="88" width="72" height="150" rx="3" fill="none" stroke="#334155" stroke-width="2"/>
+  <line x1="168" y1="90" x2="168" y2="236" stroke="#475569" stroke-width="3"/>
+  <line x1="184" y1="90" x2="184" y2="236" stroke="#475569" stroke-width="3"/>
+  <line x1="200" y1="90" x2="200" y2="236" stroke="#475569" stroke-width="3"/>
+  <line x1="216" y1="90" x2="216" y2="236" stroke="#475569" stroke-width="3"/>
+  <!-- Currents induced in wires -->
+  <text x="192" y="254" text-anchor="middle" fill="#be123c" font-size="9.5" font-weight="bold">currents heat</text>
+  <text x="192" y="266" text-anchor="middle" fill="#be123c" font-size="9.5">wires (blocks E&#8741;)</text>
+
+  <!-- Transmitted wave (ONLY E_perp!) -->
+  <line x1="238" y1="163" x2="348" y2="163" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-slate)"/>
+  <line x1="292" y1="163" x2="326" y2="139" stroke="#059669" stroke-width="2.8" marker-end="url(#arr-emerald)"/>
+  <line x1="292" y1="163" x2="258" y2="187" stroke="#059669" stroke-width="2.8" marker-end="url(#arr-emerald)"/>
+  <text x="328" y="135" fill="#065f46" font-size="10.4" font-weight="bold">E&#8869; only</text>
+  <text x="292" y="246" text-anchor="middle" fill="#065f46" font-size="9.8" font-weight="bold">transmitted</text>
+
+  <text x="200" y="294" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="11.5">Unlike a picket fence: E &#8869; wires passes through!</text>
+  <text x="200" y="312" text-anchor="middle" fill="#475569" font-size="10.2">Conductors short out E parallel to the metal bars</text>
+
+  <!-- Right Panel: Otto Wiener 1890 Standing-Wave Experiment -->
+  <rect x="400" y="16" width="360" height="312" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="580" y="42" text-anchor="middle" fill="#7c3aed" font-weight="bold" font-size="14">(b) Wiener's 45&#176; Standing-Wave Proof (1890)</text>
+  <text x="580" y="59" text-anchor="middle" fill="#475569" font-size="11">Thin photographic film tilted across mirror interference</text>
+
+  <!-- Two sub-diagrams inside right panel -->
+  <!-- Left sub: s-polarized (E perp to page -> parallel to itself -> FRINGES!) -->
+  <rect x="416" y="76" width="158" height="172" rx="7" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <text x="495" y="95" text-anchor="middle" fill="#065f46" font-weight="bold" font-size="10.8">E &#8869; plane of incidence</text>
+  <!-- Mirror -->
+  <rect x="432" y="206" width="126" height="8" fill="#64748b"/>
+  <!-- Standing wave node/antinode bands parallel to mirror -->
+  <line x1="432" y1="190" x2="558" y2="190" stroke="#059669" stroke-width="4" opacity="0.3"/>
+  <line x1="432" y1="168" x2="558" y2="168" stroke="#059669" stroke-width="4" opacity="0.3"/>
+  <!-- Incident & reflected exact 45 deg rays -->
+  <line x1="435" y1="146" x2="495" y2="206" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <line x1="495" y1="206" x2="555" y2="146" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <!-- E out-of-page symbols on both rays (parallel => interfere!) -->
+  <circle cx="465" cy="176" r="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <circle cx="465" cy="176" r="2" fill="#059669"/>
+  <circle cx="525" cy="176" r="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <circle cx="525" cy="176" r="2" fill="#059669"/>
+  <!-- Tilted collodion film -->
+  <line x1="436" y1="204" x2="548" y2="162" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4 2"/>
+  <text x="556" y="182" text-anchor="end" fill="#6d28d9" font-size="8.6" font-weight="bold">film</text>
+  <text x="495" y="232" text-anchor="middle" fill="#065f46" font-weight="bold" font-size="10.4">E<tspan dy="2" font-size="78%">i</tspan><tspan dy="-2">&#8203;</tspan> &#8741; E<tspan dy="2" font-size="78%">r</tspan><tspan dy="-2">&#8203;</tspan> &#8658; dark bands!</text>
+  <text x="495" y="244" text-anchor="middle" fill="#475569" font-size="9">sharp nodes in |E|&#178;</text>
+
+  <!-- Right sub: p-polarized (E in plane -> orthogonal -> UNIFORM!) -->
+  <rect x="586" y="76" width="158" height="172" rx="7" fill="#ffffff" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="665" y="95" text-anchor="middle" fill="#be123c" font-weight="bold" font-size="10.8">E in plane of incidence</text>
+  <!-- Mirror -->
+  <rect x="602" y="206" width="126" height="8" fill="#64748b"/>
+  <!-- Uniform pale exposure wash (no fringes!) -->
+  <rect x="602" y="160" width="126" height="46" fill="#e11d48" opacity="0.1"/>
+  <!-- Incident & reflected exact 45 deg rays -->
+  <line x1="605" y1="146" x2="665" y2="206" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <line x1="665" y1="206" x2="725" y2="146" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <!-- E arrows perpendicular to exact 45 deg rays: (+1,-1) and (-1,-1), dot product = 0! -->
+  <line x1="629" y1="170" x2="646" y2="153" stroke="#e11d48" stroke-width="2" marker-end="url(#arr-rose)"/>
+  <line x1="701" y1="170" x2="684" y2="153" stroke="#e11d48" stroke-width="2" marker-end="url(#arr-rose)"/>
+  <!-- Tilted collodion film -->
+  <line x1="606" y1="204" x2="718" y2="162" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4 2"/>
+  <text x="726" y="182" text-anchor="end" fill="#6d28d9" font-size="8.6" font-weight="bold">film</text>
+  <text x="665" y="232" text-anchor="middle" fill="#be123c" font-weight="bold" font-size="10.4">E<tspan dy="2" font-size="78%">i</tspan><tspan dy="-2">&#8203;</tspan> &#8869; E<tspan dy="2" font-size="78%">r</tspan><tspan dy="-2">&#8203;</tspan> &#8658; NO bands!</text>
+  <text x="665" y="244" text-anchor="middle" fill="#475569" font-size="9">uniform |E|&#178; (H has nodes)</text>
+
+  <!-- Caption -->
+  <text x="580" y="274" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="11.6">Photochemistry tracks E, not H</text>
+  <text x="580" y="294" text-anchor="middle" fill="#475569" font-size="10.2">Matches Heaviside (1888) &amp; FitzGerald-Trouton (1889):</text>
+  <text x="580" y="310" text-anchor="middle" fill="#64748b" font-size="9.8">E &#8869; old optical "plane of polarization"</text>
+</svg>

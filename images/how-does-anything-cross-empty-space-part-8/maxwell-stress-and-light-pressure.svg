@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 358" font-family="'Segoe UI', Arial, sans-serif" font-size="12">
+  <defs>
+    <marker id="s-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e11d48"/>
+    </marker>
+    <marker id="s-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="s-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#d97706"/>
+    </marker>
+    <marker id="s-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="780" height="358" rx="12" fill="#ffffff"/>
+
+  <!-- LEFT PANEL: Maxwell Stress Tensor (curved tube & equipotential shell) -->
+  <rect x="20" y="16" width="320" height="326" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="180" y="42" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.2">(a) Maxwell Stress in a Field Tube</text>
+  <text x="180" y="59" text-anchor="middle" fill="#475569" font-size="10.4">Tension along lines = lateral pressure</text>
+
+  <!-- Curved field lines (arcs centered far below-right at (180, 310)) -->
+  <path d="M 60,185 Q 180,105 300,185" fill="none" stroke="#93c5fd" stroke-width="1.8"/>
+  <path d="M 74,210 Q 180,138 286,210" fill="none" stroke="#93c5fd" stroke-width="1.8"/>
+  <path d="M 88,235 Q 180,171 272,235" fill="none" stroke="#93c5fd" stroke-width="1.8"/>
+
+  <!-- Highlighted curved thin shell element (between two equipotentials & tube walls) -->
+  <path d="M 140,148 Q 180,131 220,148 L 210,188 Q 180,173 150,188 Z"
+        fill="#dbeafe" fill-opacity="0.72" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="180" y="165" text-anchor="middle" fill="#1e3a8a" font-size="9.5" font-weight="bold">shell</text>
+  <text x="180" y="177" text-anchor="middle" fill="#1e3a8a" font-size="8.8">(dt)</text>
+
+  <!-- Tension arrows along field lines (pulling outward on left and right edges of shell -> net inward pull!) -->
+  <line x1="145" y1="168" x2="104" y2="180" stroke="#e11d48" stroke-width="2.4" marker-end="url(#s-rose)"/>
+  <line x1="215" y1="168" x2="256" y2="180" stroke="#e11d48" stroke-width="2.4" marker-end="url(#s-rose)"/>
+  <text x="94" y="146" text-anchor="middle" fill="#be123c" font-size="9.8" font-weight="bold">tension</text>
+  <text x="94" y="159" text-anchor="middle" fill="#be123c" font-size="9.4">DE / 8&#960;</text>
+
+  <!-- Lateral pressure arrows pushing inward on top and bottom (Wait: check equilibrium!
+       Field lines curve convex UPWARD (center of curvature BELOW).
+       Tension pulls tangent DOWN-LEFT and DOWN-RIGHT -> net force from tension is DOWNWARD (toward center of curvature)!
+       Wait: field lines are STRONGER on the concave inner side (bottom, closer to center of curvature)!
+       So lateral pressure P_perp on bottom face > P_perp on top face -> net force from pressure is UPWARD, balancing tension!) -->
+  <line x1="180" y1="108" x2="180" y2="136" stroke="#2563eb" stroke-width="1.9" marker-end="url(#s-blue)"/>
+  <line x1="180" y1="218" x2="180" y2="184" stroke="#2563eb" stroke-width="2.8" marker-end="url(#s-blue)"/>
+  <text x="195" y="117" fill="#1d4ed8" font-size="9.6" font-weight="bold">P<tspan dy="2" font-size="78%">&#8869;</tspan><tspan dy="-2">&#8203;</tspan> = DE / 8&#960;</text>
+  <text x="180" y="233" text-anchor="middle" fill="#1d4ed8" font-size="9.3">(stronger inside bend)</text>
+
+  <!-- Equilibrium box -->
+  <rect x="38" y="248" width="284" height="80" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="180" y="268" text-anchor="middle" fill="#0f172a" font-size="10.8" font-weight="bold">Stress across plane with unit normal N:</text>
+  <text x="180" y="287" text-anchor="middle" fill="#be123c" font-size="10.7" font-weight="bold">(1/4&#960;)(D&#183;N)E &#8722; (1/8&#960;)(D&#183;E)N</text>
+  <text x="180" y="305" text-anchor="middle" fill="#1d4ed8" font-size="10.7" font-weight="bold">(1/4&#960;)(B&#183;N)H &#8722; (1/8&#960;)(B&#183;H)N</text>
+  <text x="180" y="321" text-anchor="middle" fill="#64748b" font-size="9.1">Parallel to E or B: +u (tension); perp: &#8722;u (pressure)</text>
+
+  <!-- RIGHT PANEL: Poynting & Barlow (1909/1910) 4-disk recoil -->
+  <rect x="356" y="16" width="404" height="326" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="558" y="42" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.2">(b) Light Pressure &amp; Recoil (Poynting-Barlow 1909-10)</text>
+  <text x="558" y="59" text-anchor="middle" fill="#475569" font-size="10.4">Normal beam of energy density P (momentum flux = P)</text>
+
+  <!-- 4 rows for 4 disks: B|B, B|S, S|B, S|S -->
+  <!-- Row 1: Black | Black = P -->
+  <rect x="374" y="74" width="368" height="58" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <line x1="392" y1="103" x2="462" y2="103" stroke="#d97706" stroke-width="2.5" marker-end="url(#s-amber)"/>
+  <text x="424" y="95" text-anchor="middle" fill="#b45309" font-size="9.5" font-weight="bold">beam (+P)</text>
+  <!-- Disk B|B -->
+  <rect x="466" y="82" width="9" height="33" fill="#1e293b"/>
+  <rect x="475" y="82" width="9" height="33" fill="#1e293b"/>
+  <!-- Symmetric thermal recoil arrows -->
+  <line x1="464" y1="109" x2="442" y2="109" stroke="#e11d48" stroke-width="1.6" marker-end="url(#s-rose)"/>
+  <line x1="486" y1="109" x2="508" y2="109" stroke="#e11d48" stroke-width="1.6" marker-end="url(#s-rose)"/>
+  <text x="475" y="127" text-anchor="middle" fill="#334155" font-size="8.8" font-weight="bold">B | B</text>
+  <text x="524" y="99" fill="#0f172a" font-size="10.4" font-weight="bold">Black / Black</text>
+  <text x="524" y="114" fill="#475569" font-size="9.4">front &amp; back emission cancel</text>
+  <rect x="676" y="89" width="56" height="28" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="704" y="108" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">1 P</text>
+
+  <!-- Row 2: Black | Silvered = 5/3 P -->
+  <rect x="374" y="139" width="368" height="58" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.3"/>
+  <line x1="392" y1="168" x2="462" y2="168" stroke="#d97706" stroke-width="2.5" marker-end="url(#s-amber)"/>
+  <text x="424" y="160" text-anchor="middle" fill="#b45309" font-size="9.5" font-weight="bold">beam (+P)</text>
+  <!-- Disk B|S -->
+  <rect x="466" y="147" width="9" height="33" fill="#1e293b"/>
+  <rect x="475" y="147" width="9" height="33" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
+  <!-- Front cosine-law emission fan + recoil -->
+  <line x1="464" y1="174" x2="432" y2="174" stroke="#e11d48" stroke-width="2" marker-end="url(#s-rose)"/>
+  <line x1="464" y1="170" x2="446" y2="154" stroke="#e11d48" stroke-width="1.2" stroke-dasharray="2 2"/>
+  <line x1="464" y1="176" x2="446" y2="185" stroke="#e11d48" stroke-width="1.2" stroke-dasharray="2 2"/>
+  <text x="475" y="192" text-anchor="middle" fill="#334155" font-size="8.8" font-weight="bold">B | S</text>
+  <text x="524" y="164" fill="#0f172a" font-size="10.4" font-weight="bold">Black / Silvered</text>
+  <text x="524" y="179" fill="#92400e" font-size="9.4">front cosine emission adds +&#8532;P</text>
+  <rect x="676" y="154" width="56" height="28" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="704" y="173" text-anchor="middle" fill="#92400e" font-size="12" font-weight="bold">5/3 P</text>
+
+  <!-- Row 3: Silvered | Black = 2 P -->
+  <rect x="374" y="204" width="368" height="58" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <line x1="392" y1="227" x2="462" y2="227" stroke="#d97706" stroke-width="2.5" marker-end="url(#s-amber)"/>
+  <line x1="462" y1="241" x2="394" y2="241" stroke="#059669" stroke-width="2.2" marker-end="url(#s-green)"/>
+  <text x="424" y="220" text-anchor="middle" fill="#b45309" font-size="9" font-weight="bold">incident</text>
+  <text x="424" y="253" text-anchor="middle" fill="#065f46" font-size="8.9" font-weight="bold">reflected</text>
+  <!-- Disk S|B -->
+  <rect x="466" y="212" width="9" height="33" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
+  <rect x="475" y="212" width="9" height="33" fill="#1e293b"/>
+  <text x="475" y="257" text-anchor="middle" fill="#334155" font-size="8.8" font-weight="bold">S | B</text>
+  <text x="524" y="229" fill="#0f172a" font-size="10.4" font-weight="bold">Silvered / Black</text>
+  <text x="524" y="244" fill="#475569" font-size="9.4">specular reflection (no heating)</text>
+  <rect x="676" y="219" width="56" height="28" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.4"/>
+  <text x="704" y="238" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">2 P</text>
+
+  <!-- Row 4: Silvered | Silvered = 2 P -->
+  <rect x="374" y="269" width="368" height="58" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <line x1="392" y1="292" x2="462" y2="292" stroke="#d97706" stroke-width="2.5" marker-end="url(#s-amber)"/>
+  <line x1="462" y1="306" x2="394" y2="306" stroke="#059669" stroke-width="2.2" marker-end="url(#s-green)"/>
+  <text x="424" y="285" text-anchor="middle" fill="#b45309" font-size="9" font-weight="bold">incident</text>
+  <text x="424" y="318" text-anchor="middle" fill="#065f46" font-size="8.9" font-weight="bold">reflected</text>
+  <!-- Disk S|S -->
+  <rect x="466" y="277" width="9" height="33" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
+  <rect x="475" y="277" width="9" height="33" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
+  <text x="475" y="322" text-anchor="middle" fill="#334155" font-size="8.8" font-weight="bold">S | S</text>
+  <text x="524" y="294" fill="#0f172a" font-size="10.4" font-weight="bold">Silvered / Silvered</text>
+  <text x="524" y="309" fill="#475569" font-size="9.4">specular reflection (p = B&#183;H/8&#960;)</text>
+  <rect x="676" y="284" width="56" height="28" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.4"/>
+  <text x="704" y="303" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">2 P</text>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" font-family="'Segoe UI', Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="kb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#059669"/>
+    </marker>
+    <marker id="kh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e11d48"/>
+    </marker>
+    <marker id="ki" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="ks" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect width="780" height="340" rx="12" fill="#ffffff"/>
+
+  <rect x="18" y="14" width="744" height="314" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="390" y="38" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="15">Thomson (Kelvin, 1849-50): Why Cavity Shape Separates B from H</text>
+  <text x="390" y="55" text-anchor="middle" fill="#475569" font-size="11.5">Uniformly magnetized bar (slender, L/D &#8776; 3.5): B = H + 4&#960;I   (Gaussian CGS; SI: B = &#956;<tspan dy="2.6" font-size="76%">0</tspan><tspan dy="-2.6">&#8203;</tspan>(H + M))</text>
+
+  <!-- External B return curves (clean single arrowhead at top and bottom, no marker-mid!) -->
+  <path d="M 630,126 C 724,126 724,69 390,69 C 56,69 56,126 150,126" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <line x1="398" y1="69" x2="378" y2="69" stroke="#059669" stroke-width="1.9" marker-end="url(#kb)"/>
+  <text x="390" y="94" text-anchor="middle" fill="#065f46" font-size="10.8" font-weight="bold">external B (and H): N &#8594; S</text>
+
+  <path d="M 630,224 C 724,224 724,268 390,268 C 56,268 56,224 150,224" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <line x1="398" y1="268" x2="378" y2="268" stroke="#059669" stroke-width="1.9" marker-end="url(#kb)"/>
+
+  <!-- Bar magnet body (y=108..240) -->
+  <rect x="150" y="108" width="480" height="132" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="2.2"/>
+  <rect x="150" y="108" width="22" height="132" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <rect x="608" y="108" width="22" height="132" rx="4" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.2"/>
+  <text x="161" y="178" text-anchor="middle" fill="#1e3a8a" font-weight="bold" font-size="15">S</text>
+  <text x="161" y="136" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-size="10">&#8722;</text>
+  <text x="161" y="218" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-size="10">&#8722;</text>
+  <text x="139" y="178" text-anchor="end" fill="#1d4ed8" font-weight="bold" font-size="12">&#8722;&#963;<tspan dy="2.6" font-size="76%">m</tspan><tspan dy="-2.6">&#8203;</tspan></text>
+
+  <text x="619" y="178" text-anchor="middle" fill="#9f1239" font-weight="bold" font-size="15">N</text>
+  <text x="619" y="136" text-anchor="middle" fill="#be123c" font-weight="bold" font-size="10">+</text>
+  <text x="619" y="218" text-anchor="middle" fill="#be123c" font-weight="bold" font-size="10">+</text>
+  <text x="641" y="178" fill="#be123c" font-weight="bold" font-size="12">+&#963;<tspan dy="2.6" font-size="76%">m</tspan><tspan dy="-2.6">&#8203;</tspan></text>
+
+  <!-- Magnetization I arrow -->
+  <line x1="205" y1="125" x2="295" y2="125" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ki)"/>
+  <text x="305" y="129" fill="#1e3a8a" font-weight="bold" font-size="11.5">I (magnetization, uniform)</text>
+
+  <!-- Cavity 1: Thin flat disk crevice perp to I (measures B) -->
+  <rect x="232" y="146" width="14" height="72" rx="2" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <text x="225" y="160" text-anchor="end" fill="#be123c" font-size="10" font-weight="bold">+</text>
+  <text x="225" y="212" text-anchor="end" fill="#be123c" font-size="10" font-weight="bold">+</text>
+  <text x="253" y="160" fill="#1d4ed8" font-size="10" font-weight="bold">&#8722;</text>
+  <text x="253" y="212" fill="#1d4ed8" font-size="10" font-weight="bold">&#8722;</text>
+  <line x1="204" y1="182" x2="278" y2="182" stroke="#059669" stroke-width="3.0" marker-end="url(#kb)"/>
+  <text x="239" y="232" text-anchor="middle" fill="#065f46" font-weight="bold" font-size="11">1. Disk (&#8869; I): B</text>
+
+  <!-- Cavity 2: Long narrow needle cavity parallel to I (measures H) -->
+  <rect x="330" y="173" width="110" height="18" rx="3" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
+  <line x1="408" y1="182" x2="362" y2="182" stroke="#e11d48" stroke-width="2.5" marker-end="url(#kh)"/>
+  <text x="385" y="165" text-anchor="middle" fill="#be123c" font-weight="bold" font-size="10.8">H (internal, points N &#8594; S)</text>
+  <text x="385" y="208" text-anchor="middle" fill="#be123c" font-weight="bold" font-size="11">2. Needle (&#8741; I): H</text>
+
+  <!-- Cavity 3: Spherical cavity (Poisson 1824) -->
+  <circle cx="526" cy="182" r="28" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <line x1="508" y1="182" x2="546" y2="182" stroke="#7c3aed" stroke-width="2.7" marker-end="url(#ks)"/>
+  <text x="526" y="227" text-anchor="middle" fill="#6d28d9" font-weight="bold" font-size="11">3. Sphere: H + (4&#960;/3)I</text>
+
+  <!-- Bottom 3-column summary cards -->
+  <rect x="34" y="279" width="224" height="39" rx="6" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
+  <text x="146" y="295" text-anchor="middle" fill="#065f46" font-weight="bold" font-size="10.8">B = H + 4&#960;I  (&#8711;&#183;B = 0, circuital)</text>
+  <text x="146" y="310" text-anchor="middle" fill="#475569" font-size="9.8">Faraday's lines of force; closes in loops</text>
+
+  <rect x="278" y="279" width="224" height="39" rx="6" fill="#fef2f2" stroke="#fecdd3" stroke-width="1"/>
+  <text x="390" y="295" text-anchor="middle" fill="#9f1239" font-weight="bold" font-size="10.8">H = &#8722;&#8711;&#966;  (&#8711;&#215;H = 0, no free J)</text>
+  <text x="390" y="310" text-anchor="middle" fill="#475569" font-size="9.8">Potential &#966; is independent of cavity shape</text>
+
+  <rect x="522" y="279" width="224" height="39" rx="6" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1"/>
+  <text x="634" y="295" text-anchor="middle" fill="#5b21b6" font-weight="bold" font-size="10.8">Poisson (1824): &#954; = (3/4&#960;)k<tspan dy="2.6" font-size="76%">p</tspan><tspan dy="-2.6">&#8203;</tspan>/(1&#8722;k<tspan dy="2.6" font-size="76%">p</tspan><tspan dy="-2.6">&#8203;</tspan>)</text>
+  <text x="634" y="310" text-anchor="middle" fill="#475569" font-size="9.8">Permeability &#956; = 1 + 4&#960;&#954;  (Kelvin terms)</text>
+</svg>

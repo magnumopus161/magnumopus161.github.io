@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 345" font-family="'Segoe UI', Arial, sans-serif" font-size="13">
+  <rect width="760" height="345" rx="12" fill="#ffffff"/>
+
+  <!-- Panel (a): Amplitude ratios -->
+  <rect x="20" y="16" width="352" height="313" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="196" y="42" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.8">(a) Amplitude Ratios r<tspan dy="2" font-size="78%">s</tspan><tspan dy="-2">&#8203;</tspan>, r<tspan dy="2" font-size="78%">p</tspan><tspan dy="-2">&#8203;</tspan> (n: 1.0 &#8594; 1.50)</text>
+  <rect x="72" y="72" width="280" height="200" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="72" y1="87.4" x2="352" y2="87.4" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="66" y="90.9" text-anchor="end" fill="#475569" font-size="9.5">0.2</text>
+<line x1="72" y1="118.2" x2="352" y2="118.2" stroke="#64748b" stroke-width="1.4"/>
+<text x="66" y="121.7" text-anchor="end" fill="#475569" font-size="9.5">0.0</text>
+<line x1="72" y1="148.9" x2="352" y2="148.9" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="66" y="152.4" text-anchor="end" fill="#475569" font-size="9.5">-0.2</text>
+<line x1="72" y1="179.7" x2="352" y2="179.7" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="66" y="183.2" text-anchor="end" fill="#475569" font-size="9.5">-0.4</text>
+<line x1="72" y1="210.5" x2="352" y2="210.5" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="66" y="214.0" text-anchor="end" fill="#475569" font-size="9.5">-0.6</text>
+<line x1="72" y1="241.2" x2="352" y2="241.2" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="66" y="244.7" text-anchor="end" fill="#475569" font-size="9.5">-0.8</text>
+<line x1="72" y1="272.0" x2="352" y2="272.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="66" y="275.5" text-anchor="end" fill="#475569" font-size="9.5">-1.0</text>
+<line x1="72.0" y1="72" x2="72.0" y2="272" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="72.0" y="286" text-anchor="middle" fill="#475569" font-size="9.5">0&#176;</text>
+<line x1="165.3" y1="72" x2="165.3" y2="272" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="165.3" y="286" text-anchor="middle" fill="#475569" font-size="9.5">30&#176;</text>
+<line x1="258.7" y1="72" x2="258.7" y2="272" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="258.7" y="286" text-anchor="middle" fill="#475569" font-size="9.5">60&#176;</text>
+<line x1="352.0" y1="72" x2="352.0" y2="272" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="352.0" y="286" text-anchor="middle" fill="#475569" font-size="9.5">90&#176;</text>
+
+
+  <!-- Brewster vertical line -->
+  <line x1="247.2" y1="72" x2="247.2" y2="272" stroke="#059669" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+  <!-- Curves -->
+  <polyline points="72.0,148.9 75.1,148.9 78.2,148.9 81.3,149.0 84.4,149.0 87.6,149.1 90.7,149.1 93.8,149.2 96.9,149.3 100.0,149.4 103.1,149.6 106.2,149.7 109.3,149.8 112.4,150.0 115.6,150.2 118.7,150.4 121.8,150.6 124.9,150.8 128.0,151.0 131.1,151.3 134.2,151.5 137.3,151.8 140.4,152.1 143.6,152.4 146.7,152.8 149.8,153.1 152.9,153.5 156.0,153.9 159.1,154.3 162.2,154.7 165.3,155.1 168.4,155.6 171.6,156.1 174.7,156.6 177.8,157.1 180.9,157.7 184.0,158.3 187.1,158.9 190.2,159.5 193.3,160.2 196.4,160.9 199.6,161.6 202.7,162.4 205.8,163.1 208.9,164.0 212.0,164.8 215.1,165.7 218.2,166.6 221.3,167.6 224.4,168.6 227.6,169.7 230.7,170.7 233.8,171.9 236.9,173.1 240.0,174.3 243.1,175.6 246.2,176.9 249.3,178.3 252.4,179.7 255.6,181.2 258.7,182.8 261.8,184.4 264.9,186.1 268.0,187.9 271.1,189.7 274.2,191.6 277.3,193.6 280.4,195.7 283.6,197.8 286.7,200.0 289.8,202.4 292.9,204.8 296.0,207.3 299.1,209.9 302.2,212.6 305.3,215.4 308.4,218.3 311.6,221.3 314.7,224.4 317.8,227.7 320.9,231.1 324.0,234.6 327.1,238.2 330.2,241.9 333.3,245.8 336.4,249.8 339.6,254.0 342.7,258.3 345.8,262.7 348.9,267.3 352.0,272.0" fill="none" stroke="#e11d48" stroke-width="2.5"/>
+  <polyline points="72.0,87.4 75.1,87.4 78.2,87.4 81.3,87.4 84.4,87.5 87.6,87.5 90.7,87.6 93.8,87.7 96.9,87.8 100.0,87.9 103.1,88.0 106.2,88.2 109.3,88.3 112.4,88.5 115.6,88.6 118.7,88.8 121.8,89.0 124.9,89.3 128.0,89.5 131.1,89.7 134.2,90.0 137.3,90.3 140.4,90.6 143.6,90.9 146.7,91.3 149.8,91.6 152.9,92.0 156.0,92.4 159.1,92.8 162.2,93.2 165.3,93.7 168.4,94.2 171.6,94.7 174.7,95.2 177.8,95.8 180.9,96.4 184.0,97.0 187.1,97.6 190.2,98.3 193.3,99.0 196.4,99.8 199.6,100.5 202.7,101.3 205.8,102.2 208.9,103.1 212.0,104.0 215.1,105.0 218.2,106.0 221.3,107.1 224.4,108.2 227.6,109.3 230.7,110.6 233.8,111.9 236.9,113.2 240.0,114.6 243.1,116.1 246.2,117.7 249.3,119.3 252.4,121.0 255.6,122.8 258.7,124.7 261.8,126.7 264.9,128.8 268.0,130.9 271.1,133.2 274.2,135.7 277.3,138.2 280.4,140.9 283.6,143.7 286.7,146.7 289.8,149.9 292.9,153.2 296.0,156.7 299.1,160.4 302.2,164.3 305.3,168.4 308.4,172.8 311.6,177.4 314.7,182.3 317.8,187.5 320.9,193.0 324.0,198.9 327.1,205.1 330.2,211.7 333.3,218.7 336.4,226.2 339.6,234.2 342.7,242.7 345.8,251.8 348.9,261.6 352.0,272.0" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+
+  <!-- Brewster zero marker -->
+  <circle cx="247.2" cy="118.2" r="4.5" fill="#059669" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="243.2" y="65" text-anchor="middle" fill="#065f46" font-size="9.5" font-weight="bold">i<tspan dy="2" font-size="78%">B</tspan><tspan dy="-2">&#8203;</tspan> = 56.3&#176;</text>
+
+  <!-- Normal incidence dots -->
+  <circle cx="72.0" cy="148.9" r="3.5" fill="#e11d48"/>
+  <circle cx="72.0" cy="87.4" r="3.5" fill="#2563eb"/>
+  <text x="80" y="82.4" fill="#1d4ed8" font-size="9.6" font-weight="bold">r<tspan dy="2" font-size="78%">p</tspan><tspan dy="-2">&#8203;</tspan> = tan(i-r)/tan(i+r)</text>
+  <text x="80" y="142.9" fill="#be123c" font-size="9.6" font-weight="bold">r<tspan dy="2" font-size="78%">s</tspan><tspan dy="-2">&#8203;</tspan> = -sin(i-r)/sin(i+r)</text>
+
+  <text x="212" y="303" text-anchor="middle" fill="#334155" font-size="10.2">Angle of incidence i (degrees)</text>
+  <text x="196" y="319" text-anchor="middle" fill="#475569" font-size="9.4">At i = 0&#176;, r<tspan dy="2" font-size="78%">s</tspan><tspan dy="-2">&#8203;</tspan> = -0.20, r<tspan dy="2" font-size="78%">p</tspan><tspan dy="-2">&#8203;</tspan> = +0.20 (both = &#960; phase flip)</text>
+
+  <!-- Panel (b): Intensity reflectance R = r^2 -->
+  <rect x="388" y="16" width="352" height="313" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="564" y="42" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.8">(b) Reflectance R<tspan dy="2" font-size="78%">s</tspan><tspan dy="-2">&#8203;</tspan> = r<tspan dy="2" font-size="78%">s</tspan><tspan dy="-2">&#178;</tspan>, R<tspan dy="2" font-size="78%">p</tspan><tspan dy="-2">&#8203;</tspan> = r<tspan dy="2" font-size="78%">p</tspan><tspan dy="-2">&#178;</tspan></text>
+  <rect x="442" y="72" width="276" height="200" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="442" y1="272.0" x2="718" y2="272.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="436" y="275.5" text-anchor="end" fill="#475569" font-size="9.5">0%</text>
+<line x1="442" y1="232.0" x2="718" y2="232.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="436" y="235.5" text-anchor="end" fill="#475569" font-size="9.5">20%</text>
+<line x1="442" y1="192.0" x2="718" y2="192.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="436" y="195.5" text-anchor="end" fill="#475569" font-size="9.5">40%</text>
+<line x1="442" y1="152.0" x2="718" y2="152.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="436" y="155.5" text-anchor="end" fill="#475569" font-size="9.5">60%</text>
+<line x1="442" y1="112.0" x2="718" y2="112.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="436" y="115.5" text-anchor="end" fill="#475569" font-size="9.5">80%</text>
+<line x1="442" y1="72.0" x2="718" y2="72.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="436" y="75.5" text-anchor="end" fill="#475569" font-size="9.5">100%</text>
+<line x1="442.0" y1="72" x2="442.0" y2="272" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="442.0" y="286" text-anchor="middle" fill="#475569" font-size="9.5">0&#176;</text>
+<line x1="534.0" y1="72" x2="534.0" y2="272" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="534.0" y="286" text-anchor="middle" fill="#475569" font-size="9.5">30&#176;</text>
+<line x1="626.0" y1="72" x2="626.0" y2="272" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="626.0" y="286" text-anchor="middle" fill="#475569" font-size="9.5">60&#176;</text>
+<line x1="718.0" y1="72" x2="718.0" y2="272" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="718.0" y="286" text-anchor="middle" fill="#475569" font-size="9.5">90&#176;</text>
+
+
+  <!-- Brewster line -->
+  <line x1="614.7" y1="72" x2="614.7" y2="272" stroke="#059669" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+  <!-- Curves -->
+  <polyline points="442.0,264.0 445.1,264.0 448.1,264.0 451.2,264.0 454.3,263.9 457.3,263.9 460.4,263.9 463.5,263.8 466.5,263.8 469.6,263.7 472.7,263.7 475.7,263.6 478.8,263.5 481.9,263.4 484.9,263.3 488.0,263.2 491.1,263.1 494.1,263.0 497.2,262.9 500.3,262.7 503.3,262.6 506.4,262.4 509.5,262.3 512.5,262.1 515.6,261.9 518.7,261.7 521.7,261.5 524.8,261.2 527.9,261.0 530.9,260.7 534.0,260.4 537.1,260.1 540.1,259.8 543.2,259.5 546.3,259.2 549.3,258.8 552.4,258.4 555.5,258.0 558.5,257.5 561.6,257.1 564.7,256.6 567.7,256.0 570.8,255.5 573.9,254.9 576.9,254.3 580.0,253.6 583.1,252.9 586.1,252.1 589.2,251.3 592.3,250.5 595.3,249.6 598.4,248.6 601.5,247.6 604.5,246.5 607.6,245.4 610.7,244.1 613.7,242.8 616.8,241.4 619.9,240.0 622.9,238.4 626.0,236.7 629.1,234.9 632.1,233.0 635.2,230.9 638.3,228.7 641.3,226.4 644.4,223.9 647.5,221.2 650.5,218.4 653.6,215.3 656.7,212.1 659.7,208.6 662.8,204.9 665.9,200.9 668.9,196.7 672.0,192.1 675.1,187.3 678.1,182.1 681.2,176.5 684.3,170.6 687.3,164.3 690.4,157.5 693.5,150.3 696.5,142.6 699.6,134.3 702.7,125.5 705.7,116.1 708.8,106.1 711.9,95.5 714.9,84.1 718.0,72.0" fill="none" stroke="#e11d48" stroke-width="2.5"/>
+  <polyline points="442.0,264.0 445.1,264.0 448.1,264.0 451.2,264.0 454.3,264.1 457.3,264.1 460.4,264.1 463.5,264.2 466.5,264.2 469.6,264.3 472.7,264.3 475.7,264.4 478.8,264.5 481.9,264.6 484.9,264.6 488.0,264.7 491.1,264.8 494.1,264.9 497.2,265.1 500.3,265.2 503.3,265.3 506.4,265.4 509.5,265.6 512.5,265.7 515.6,265.9 518.7,266.1 521.7,266.2 524.8,266.4 527.9,266.6 530.9,266.8 534.0,267.0 537.1,267.1 540.1,267.4 543.2,267.6 546.3,267.8 549.3,268.0 552.4,268.2 555.5,268.4 558.5,268.7 561.6,268.9 564.7,269.1 567.7,269.4 570.8,269.6 573.9,269.8 576.9,270.1 580.0,270.3 583.1,270.5 586.1,270.7 589.2,271.0 592.3,271.2 595.3,271.3 598.4,271.5 601.5,271.7 604.5,271.8 607.6,271.9 610.7,272.0 613.7,272.0 616.8,272.0 619.9,271.9 622.9,271.8 626.0,271.6 629.1,271.4 632.1,271.1 635.2,270.6 638.3,270.1 641.3,269.4 644.4,268.6 647.5,267.6 650.5,266.5 653.6,265.1 656.7,263.5 659.7,261.6 662.8,259.5 665.9,256.9 668.9,254.0 672.0,250.6 675.1,246.8 678.1,242.3 681.2,237.2 684.3,231.4 687.3,224.6 690.4,216.9 693.5,208.1 696.5,198.1 699.6,186.5 702.7,173.3 705.7,158.2 708.8,140.9 711.9,121.0 714.9,98.2 718.0,72.0" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+
+  <!-- Markers -->
+  <circle cx="614.7" cy="272.0" r="4.5" fill="#059669" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="610.7" y="65" text-anchor="middle" fill="#065f46" font-size="9.5" font-weight="bold">i<tspan dy="2" font-size="78%">B</tspan><tspan dy="-2">&#8203;</tspan> = 56.3&#176; (R<tspan dy="2" font-size="78%">p</tspan><tspan dy="-2">&#8203;</tspan> = 0)</text>
+
+  <circle cx="442.0" cy="264.0" r="3.6" fill="#0f172a"/>
+  <text x="451" y="256.0" fill="#0f172a" font-size="9.5" font-weight="bold">R(0&#176;) = 4%</text>
+
+  <text x="602" y="176" text-anchor="end" fill="#be123c" font-size="10.5" font-weight="bold">R<tspan dy="2" font-size="78%">s</tspan><tspan dy="-2">&#8203;</tspan></text>
+  <text x="670" y="250" text-anchor="end" fill="#1d4ed8" font-size="10.5" font-weight="bold">R<tspan dy="2" font-size="78%">p</tspan><tspan dy="-2">&#8203;</tspan></text>
+
+  <!-- Callout on TIR -->
+  <rect x="452" y="83" width="144" height="40" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="524" y="99" text-anchor="middle" fill="#0f172a" font-size="9.3" font-weight="bold">Reverse (1.50 &#8594; 1.0):</text>
+  <text x="524" y="113" text-anchor="middle" fill="#475569" font-size="9.0">i &gt; 41.8&#176; &#8658; TIR (R = 1, e<tspan dy="-3" font-size="72%">&#177;i&#952;</tspan><tspan dy="3">&#8203;</tspan>)</text>
+
+  <text x="580" y="303" text-anchor="middle" fill="#334155" font-size="10.2">Angle of incidence i (degrees)</text>
+  <text x="564" y="319" text-anchor="middle" fill="#475569" font-size="9.4">Normal limit: R(0&#176;) = [(n<tspan dy="2" font-size="78%">2</tspan><tspan dy="-2">&#8203;</tspan> - n<tspan dy="2" font-size="78%">1</tspan><tspan dy="-2">&#8203;</tspan>)/(n<tspan dy="2" font-size="78%">2</tspan><tspan dy="-2">&#8203;</tspan> + n<tspan dy="2" font-size="78%">1</tspan><tspan dy="-2">&#8203;</tspan>)]&#178;</text>
+</svg>

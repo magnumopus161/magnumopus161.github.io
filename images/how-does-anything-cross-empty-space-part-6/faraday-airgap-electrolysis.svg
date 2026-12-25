@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" font-family="'Segoe UI', Arial, sans-serif" font-size="12">
+  <defs>
+    <marker id="arrDark2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0,1 L 9,5 L 0,9 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arrRed2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0,1 L 9,5 L 0,9 z" fill="#e11d48"/>
+    </marker>
+  </defs>
+  <rect width="780" height="330" rx="12" fill="#ffffff"/>
+
+  <!-- Panel (a): Air-Gap Electrolysis (1833) -->
+  <rect x="18" y="16" width="356" height="298" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="196" y="40" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.5">(a) Air-Gap Electrolysis (1833)</text>
+
+  <!-- Insulating wax block -->
+  <rect x="128" y="164" width="136" height="44" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="196" y="191" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="bold">wax support (insulator)</text>
+
+  <!-- Moistened saline paper -->
+  <rect x="120" y="138" width="152" height="26" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.7"/>
+  <text x="196" y="155" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="bold">moist saline paper</text>
+  <!-- Electrolytic reaction spots at ends (matching Panel b polarity!) -->
+  <rect x="122" y="140" width="16" height="22" rx="2" fill="#ffe4e6" stroke="none"/>
+  <text x="130" y="155" text-anchor="middle" fill="#9f1239" font-size="9" font-weight="bold">A</text>
+  <rect x="254" y="140" width="16" height="22" rx="2" fill="#bfdbfe" stroke="none"/>
+  <text x="262" y="155" text-anchor="middle" fill="#1e3a8a" font-size="9" font-weight="bold">C</text>
+  <!-- Labels above paper ends showing active electrolytic poles -->
+  <line x1="130" y1="138" x2="130" y2="117" stroke="#e11d48" stroke-width="1.2" stroke-dasharray="2 2"/>
+  <text x="148" y="99" text-anchor="middle" fill="#9f1239" font-size="9.4" font-weight="bold">anode (+)</text>
+  <text x="148" y="112" text-anchor="middle" fill="#9f1239" font-size="8.6">O / acid side</text>
+  <line x1="262" y1="138" x2="262" y2="117" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="2 2"/>
+  <text x="244" y="99" text-anchor="middle" fill="#1e3a8a" font-size="9.4" font-weight="bold">cathode (&#8722;)</text>
+  <text x="244" y="112" text-anchor="middle" fill="#1e3a8a" font-size="8.6">H / alkali side</text>
+
+  <!-- Left positive needle (+) with air gap -->
+  <line x1="34" y1="151" x2="72" y2="151" stroke="#e11d48" stroke-width="3.2"/>
+  <polygon points="72,146 92,151 72,156" fill="#e11d48"/>
+  <text x="54" y="134" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="bold">(+) needle</text>
+  <text x="54" y="121" text-anchor="middle" fill="#64748b" font-size="9">from machine</text>
+  <!-- Spark / discharge zigzag across left gap -->
+  <polyline points="94,151 100,147 105,155 111,148 118,151" fill="none" stroke="#d97706" stroke-width="1.8"/>
+  <text x="106" y="134" text-anchor="middle" fill="#b45309" font-size="8.6" font-weight="bold">air gap</text>
+  <line x1="94" y1="170" x2="118" y2="170" stroke="#64748b" stroke-width="1"/>
+  <line x1="94" y1="166" x2="94" y2="174" stroke="#64748b" stroke-width="1"/>
+  <line x1="118" y1="166" x2="118" y2="174" stroke="#64748b" stroke-width="1"/>
+
+  <!-- Right negative needle (-) with air gap -->
+  <line x1="358" y1="151" x2="320" y2="151" stroke="#2563eb" stroke-width="3.2"/>
+  <polygon points="320,146 300,151 320,156" fill="#2563eb"/>
+  <text x="338" y="134" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="bold">(&#8722;) needle</text>
+  <text x="338" y="121" text-anchor="middle" fill="#64748b" font-size="9">to ground</text>
+  <!-- Spark across right gap -->
+  <polyline points="274,151 280,155 286,147 292,154 298,151" fill="none" stroke="#d97706" stroke-width="1.8"/>
+  <text x="286" y="134" text-anchor="middle" fill="#b45309" font-size="8.6" font-weight="bold">air gap</text>
+  <line x1="274" y1="170" x2="298" y2="170" stroke="#64748b" stroke-width="1"/>
+  <line x1="274" y1="166" x2="274" y2="174" stroke="#64748b" stroke-width="1"/>
+  <line x1="298" y1="166" x2="298" y2="174" stroke="#64748b" stroke-width="1"/>
+
+  <!-- Result label -->
+  <rect x="38" y="228" width="316" height="36" rx="6" fill="#fff1f2" stroke="#fecdd3" stroke-width="1"/>
+  <text x="196" y="244" text-anchor="middle" fill="#9f1239" font-size="10.2" font-weight="bold">No metal touches the liquid, yet salt decomposes!</text>
+  <text x="196" y="258" text-anchor="middle" fill="#475569" font-size="9.6">Rules out forces from metallic terminals.</text>
+
+  <text x="196" y="286" text-anchor="middle" fill="#334155" font-size="10.6">Decomposition is driven inside the solution</text>
+  <text x="196" y="302" text-anchor="middle" fill="#334155" font-size="10.6">by the electric current passing through it.</text>
+
+  <!-- Panel (b): Faraday's Molecular Chain Exchange -->
+  <rect x="392" y="16" width="370" height="298" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="577" y="40" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.5">(b) Polarized Chain-Exchange Model</text>
+
+  <!-- Electric field / current arrow -->
+  <text x="412" y="69" fill="#9f1239" font-size="10" font-weight="bold">anode (+)</text>
+  <line x1="472" y1="65" x2="670" y2="65" stroke="#e11d48" stroke-width="2" marker-end="url(#arrRed2)"/>
+  <text x="572" y="60" text-anchor="middle" fill="#9f1239" font-size="9.8" font-weight="bold">current / field E</text>
+  <text x="744" y="69" text-anchor="end" fill="#1e3a8a" font-size="10" font-weight="bold">cathode (&#8722;)</text>
+
+  <!-- Step 1: Before switching bonds -->
+  <text x="577" y="92" text-anchor="middle" fill="#475569" font-size="10" font-weight="bold">1. Polarized chain (intramolecular bond weakened)</text>
+  <line x1="436" y1="122" x2="460" y2="122" stroke="#334155" stroke-width="3.2"/><circle cx="434" cy="122" r="11.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="434" y="125.5" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="bold">O</text><circle cx="462" cy="122" r="9.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="462" y="125.5" text-anchor="middle" fill="#1e3a8a" font-size="9" font-weight="bold">H</text><text x="448" y="106" text-anchor="middle" fill="#64748b" font-size="8.8">A</text><line x1="473" y1="122" x2="499" y2="122" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="514" y1="122" x2="538" y2="122" stroke="#334155" stroke-width="3.2"/><circle cx="512" cy="122" r="11.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="512" y="125.5" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="bold">O</text><circle cx="540" cy="122" r="9.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="540" y="125.5" text-anchor="middle" fill="#1e3a8a" font-size="9" font-weight="bold">H</text><text x="526" y="106" text-anchor="middle" fill="#64748b" font-size="8.8">B</text><line x1="551" y1="122" x2="577" y2="122" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="592" y1="122" x2="616" y2="122" stroke="#334155" stroke-width="3.2"/><circle cx="590" cy="122" r="11.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="590" y="125.5" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="bold">O</text><circle cx="618" cy="122" r="9.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="618" y="125.5" text-anchor="middle" fill="#1e3a8a" font-size="9" font-weight="bold">H</text><text x="604" y="106" text-anchor="middle" fill="#64748b" font-size="8.8">C</text><line x1="629" y1="122" x2="655" y2="122" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="670" y1="122" x2="694" y2="122" stroke="#334155" stroke-width="3.2"/><circle cx="668" cy="122" r="11.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="668" y="125.5" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="bold">O</text><circle cx="696" cy="122" r="9.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="696" y="125.5" text-anchor="middle" fill="#1e3a8a" font-size="9" font-weight="bold">H</text><text x="682" y="106" text-anchor="middle" fill="#64748b" font-size="8.8">D</text>
+
+  <!-- Down arrow -->
+  <line x1="577" y1="146" x2="577" y2="173" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arrDark2)"/>
+  <text x="588" y="164" fill="#475569" font-size="9.5">break &amp; swap partners</text>
+
+  <!-- Step 2: After exchange -->
+  <text x="577" y="191" text-anchor="middle" fill="#475569" font-size="10" font-weight="bold">2. Products appear only at limiting boundaries</text>
+  <circle cx="426" cy="219" r="11.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/><text x="426" y="222.5" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="bold">O</text><text x="426" y="243" text-anchor="middle" fill="#9f1239" font-size="8" font-weight="bold">to anode</text><line x1="480" y1="219" x2="504" y2="219" stroke="#0d9488" stroke-width="3.2"/><circle cx="479" cy="219" r="9.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="479" y="222.5" text-anchor="middle" fill="#1e3a8a" font-size="9" font-weight="bold">H</text><circle cx="505" cy="219" r="11.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="505" y="222.5" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="bold">O</text><line x1="566" y1="219" x2="590" y2="219" stroke="#0d9488" stroke-width="3.2"/><circle cx="565" cy="219" r="9.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="565" y="222.5" text-anchor="middle" fill="#1e3a8a" font-size="9" font-weight="bold">H</text><circle cx="591" cy="219" r="11.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="591" y="222.5" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="bold">O</text><line x1="652" y1="219" x2="676" y2="219" stroke="#0d9488" stroke-width="3.2"/><circle cx="651" cy="219" r="9.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="651" y="222.5" text-anchor="middle" fill="#1e3a8a" font-size="9" font-weight="bold">H</text><circle cx="677" cy="219" r="11.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="677" y="222.5" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="bold">O</text><circle cx="728" cy="219" r="9.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/><text x="728" y="222.5" text-anchor="middle" fill="#1e3a8a" font-size="9" font-weight="bold">H</text><text x="724" y="243" text-anchor="middle" fill="#1e3a8a" font-size="8" font-weight="bold">to cathode</text>
+
+  <!-- Bottom note flagging Daniell 1839 -->
+  <rect x="408" y="256" width="338" height="44" rx="6" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.1"/>
+  <text x="577" y="274" text-anchor="middle" fill="#115e59" font-size="9.8" font-weight="bold">Note: Faraday illustrated water (H-O) directly.</text>
+  <text x="577" y="290" text-anchor="middle" fill="#475569" font-size="9.4">Daniell (1839) showed dissolved salt ions carry the current.</text>
+</svg>

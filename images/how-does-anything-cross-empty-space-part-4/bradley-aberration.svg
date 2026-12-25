@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="'Segoe UI', Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="ab-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="ab-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e11d48"/>
+    </marker>
+    <marker id="ab-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="760" height="340" rx="12" fill="#ffffff"/>
+
+  <!-- Panel (a): Bradley's aberration triangle -->
+  <rect x="20" y="16" width="335" height="308" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="187.5" y="42" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="14">(a) Bradley's Triangle (1728)</text>
+
+  <!-- True ray CA -->
+  <line x1="158" y1="88" x2="158" y2="252" stroke="#2563eb" stroke-width="2.6" marker-end="url(#ab-b)"/>
+  <!-- Observer motion BA (leftward) -->
+  <line x1="232" y1="258" x2="164" y2="258" stroke="#e11d48" stroke-width="2.6" marker-end="url(#ab-r)"/>
+  <!-- Apparent direction BC -->
+  <line x1="232" y1="258" x2="160" y2="92" stroke="#059669" stroke-width="2.4" stroke-dasharray="6,4" marker-end="url(#ab-g)"/>
+  <!-- Right angle mark at A -->
+  <polyline points="158,246 170,246 170,258" fill="none" stroke="#64748b" stroke-width="1.3"/>
+  <!-- Angle arc at C -->
+  <path d="M 158.0,132.0 A 44,44 0 0,0 175.6,128.3" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="168" y="144" fill="#0f172a" font-weight="bold" font-size="12.5">&#945;</text>
+
+  <!-- Vertices -->
+  <circle cx="158" cy="88" r="3.8" fill="#0f172a"/>
+  <circle cx="158" cy="258" r="3.8" fill="#0f172a"/>
+  <circle cx="232" cy="258" r="3.8" fill="#0f172a"/>
+  <text x="148" y="84" text-anchor="end" fill="#0f172a" font-weight="bold" font-size="13">C</text>
+  <text x="168" y="84" fill="#475569" font-size="10.5">(true star ray)</text>
+  <text x="146" y="263" text-anchor="end" fill="#0f172a" font-weight="bold" font-size="13">A</text>
+  <text x="242" y="263" fill="#0f172a" font-weight="bold" font-size="13">B</text>
+
+  <!-- Edge labels -->
+  <text x="148" y="173.0" text-anchor="end" fill="#1d4ed8" font-weight="bold" font-size="11.5">light: c &#183; t</text>
+  <text x="148" y="188.0" text-anchor="end" fill="#475569" font-size="10.2">(falls C &#8594; A)</text>
+  <text x="195.0" y="277" text-anchor="middle" fill="#be123c" font-weight="bold" font-size="11.5">Earth: v &#183; t</text>
+  <text x="205.0" y="169.0" fill="#065f46" font-weight="bold" font-size="11.5">apparent</text>
+  <text x="205.0" y="184.0" fill="#065f46" font-size="10.5">tube axis BC</text>
+
+  <!-- General law box -->
+  <rect x="34" y="286" width="307" height="27" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="187.5" y="304" text-anchor="middle" fill="#0f172a" font-size="10.8">General law: sin &#945; / sin &#952;<tspan dy="2.5" font-size="78%">vis</tspan><tspan dy="-2.5">&#8203;</tspan> = v / c  (max &#954; = 20.496&#8243;)</text>
+
+  <!-- Panel (b): Moving telescope physical picture -->
+  <rect x="373" y="16" width="367" height="308" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="556.5" y="42" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="14">(b) Why the Telescope Tilts Forward</text>
+
+  <!-- Incoming vertical starlight rays -->
+  <line x1="495" y1="62" x2="495" y2="88" stroke="#2563eb" stroke-width="2" marker-end="url(#ab-b)"/>
+  <text x="510" y="75" fill="#1d4ed8" font-size="10.8" font-weight="bold">starlight from zenith</text>
+
+  <!-- Telescope snapshots: t=0, t=0.5dt, t=dt -->
+  <polygon points="554.9,256.4 575.1,247.6 505.1,87.6 484.9,96.4" fill="#dbeafe" fill-opacity="0.45" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <polygon points="519.9,256.4 540.1,247.6 470.1,87.6 449.9,96.4" fill="#e2e8f0" fill-opacity="0.45" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <polygon points="484.9,256.4 505.1,247.6 435.1,87.6 414.9,96.4" fill="#d1fae5" fill-opacity="0.7" stroke="#059669" stroke-width="2"/>
+
+  <!-- Vertical light path inside moving tube -->
+  <line x1="495" y1="92" x2="495" y2="252" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <!-- Photon dot at t=0, t=0.5, t=1 -->
+  <circle cx="495" cy="92" r="4.5" fill="#2563eb"/>
+  <circle cx="495" cy="172" r="4.5" fill="#2563eb"/>
+  <circle cx="495" cy="252" r="4.5" fill="#2563eb"/>
+
+  <!-- Motion labels -->
+  <text x="578" y="220" fill="#475569" font-size="10.5" font-weight="bold">t = 0</text>
+  <text x="578" y="233" fill="#64748b" font-size="9.8">(enters lens)</text>
+  <text x="415" y="138" text-anchor="end" fill="#065f46" font-size="10.5" font-weight="bold">t = &#916;t</text>
+  <text x="415" y="151" text-anchor="end" fill="#065f46" font-size="9.8">(hits eye)</text>
+
+  <!-- Eyepiece motion arrow -->
+  <line x1="565" y1="266" x2="500" y2="266" stroke="#e11d48" stroke-width="2.4" marker-end="url(#ab-r)"/>
+  <text x="532" y="280" text-anchor="middle" fill="#be123c" font-size="10.6" font-weight="bold">Earth velocity v (exaggerated)</text>
+
+  <!-- Bottom note -->
+  <rect x="383" y="286" width="347" height="27" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="556.5" y="303.5" text-anchor="middle" fill="#334155" font-size="9.8">Bradley (1728): 20.2&#8243; &#8594; Sun-Earth light time 8m 12s (true: 8m 19s)</text>
+</svg>

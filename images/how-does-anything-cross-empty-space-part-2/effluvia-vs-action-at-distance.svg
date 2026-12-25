@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" font-family="'Segoe UI', Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e11d48"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="780" height="340" rx="12" fill="#ffffff"/>
+
+  <!-- ================= LEFT PANEL: EFFLUVIA MODEL ================= -->
+  <rect x="20" y="18" width="358" height="304" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="199" y="44" text-anchor="middle" fill="#b45309" font-weight="bold" font-size="14.5">(a) Earlier view: Electric effluvia</text>
+
+  <!-- Outer diffuse atmosphere of effluvia (centered at 176,158, r=86 -> reaches x=262!) -->
+  <circle cx="176" cy="158" r="86" fill="#fef3c7" fill-opacity="0.65" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <circle cx="176" cy="158" r="58" fill="#fde68a" fill-opacity="0.45"/>
+
+  <!-- Effluvia particles drifting outward -->
+  <g fill="#d97706" opacity="0.75">
+    <circle cx="122" cy="112" r="2.7"/>
+    <circle cx="222" cy="108" r="2.5"/>
+    <circle cx="110" cy="164" r="2.6"/>
+    <circle cx="144" cy="216" r="2.5"/>
+    <circle cx="212" cy="206" r="2.7"/>
+    <circle cx="176" cy="86"  r="2.4"/>
+    <circle cx="178" cy="228" r="2.4"/>
+  </g>
+
+  <!-- Charged sphere -->
+  <circle cx="152" cy="158" r="30" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="152" y="163" text-anchor="middle" fill="#1e3a8a" font-weight="bold" font-size="12.5">charged</text>
+
+  <!-- Label for atmosphere -->
+  <text x="176" y="66" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="bold">invisible atmosphere</text>
+
+  <!-- Dust INSIDE the atmosphere (x=220..258, strictly inside r=86 rim at x=262!) -->
+  <rect x="220" y="142" width="38" height="32" rx="5" fill="#e2e8f0" stroke="#64748b" stroke-width="1.6"/>
+  <text x="239" y="162" text-anchor="middle" fill="#334155" font-size="11" font-weight="bold">dust</text>
+  <!-- Pull arrow pointing LEFT toward charged sphere -->
+  <line x1="216" y1="158" x2="188" y2="158" stroke="#d97706" stroke-width="2.4" marker-end="url(#arr-amber)"/>
+  <text x="312" y="154" text-anchor="middle" fill="#b45309" font-size="11" font-weight="bold">pulled by</text>
+  <text x="312" y="168" text-anchor="middle" fill="#b45309" font-size="11" font-weight="bold">direct contact</text>
+
+  <!-- Left panel caption -->
+  <text x="199" y="274" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">Force needs a material cloud touching both.</text>
+  <text x="199" y="295" text-anchor="middle" fill="#475569" font-size="12">Hard to reconcile with air blocking the fluid.</text>
+
+  <!-- ================= RIGHT PANEL: ACTION AT A DISTANCE ================= -->
+  <rect x="402" y="18" width="358" height="304" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="581" y="44" text-anchor="middle" fill="#2563eb" font-weight="bold" font-size="14.5">(b) After Aepinus: Action at a distance</text>
+
+  <!-- Empty air background note -->
+  <text x="581" y="80" text-anchor="middle" fill="#64748b" font-size="11.5" font-style="italic">air blocks the electric fluid itself</text>
+
+  <!-- Conductor 1 with thin surface charge ring -->
+  <circle cx="476" cy="158" r="36" fill="#2563eb" fill-opacity="0.16" stroke="#2563eb" stroke-width="4.5"/>
+  <circle cx="476" cy="158" r="30" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="476" y="154" text-anchor="middle" fill="#1e3a8a" font-weight="bold" font-size="11">surface</text>
+  <text x="476" y="168" text-anchor="middle" fill="#1e3a8a" font-weight="bold" font-size="11">layer only</text>
+
+  <!-- Symmetric + signs along the outer rim (higher on right facing induced -) -->
+  <g fill="#1d4ed8" font-weight="bold" font-size="13" text-anchor="middle">
+    <text x="476" y="116">+</text>
+    <text x="476" y="209">+</text>
+    <text x="431" y="163">+</text>
+    <text x="508" y="132">+</text>
+    <text x="508" y="191">+</text>
+  </g>
+
+  <!-- Conductor 2 (initially neutral) showing electrostatic induction -->
+  <circle cx="696" cy="158" r="30" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+  <text x="676" y="163" text-anchor="middle" fill="#e11d48" font-weight="bold" font-size="16">&#8722;</text>
+  <text x="716" y="163" text-anchor="middle" fill="#2563eb" font-weight="bold" font-size="13">+</text>
+  <text x="696" y="207" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">induced charges</text>
+
+  <!-- Mutual ATTRACTIVE force arrows across empty gap (no anachronistic 1/r^2!) -->
+  <line x1="522" y1="158" x2="658" y2="158" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <!-- Pull on left sphere (rightward) & pull on right sphere (leftward) -->
+  <line x1="522" y1="158" x2="562" y2="158" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+  <line x1="658" y1="158" x2="618" y2="158" stroke="#e11d48" stroke-width="2.4" marker-end="url(#arr-rose)"/>
+  <text x="590" y="140" text-anchor="middle" fill="#1d4ed8" font-size="11.5" font-weight="bold">net attraction</text>
+  <text x="590" y="178" text-anchor="middle" fill="#64748b" font-size="9.5">decreases with distance</text>
+  <text x="590" y="191" text-anchor="middle" fill="#64748b" font-size="9">(not yet 1/r&#178; for Aepinus)</text>
+
+  <!-- Right panel caption -->
+  <text x="581" y="274" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">Charge stays on surfaces; force jumps the gap.</text>
+  <text x="581" y="295" text-anchor="middle" fill="#475569" font-size="12">Explains air capacitors and induction directly.</text>
+</svg>

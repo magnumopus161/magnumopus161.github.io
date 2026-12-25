@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" font-family="'Segoe UI', Arial, sans-serif" font-size="12">
+  <rect width="780" height="330" rx="12" fill="#ffffff"/>
+
+  <!-- Panel (a): Paramagnetic vs Diamagnetic -->
+  <rect x="18" y="16" width="366" height="298" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="201" y="40" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.5">(a) Paramagnet vs. Diamagnet (1845)</text>
+
+  <text x="114" y="68" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="bold">Paramagnet (&#956;<tspan dy="3" font-size="76%">r</tspan><tspan dy="-3">&#8203;</tspan> &gt; 1)</text>
+  <text x="114" y="82" text-anchor="middle" fill="#64748b" font-size="9">lines crowd in</text>
+  <polygon points="36,112 58,128 58,176 36,192" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/>
+  <text x="45" y="156" text-anchor="middle" fill="#9f1239" font-size="11.5" font-weight="bold">N</text>
+  <polygon points="192,112 170,128 170,176 192,192" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="183" y="156" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="bold">S</text>
+  <path d="M 56,116 C 78,116 86,131.1 114,131.1 C 142,131.1 150,116 172,116" fill="none" stroke="#0d9488" stroke-width="1.6"/><path d="M 56,134 C 78,134 86,144.4 114,144.4 C 142,144.4 150,134 172,134" fill="none" stroke="#0d9488" stroke-width="1.6"/><line x1="56" y1="152" x2="172" y2="152" stroke="#0d9488" stroke-width="1.8"/><path d="M 56,170 C 78,170 86,159.6 114,159.6 C 142,159.6 150,170 172,170" fill="none" stroke="#0d9488" stroke-width="1.6"/><path d="M 56,188 C 78,188 86,172.9 114,172.9 C 142,172.9 150,188 172,188" fill="none" stroke="#0d9488" stroke-width="1.6"/>
+  <rect x="83" y="139" width="62" height="26" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="1.8"/>
+  <text x="114" y="156" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="bold">iron / O<tspan dy="3" font-size="76%">2</tspan><tspan dy="-3">&#8203;</tspan></text>
+  <text x="114" y="220" text-anchor="middle" fill="#9f1239" font-size="10.2" font-weight="bold">aligns AXIALLY</text>
+  <text x="114" y="235" text-anchor="middle" fill="#475569" font-size="9.2">pulled to stronger B</text>
+
+  <line x1="204" y1="60" x2="204" y2="248" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+  <text x="294" y="68" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="bold">Diamagnet (&#956;<tspan dy="3" font-size="76%">r</tspan><tspan dy="-3">&#8203;</tspan> &lt; 1)</text>
+  <text x="294" y="82" text-anchor="middle" fill="#64748b" font-size="9">lines bend around</text>
+  <polygon points="216,112 238,128 238,176 216,192" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/>
+  <text x="225" y="156" text-anchor="middle" fill="#9f1239" font-size="11.5" font-weight="bold">N</text>
+  <polygon points="372,112 350,128 350,176 372,192" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="363" y="156" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="bold">S</text>
+  <path d="M 238,128 C 260,128 276,102 294,102 C 312,102 328,128 350,128" fill="none" stroke="#0d9488" stroke-width="1.5"/><path d="M 238,139 C 260,139 276,111 294,111 C 312,111 328,139 350,139" fill="none" stroke="#0d9488" stroke-width="1.5"/><path d="M 238,148 C 260,148 276,118 294,118 C 312,118 328,148 350,148" fill="none" stroke="#0d9488" stroke-width="1.5"/><path d="M 238,156 C 260,156 276,186 294,186 C 312,186 328,156 350,156" fill="none" stroke="#0d9488" stroke-width="1.5"/><path d="M 238,165 C 260,165 276,193 294,193 C 312,193 328,165 350,165" fill="none" stroke="#0d9488" stroke-width="1.5"/><path d="M 238,176 C 260,176 276,202 294,202 C 312,202 328,176 350,176" fill="none" stroke="#0d9488" stroke-width="1.5"/>
+  <rect x="281" y="124" width="26" height="56" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+  <text x="294" y="156" text-anchor="middle" fill="#92400e" font-size="9" font-weight="bold">Bi</text>
+  <text x="294" y="220" text-anchor="middle" fill="#1e3a8a" font-size="10.2" font-weight="bold">aligns EQUATORIALLY</text>
+  <text x="294" y="235" text-anchor="middle" fill="#475569" font-size="9.2">pushed to weaker B</text>
+
+  <rect x="34" y="256" width="334" height="44" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="201" y="274" text-anchor="middle" fill="#1e3a8a" font-size="9.8" font-weight="bold">Heavy glass &amp; bismuth move from strong to weak field.</text>
+  <text x="201" y="290" text-anchor="middle" fill="#475569" font-size="9.4">Modern cause: induced opposing atomic orbital currents.</text>
+
+  <!-- Panel (b): Magnecrystallic Force in Uniform Field -->
+  <rect x="400" y="16" width="362" height="298" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="581" y="40" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.5">(b) Crystals in Uniform Field (1847-1848)</text>
+
+  <text x="581" y="68" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="bold">uniform B (zero field gradient: no net push)</text>
+  <line x1="430" y1="104" x2="732" y2="104" stroke="#0d9488" stroke-width="1.35"/><polygon points="724,104 716,101 716,107" fill="#0d9488"/><line x1="430" y1="124" x2="732" y2="124" stroke="#0d9488" stroke-width="1.35"/><polygon points="724,124 716,121 716,127" fill="#0d9488"/><line x1="430" y1="144" x2="732" y2="144" stroke="#0d9488" stroke-width="1.35"/><polygon points="724,144 716,141 716,147" fill="#0d9488"/><line x1="430" y1="164" x2="732" y2="164" stroke="#0d9488" stroke-width="1.35"/><polygon points="724,164 716,161 716,167" fill="#0d9488"/><line x1="430" y1="184" x2="732" y2="184" stroke="#0d9488" stroke-width="1.35"/><polygon points="724,184 716,181 716,187" fill="#0d9488"/><line x1="430" y1="204" x2="732" y2="204" stroke="#0d9488" stroke-width="1.35"/><polygon points="724,204 716,201 716,207" fill="#0d9488"/>
+
+  <!-- Left crystal: Bismuth (Faraday 1848) -->
+  <rect x="466" y="117" width="76" height="74" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <line x1="469" y1="154" x2="539" y2="154" stroke="#b45309" stroke-width="3" stroke-dasharray="6 3"/>
+  <text x="504" y="140" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="bold">Bismuth</text>
+  <text x="504" y="172" text-anchor="middle" fill="#92400e" font-size="8.4">least negative &#967;</text>
+  <text x="504" y="226" text-anchor="middle" fill="#92400e" font-size="10" font-weight="bold">Faraday (1848)</text>
+  <text x="504" y="240" text-anchor="middle" fill="#475569" font-size="9.2">easy axis &#8741; B (axial)</text>
+
+  <!-- Right crystal: Calcite / Iceland spar (Plücker 1847) -->
+  <polygon points="658,116 698,136 678,192 638,172" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <line x1="668" y1="112" x2="668" y2="196" stroke="#0369a1" stroke-width="3" stroke-dasharray="6 3"/>
+  <text x="668" y="96" text-anchor="middle" fill="#0369a1" font-size="9" font-weight="bold">calcite c-axis</text>
+  <text x="668" y="226" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="bold">Pl&#252;cker (1847)</text>
+  <text x="668" y="240" text-anchor="middle" fill="#475569" font-size="9.2">optic axis &#8869; B (equatorial)</text>
+
+  <rect x="416" y="256" width="330" height="44" rx="6" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1"/>
+  <text x="581" y="274" text-anchor="middle" fill="#115e59" font-size="9.8" font-weight="bold">Both arise from anisotropic susceptibility &#967;&#8321; &#8800; &#967;&#8323;</text>
+  <text x="581" y="290" text-anchor="middle" fill="#475569" font-size="9.4">Faraday unified them via easy/hard "conduction" of B.</text>
+</svg>

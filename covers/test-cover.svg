@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="cover-sky" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#b9c8f2"/>
+      <stop offset="0.45" stop-color="#d9cdf5"/>
+      <stop offset="0.75" stop-color="#f6d7e6"/>
+      <stop offset="1" stop-color="#ffe7d6"/>
+    </linearGradient>
+    <radialGradient id="cover-glow">
+      <stop offset="0" stop-color="#fff6e3" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fff6e3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cover-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8aade" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ffe7d6" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#cover-sky)"/>
+
+  <g fill="#fff6e3" opacity="0.85">
+    <circle cx="120" cy="70" r="2"/><circle cx="320" cy="120" r="1.4"/>
+    <circle cx="470" cy="60" r="1.8"/><circle cx="620" cy="140" r="1.2"/>
+    <circle cx="180" cy="200" r="1.4"/><circle cx="1080" cy="90" r="2"/>
+    <circle cx="1010" cy="260" r="1.3"/><circle cx="760" cy="80" r="1.5"/>
+  </g>
+
+  <circle cx="900" cy="180" r="190" fill="url(#cover-glow)"/>
+  <circle cx="900" cy="180" r="70" fill="#fff6e3"/>
+  <circle cx="880" cy="162" r="11" fill="#e9dcff" opacity="0.35"/>
+  <circle cx="918" cy="196" r="7" fill="#e9dcff" opacity="0.3"/>
+
+  <g fill="#ffffff" opacity="0.35">
+    <ellipse cx="260" cy="240" rx="150" ry="20"/>
+    <ellipse cx="350" cy="226" rx="90" ry="14"/>
+    <ellipse cx="1020" cy="330" rx="140" ry="16"/>
+  </g>
+
+  <path d="M0 470 L 120 380 L 220 450 L 330 360 L 450 460 L 560 390 L 670 470 L 790 380 L 900 460 L 1020 390 L 1140 470 L 1200 430 L 1200 630 L 0 630 Z" fill="#c7cdf0"/>
+  <path d="M0 520 C 160 480 320 530 480 510 C 640 490 800 540 960 515 C 1080 495 1140 525 1200 505 L 1200 630 L 0 630 Z" fill="#a8aade"/>
+  <rect y="520" width="1200" height="110" fill="url(#cover-water)"/>
+
+  <ellipse cx="900" cy="560" rx="52" ry="34" fill="#fff6e3" opacity="0.25"/>
+
+  <g fill="#5f4e78">
+    <g transform="translate(840 460)">
+      <path d="M-24 10 Q 52 -8 128 10 L 128 26 Q 52 8 -24 26 Z"/>
+      <path d="M-10 30 Q 52 16 114 30 L 114 40 Q 52 26 -10 40 Z"/>
+      <rect x="8" y="40" width="13" height="80"/>
+      <rect x="99" y="40" width="13" height="80"/>
+      <rect x="0" y="53" width="120" height="9"/>
+    </g>
+  </g>
+
+  <g fill="none" stroke="#5f4e78" stroke-linecap="round">
+    <path d="M-20 34 C 90 24 170 64 250 48" stroke-width="7"/>
+    <path d="M60 46 C 88 82 118 92 156 106" stroke-width="3.4"/>
+    <path d="M186 56 C 210 84 244 94 274 90" stroke-width="2.6"/>
+  </g>
+
+  <g fill="#ffb7cf">
+    <g transform="translate(62 46) scale(1.6)">
+      <circle cx="0" cy="-7" r="5.2"/><circle cx="6.6" cy="-2" r="5.2"/><circle cx="4" cy="6" r="5.2"/><circle cx="-4" cy="6" r="5.2"/><circle cx="-6.6" cy="-2" r="5.2"/>
+      <circle cx="0" cy="0" r="3" fill="#fff6e3"/>
+    </g>
+    <g transform="translate(160 76) scale(1.2)">
+      <circle cx="0" cy="-7" r="5.2"/><circle cx="6.6" cy="-2" r="5.2"/><circle cx="4" cy="6" r="5.2"/><circle cx="-4" cy="6" r="5.2"/><circle cx="-6.6" cy="-2" r="5.2"/>
+      <circle cx="0" cy="0" r="3" fill="#fff6e3"/>
+    </g>
+    <g transform="translate(250 54) scale(1.4)">
+      <circle cx="0" cy="-7" r="5.2"/><circle cx="6.6" cy="-2" r="5.2"/><circle cx="4" cy="6" r="5.2"/><circle cx="-4" cy="6" r="5.2"/><circle cx="-6.6" cy="-2" r="5.2"/>
+      <circle cx="0" cy="0" r="3" fill="#fff6e3"/>
+    </g>
+  </g>
+</svg>

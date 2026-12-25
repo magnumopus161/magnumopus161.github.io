@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 415" font-family="'Segoe UI', Arial, sans-serif" font-size="12">
+  <defs>
+    <marker id="v-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="v-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e11d48"/>
+    </marker>
+    <marker id="v-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#d97706"/>
+    </marker>
+    <marker id="v-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#059669"/>
+    </marker>
+    <marker id="v-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="800" height="415" rx="12" fill="#ffffff"/>
+
+  <!-- LEFT PANEL: Hexagonal vortex cells + idle wheels -->
+  <rect x="20" y="16" width="490" height="383" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="265" y="41" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.8">(a) Maxwell's Vortex Cells &amp; Idle Wheels (1861-62)</text>
+  <text x="265" y="59" text-anchor="middle" fill="#475569" font-size="10.8">Rolling without slipping between elastic vortices (after Phil. Mag. 1861)</text>
+
+<rect x="66" y="144.0" width="350" height="13.5" rx="3" fill="#fef3c7" fill-opacity="0.9"/>
+<text x="58" y="155" text-anchor="end" fill="#b45309" font-size="11" font-weight="bold">p</text>
+<text x="422" y="155" text-anchor="start" fill="#b45309" font-size="11" font-weight="bold">q</text>
+<line x1="438" y1="150.7" x2="486" y2="150.7" stroke="#d97706" stroke-width="2.4" marker-end="url(#v-amber)"/>
+<text x="462" y="142" text-anchor="middle" fill="#b45309" font-size="9.5" font-weight="bold">current s</text>
+<text x="58" y="224" text-anchor="end" fill="#475569" font-size="10.5" font-weight="bold">r</text>
+<text x="427" y="224" text-anchor="start" fill="#475569" font-size="10.5" font-weight="bold">u</text>
+<text x="464" y="223" text-anchor="middle" fill="#475569" font-size="9.2">idle wheels</text>
+<text x="464" y="234" text-anchor="middle" fill="#64748b" font-size="8.7">(s = 0)</text>
+<text x="58" y="120" text-anchor="end" fill="#1d4ed8" font-size="10.5" font-weight="bold">g-h</text>
+<text x="58" y="189" text-anchor="end" fill="#be123c" font-size="10.5" font-weight="bold">k-l</text>
+<text x="58" y="259" text-anchor="end" fill="#be123c" font-size="10.5" font-weight="bold">m-n</text>
+<polygon points="142.0,116.0 126.0,143.7 94.0,143.7 78.0,116.0 94.0,88.3 126.0,88.3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 124.0,109.4 A 15.5,15.5 0 0 0 96.0,109.4" fill="none" stroke="#2563eb" stroke-width="1.9" marker-end="url(#v-blue)"/><path d="M 96.0,122.6 A 15.5,15.5 0 0 0 124.0,122.6" fill="none" stroke="#2563eb" stroke-width="1.9" marker-end="url(#v-blue)"/>
+<text x="110" y="120.5" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="bold">+</text>
+<polygon points="230.0,116.0 214.0,143.7 182.0,143.7 166.0,116.0 182.0,88.3 214.0,88.3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 212.0,109.4 A 15.5,15.5 0 0 0 184.0,109.4" fill="none" stroke="#2563eb" stroke-width="1.9" marker-end="url(#v-blue)"/><path d="M 184.0,122.6 A 15.5,15.5 0 0 0 212.0,122.6" fill="none" stroke="#2563eb" stroke-width="1.9" marker-end="url(#v-blue)"/>
+<text x="198" y="120.5" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="bold">+</text>
+<polygon points="318.0,116.0 302.0,143.7 270.0,143.7 254.0,116.0 270.0,88.3 302.0,88.3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 300.0,109.4 A 15.5,15.5 0 0 0 272.0,109.4" fill="none" stroke="#2563eb" stroke-width="1.9" marker-end="url(#v-blue)"/><path d="M 272.0,122.6 A 15.5,15.5 0 0 0 300.0,122.6" fill="none" stroke="#2563eb" stroke-width="1.9" marker-end="url(#v-blue)"/>
+<text x="286" y="120.5" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="bold">+</text>
+<polygon points="406.0,116.0 390.0,143.7 358.0,143.7 342.0,116.0 358.0,88.3 390.0,88.3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<path d="M 388.0,109.4 A 15.5,15.5 0 0 0 360.0,109.4" fill="none" stroke="#2563eb" stroke-width="1.9" marker-end="url(#v-blue)"/><path d="M 360.0,122.6 A 15.5,15.5 0 0 0 388.0,122.6" fill="none" stroke="#2563eb" stroke-width="1.9" marker-end="url(#v-blue)"/>
+<text x="374" y="120.5" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="bold">+</text>
+<text x="462" y="120" text-anchor="middle" fill="#1e3a8a" font-size="9.5" font-weight="bold">H out (&#8857;)</text>
+<polygon points="142.0,185.4 126.0,213.1 94.0,213.1 78.0,185.4 94.0,157.7 126.0,157.7" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+<path d="M 96.0,178.8 A 15.5,15.5 0 0 1 124.0,178.8" fill="none" stroke="#e11d48" stroke-width="1.9" marker-end="url(#v-rose)"/><path d="M 124.0,192.0 A 15.5,15.5 0 0 1 96.0,192.0" fill="none" stroke="#e11d48" stroke-width="1.9" marker-end="url(#v-rose)"/>
+<text x="110" y="189.9" text-anchor="middle" fill="#9f1239" font-size="14" font-weight="bold">&#8722;</text>
+<polygon points="230.0,185.4 214.0,213.1 182.0,213.1 166.0,185.4 182.0,157.7 214.0,157.7" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+<path d="M 184.0,178.8 A 15.5,15.5 0 0 1 212.0,178.8" fill="none" stroke="#e11d48" stroke-width="1.9" marker-end="url(#v-rose)"/><path d="M 212.0,192.0 A 15.5,15.5 0 0 1 184.0,192.0" fill="none" stroke="#e11d48" stroke-width="1.9" marker-end="url(#v-rose)"/>
+<text x="198" y="189.9" text-anchor="middle" fill="#9f1239" font-size="14" font-weight="bold">&#8722;</text>
+<polygon points="318.0,185.4 302.0,213.1 270.0,213.1 254.0,185.4 270.0,157.7 302.0,157.7" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+<path d="M 272.0,178.8 A 15.5,15.5 0 0 1 300.0,178.8" fill="none" stroke="#e11d48" stroke-width="1.9" marker-end="url(#v-rose)"/><path d="M 300.0,192.0 A 15.5,15.5 0 0 1 272.0,192.0" fill="none" stroke="#e11d48" stroke-width="1.9" marker-end="url(#v-rose)"/>
+<text x="286" y="189.9" text-anchor="middle" fill="#9f1239" font-size="14" font-weight="bold">&#8722;</text>
+<polygon points="406.0,185.4 390.0,213.1 358.0,213.1 342.0,185.4 358.0,157.7 390.0,157.7" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+<path d="M 360.0,178.8 A 15.5,15.5 0 0 1 388.0,178.8" fill="none" stroke="#e11d48" stroke-width="1.9" marker-end="url(#v-rose)"/><path d="M 388.0,192.0 A 15.5,15.5 0 0 1 360.0,192.0" fill="none" stroke="#e11d48" stroke-width="1.9" marker-end="url(#v-rose)"/>
+<text x="374" y="189.9" text-anchor="middle" fill="#9f1239" font-size="14" font-weight="bold">&#8722;</text>
+<text x="462" y="189.4" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="bold">H in (&#8855;)</text>
+<polygon points="142.0,254.8 126.0,282.5 94.0,282.5 78.0,254.8 94.0,227.1 126.0,227.1" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+<path d="M 96.0,248.2 A 15.5,15.5 0 0 1 124.0,248.2" fill="none" stroke="#e11d48" stroke-width="1.9" marker-end="url(#v-rose)"/><path d="M 124.0,261.4 A 15.5,15.5 0 0 1 96.0,261.4" fill="none" stroke="#e11d48" stroke-width="1.9" marker-end="url(#v-rose)"/>
+<text x="110" y="259.3" text-anchor="middle" fill="#9f1239" font-size="14" font-weight="bold">&#8722;</text>
+<polygon points="230.0,254.8 214.0,282.5 182.0,282.5 166.0,254.8 182.0,227.1 214.0,227.1" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+<path d="M 184.0,248.2 A 15.5,15.5 0 0 1 212.0,248.2" fill="none" stroke="#e11d48" stroke-width="1.9" marker-end="url(#v-rose)"/><path d="M 212.0,261.4 A 15.5,15.5 0 0 1 184.0,261.4" fill="none" stroke="#e11d48" stroke-width="1.9" marker-end="url(#v-rose)"/>
+<text x="198" y="259.3" text-anchor="middle" fill="#9f1239" font-size="14" font-weight="bold">&#8722;</text>
+<polygon points="318.0,254.8 302.0,282.5 270.0,282.5 254.0,254.8 270.0,227.1 302.0,227.1" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+<path d="M 272.0,248.2 A 15.5,15.5 0 0 1 300.0,248.2" fill="none" stroke="#e11d48" stroke-width="1.9" marker-end="url(#v-rose)"/><path d="M 300.0,261.4 A 15.5,15.5 0 0 1 272.0,261.4" fill="none" stroke="#e11d48" stroke-width="1.9" marker-end="url(#v-rose)"/>
+<text x="286" y="259.3" text-anchor="middle" fill="#9f1239" font-size="14" font-weight="bold">&#8722;</text>
+<polygon points="406.0,254.8 390.0,282.5 358.0,282.5 342.0,254.8 358.0,227.1 390.0,227.1" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+<path d="M 360.0,248.2 A 15.5,15.5 0 0 1 388.0,248.2" fill="none" stroke="#e11d48" stroke-width="1.9" marker-end="url(#v-rose)"/><path d="M 388.0,261.4 A 15.5,15.5 0 0 1 360.0,261.4" fill="none" stroke="#e11d48" stroke-width="1.9" marker-end="url(#v-rose)"/>
+<text x="374" y="259.3" text-anchor="middle" fill="#9f1239" font-size="14" font-weight="bold">&#8722;</text>
+<text x="462" y="258.8" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="bold">H in (&#8855;)</text>
+<circle cx="110" cy="150.7" r="7.0" fill="#f59e0b" stroke="#92400e" stroke-width="1.4"/>
+<circle cx="110" cy="150.7" r="1.8" fill="#78350f"/>
+<circle cx="154" cy="150.7" r="7.0" fill="#f59e0b" stroke="#92400e" stroke-width="1.4"/>
+<circle cx="154" cy="150.7" r="1.8" fill="#78350f"/>
+<circle cx="198" cy="150.7" r="7.0" fill="#f59e0b" stroke="#92400e" stroke-width="1.4"/>
+<circle cx="198" cy="150.7" r="1.8" fill="#78350f"/>
+<circle cx="242" cy="150.7" r="7.0" fill="#f59e0b" stroke="#92400e" stroke-width="1.4"/>
+<circle cx="242" cy="150.7" r="1.8" fill="#78350f"/>
+<circle cx="286" cy="150.7" r="7.0" fill="#f59e0b" stroke="#92400e" stroke-width="1.4"/>
+<circle cx="286" cy="150.7" r="1.8" fill="#78350f"/>
+<circle cx="330" cy="150.7" r="7.0" fill="#f59e0b" stroke="#92400e" stroke-width="1.4"/>
+<circle cx="330" cy="150.7" r="1.8" fill="#78350f"/>
+<circle cx="374" cy="150.7" r="7.0" fill="#f59e0b" stroke="#92400e" stroke-width="1.4"/>
+<circle cx="374" cy="150.7" r="1.8" fill="#78350f"/>
+<line x1="123" y1="150.7" x2="140" y2="150.7" stroke="#92400e" stroke-width="1.4" marker-end="url(#v-amber)"/>
+<line x1="167" y1="150.7" x2="184" y2="150.7" stroke="#92400e" stroke-width="1.4" marker-end="url(#v-amber)"/>
+<line x1="211" y1="150.7" x2="228" y2="150.7" stroke="#92400e" stroke-width="1.4" marker-end="url(#v-amber)"/>
+<line x1="255" y1="150.7" x2="272" y2="150.7" stroke="#92400e" stroke-width="1.4" marker-end="url(#v-amber)"/>
+<line x1="299" y1="150.7" x2="316" y2="150.7" stroke="#92400e" stroke-width="1.4" marker-end="url(#v-amber)"/>
+<line x1="343" y1="150.7" x2="360" y2="150.7" stroke="#92400e" stroke-width="1.4" marker-end="url(#v-amber)"/>
+<circle cx="110" cy="220.1" r="7.0" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>
+<path d="M 113.8,217.6 A 4.4,4.4 0 0 0 106.2,217.6" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+<polygon points="105.2,219.4 107.6,218.5 106.1,216.2" fill="#0f172a"/>
+<circle cx="154" cy="220.1" r="7.0" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>
+<circle cx="154" cy="220.1" r="1.5" fill="#475569"/>
+<circle cx="198" cy="220.1" r="7.0" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>
+<path d="M 201.8,217.6 A 4.4,4.4 0 0 0 194.2,217.6" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+<polygon points="193.2,219.4 195.6,218.5 194.1,216.2" fill="#0f172a"/>
+<circle cx="242" cy="220.1" r="7.0" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>
+<circle cx="242" cy="220.1" r="1.5" fill="#475569"/>
+<circle cx="286" cy="220.1" r="7.0" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>
+<path d="M 289.8,217.6 A 4.4,4.4 0 0 0 282.2,217.6" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+<polygon points="281.2,219.4 283.6,218.5 282.1,216.2" fill="#0f172a"/>
+<circle cx="330" cy="220.1" r="7.0" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>
+<circle cx="330" cy="220.1" r="1.5" fill="#475569"/>
+<circle cx="374" cy="220.1" r="7.0" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>
+<path d="M 377.8,217.6 A 4.4,4.4 0 0 0 370.2,217.6" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+<polygon points="369.2,219.4 371.6,218.5 370.1,216.2" fill="#0f172a"/>
+<circle cx="154" cy="116.0" r="5.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+<circle cx="154" cy="116.0" r="1.3" fill="#475569"/>
+<circle cx="242" cy="116.0" r="5.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+<circle cx="242" cy="116.0" r="1.3" fill="#475569"/>
+<circle cx="330" cy="116.0" r="5.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+<circle cx="330" cy="116.0" r="1.3" fill="#475569"/>
+<circle cx="154" cy="185.4" r="5.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+<circle cx="154" cy="185.4" r="1.3" fill="#475569"/>
+<circle cx="242" cy="185.4" r="5.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+<circle cx="242" cy="185.4" r="1.3" fill="#475569"/>
+<circle cx="330" cy="185.4" r="5.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+<circle cx="330" cy="185.4" r="1.3" fill="#475569"/>
+<circle cx="154" cy="254.8" r="5.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+<circle cx="154" cy="254.8" r="1.3" fill="#475569"/>
+<circle cx="242" cy="254.8" r="5.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+<circle cx="242" cy="254.8" r="1.3" fill="#475569"/>
+<circle cx="330" cy="254.8" r="5.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+<circle cx="330" cy="254.8" r="1.3" fill="#475569"/>
+  <rect x="42" y="301" width="446" height="82" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="58" y="321" fill="#b45309" font-size="11.2" font-weight="bold">Row p-q (curl H &#8800; 0): moving particles = electric current s</text>
+  <text x="58" y="338" fill="#334155" font-size="10.4">Upper CCW (+) bottom edges move &#8594;; lower CW (&#8722;) top edges move &#8594;.</text>
+  <text x="58" y="353" fill="#334155" font-size="10.4">By rolling without slipping, v<tspan dy="2" font-size="78%">center</tspan><tspan dy="-2">&#8203;</tspan> = (v<tspan dy="2" font-size="78%">top</tspan><tspan dy="-2">&#8203;</tspan> + v<tspan dy="2" font-size="78%">bot</tspan><tspan dy="-2">&#8203;</tspan>)/2 &#8658; <tspan font-weight="bold">4&#960;s = curl H</tspan>.</text>
+  <text x="58" y="372" fill="#475569" font-size="10.2">Row r-u (uniform H, curl H = 0): wheels spin in place as idle gears (s = 0).</text>
+
+  <!-- RIGHT PANEL: Elastic Distortion -> Displacement Current -->
+  <rect x="526" y="16" width="254" height="383" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="653" y="41" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.5">(b) Dielectric Cell Strain</text>
+  <text x="653" y="59" text-anchor="middle" fill="#475569" font-size="10.8">Origin of displacement current</text>
+
+  <!-- Sub-box 1: Unstrained cell (E = 0) -->
+  <rect x="544" y="74" width="218" height="104" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="653" y="93" text-anchor="middle" fill="#475569" font-size="11" font-weight="bold">1. Unstrained (E = 0, D = 0)</text>
+  <rect x="615" y="106" width="76" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="653" y1="106" x2="653" y2="150" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <!-- Idle wheels symmetrically centered -->
+  <circle cx="628" cy="106" r="5.5" fill="#f59e0b" stroke="#92400e" stroke-width="1.3"/>
+  <circle cx="653" cy="106" r="5.5" fill="#f59e0b" stroke="#92400e" stroke-width="1.3"/>
+  <circle cx="678" cy="106" r="5.5" fill="#f59e0b" stroke="#92400e" stroke-width="1.3"/>
+  <circle cx="628" cy="150" r="5.5" fill="#f59e0b" stroke="#92400e" stroke-width="1.3"/>
+  <circle cx="653" cy="150" r="5.5" fill="#f59e0b" stroke="#92400e" stroke-width="1.3"/>
+  <circle cx="678" cy="150" r="5.5" fill="#f59e0b" stroke="#92400e" stroke-width="1.3"/>
+  <text x="653" y="170" text-anchor="middle" fill="#64748b" font-size="9.8">particles at equilibrium</text>
+
+  <!-- Sub-box 2: Strained cell (E > 0) -->
+  <rect x="544" y="190" width="218" height="122" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="653" y="209" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">2. Electric field E applied</text>
+  <!-- Force E arrow pointing right -->
+  <line x1="564" y1="227" x2="606" y2="227" stroke="#e11d48" stroke-width="2.2" marker-end="url(#v-rose)"/>
+  <text x="585" y="221" text-anchor="middle" fill="#be123c" font-size="10.5" font-weight="bold">E</text>
+
+  <!-- Sheared parallelogram elastic vortex cell -->
+  <polygon points="628,236 704,236 690,280 614,280" fill="#d1fae5" stroke="#059669" stroke-width="1.8"/>
+  <line x1="666" y1="236" x2="652" y2="280" stroke="#6ee7b7" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <!-- Displaced top particles (shifted right +13 px!) -->
+  <circle cx="641" cy="236" r="5.5" fill="#f59e0b" stroke="#92400e" stroke-width="1.3"/>
+  <circle cx="666" cy="236" r="5.5" fill="#f59e0b" stroke="#92400e" stroke-width="1.3"/>
+  <circle cx="691" cy="236" r="5.5" fill="#f59e0b" stroke="#92400e" stroke-width="1.3"/>
+  <!-- Bottom particles pinned/lagging -->
+  <circle cx="627" cy="280" r="5.5" fill="#f59e0b" stroke="#92400e" stroke-width="1.3"/>
+  <circle cx="652" cy="280" r="5.5" fill="#f59e0b" stroke="#92400e" stroke-width="1.3"/>
+  <circle cx="677" cy="280" r="5.5" fill="#f59e0b" stroke="#92400e" stroke-width="1.3"/>
+  <!-- Displacement arrow D -->
+  <line x1="653" y1="224" x2="668" y2="224" stroke="#059669" stroke-width="2" marker-end="url(#v-green)"/>
+  <text x="676" y="227" fill="#065f46" font-size="10.2" font-weight="bold">D</text>
+  <text x="653" y="302" text-anchor="middle" fill="#334155" font-size="9.8">elastic restoring force balances E</text>
+
+  <!-- Summary formula box -->
+  <rect x="544" y="324" width="218" height="59" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.3"/>
+  <text x="653" y="343" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">D = E / (4&#960;c<tspan dy="2" font-size="78%">1</tspan><tspan dy="-2">&#178;</tspan>)</text>
+  <text x="653" y="360" text-anchor="middle" fill="#0f172a" font-size="10.2">Changing D = displacement current</text>
+  <text x="653" y="374" text-anchor="middle" fill="#334155" font-size="9.8">S = s + &#8706;D/&#8706;t  (emu) &#8658; div S = 0</text>
+</svg>

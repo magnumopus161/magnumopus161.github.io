@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 350" font-family="'Segoe UI', Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e11d48"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0d9488"/>
+    </marker>
+  </defs>
+
+  <rect width="780" height="350" rx="12" fill="#ffffff"/>
+
+  <!-- ================= PANEL (a): ROTATORY MAGNETISM ================= -->
+  <rect x="18" y="16" width="362" height="318" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="199" y="42" text-anchor="middle" fill="#1e3a8a" font-weight="bold" font-size="14">(a) Family 1: Magnetism is rotatory</text>
+  <text x="199" y="60" text-anchor="middle" fill="#475569" font-size="11.5">Thomson (1847, 1890) &amp; Maxwell (1861-2)</text>
+
+  <!-- Central cord (back arcs behind cord) -->
+  <path d="M 118,162 A 81,22 0 0 1 280,162" fill="none" stroke="#93c5fd" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M 142,162 A 57,15 0 0 1 256,162" fill="none" stroke="#60a5fa" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+  <!-- Embedded solid elastic cord -->
+  <rect x="191" y="78" width="16" height="162" rx="4" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+  <!-- Tangential drag arrows on cord (upward = linear electric force / velocity) -->
+  <line x1="199" y1="228" x2="199" y2="190" stroke="#e11d48" stroke-width="2.4" marker-end="url(#arr-rose)"/>
+  <line x1="199" y1="138" x2="199" y2="92" stroke="#e11d48" stroke-width="2.4" marker-end="url(#arr-rose)"/>
+
+  <!-- Front arcs: right-hand rule around upward +y axis -> front moves left-to-right! -->
+  <path d="M 118,162 A 81,22 0 0 0 210,183.7" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+  <path d="M 210,183.7 A 81,22 0 0 0 280,162" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+  <path d="M 142,162 A 57,15 0 0 0 236,174.1" fill="none" stroke="#2563eb" stroke-width="2.1" marker-end="url(#arr-blue)"/>
+  <path d="M 236,174.1 A 57,15 0 0 0 256,162" fill="none" stroke="#2563eb" stroke-width="2.1"/>
+
+  <!-- Small twisted solid cube showing local twist (curl e) -->
+  <g transform="translate(300,136)">
+    <polygon points="0,12 22,4 28,28 6,36" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="14" y="50" text-anchor="middle" fill="#1e3a8a" font-size="10.5" font-weight="bold">twist</text>
+  </g>
+
+  <!-- Labels inside panel (a) -->
+  <text x="116" y="102" text-anchor="middle" fill="#be123c" font-size="11.5" font-weight="bold">linear E, J</text>
+  <text x="116" y="117" text-anchor="middle" fill="#be123c" font-size="10.5">(drag on cord)</text>
+  <text x="116" y="212" text-anchor="middle" fill="#1d4ed8" font-size="11.5" font-weight="bold">rotatory B</text>
+  <text x="116" y="226" text-anchor="middle" fill="#1d4ed8" font-size="10">(curl e)</text>
+
+  <!-- Equations box -->
+  <rect x="44" y="254" width="310" height="46" rx="7" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="199" y="274" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="bold">a = e,   E = &#8722;(1/c) &#8706;e/&#8706;t,   B = curl e</text>
+  <text x="199" y="292" text-anchor="middle" fill="#475569" font-size="10.5">(Gaussian units; matches electrolysis &amp; Faraday rotation)</text>
+  <text x="199" y="320" text-anchor="middle" fill="#334155" font-size="11">E is polar (linear); B is axial (rotational).</text>
+
+  <!-- ================= PANEL (b): LINEAR MAGNETISM ================= -->
+  <rect x="400" y="16" width="362" height="318" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="581" y="42" text-anchor="middle" fill="#0f766e" font-weight="bold" font-size="14">(b) Family 2: Magnetism is linear</text>
+  <text x="581" y="60" text-anchor="middle" fill="#475569" font-size="11.5">Maxwell (1855), Helmholtz (1858), FitzGerald, Larmor</text>
+
+  <!-- Back half of closed vortex filament ring (horizontal ellipse) -->
+  <path d="M 498,164 A 83,24 0 0 1 664,164" fill="none" stroke="#f59e0b" stroke-width="9" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- Smooth irrotational fluid streamlines threading upward through aperture -->
+  <path d="M 581,228 L 581,88" fill="none" stroke="#0d9488" stroke-width="2.6" marker-end="url(#arr-teal)"/>
+  <path d="M 548,224 C 556,192 558,136 546,96" fill="none" stroke="#0d9488" stroke-width="1.9" marker-end="url(#arr-teal)"/>
+  <path d="M 614,224 C 606,192 604,136 616,96" fill="none" stroke="#0d9488" stroke-width="1.9" marker-end="url(#arr-teal)"/>
+  <!-- Outer return streamlines looping down outside the ring -->
+  <path d="M 538,94 C 460,94 452,226 534,228" fill="none" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-teal)"/>
+  <path d="M 624,94 C 702,94 710,226 628,228" fill="none" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-teal)"/>
+
+  <!-- Front half of vortex ring (drawn over inner streamlines) -->
+  <path d="M 498,164 A 83,24 0 0 0 664,164" fill="none" stroke="#d97706" stroke-width="9" stroke-linecap="round"/>
+  <!-- White arrowhead sitting cleanly inside orange ring pointing right (matches upward center flow!) -->
+  <polygon points="577,183 590,188 577,193" fill="#ffffff"/>
+
+  <!-- Labels inside panel (b) -->
+  <rect x="659" y="122" width="90" height="36" rx="5" fill="#f8fafc" fill-opacity="0.92"/>
+  <text x="704" y="138" text-anchor="middle" fill="#b45309" font-size="11.5" font-weight="bold">rotatory D, J</text>
+  <text x="704" y="152" text-anchor="middle" fill="#b45309" font-size="10.2">(vortex ring)</text>
+  <rect x="415" y="100" width="72" height="35" rx="5" fill="#f8fafc" fill-opacity="0.92"/>
+  <text x="451" y="116" text-anchor="middle" fill="#0f766e" font-size="11.5" font-weight="bold">linear H</text>
+  <text x="451" y="130" text-anchor="middle" fill="#0f766e" font-size="9.8">(flow speed)</text>
+
+  <!-- Equations box -->
+  <rect x="426" y="254" width="310" height="46" rx="7" fill="#ffffff" stroke="#99f6e4" stroke-width="1.2"/>
+  <text x="581" y="274" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="bold">(1/c) D = curl e,   H = &#8706;e/&#8706;t</text>
+  <text x="581" y="292" text-anchor="middle" fill="#475569" font-size="10.5">(Fits MacCullagh's aether; challenged by Hall effect)</text>
+  <text x="581" y="320" text-anchor="middle" fill="#334155" font-size="11">Matches optics cleanly; swaps polar &amp; axial roles.</text>
+</svg>

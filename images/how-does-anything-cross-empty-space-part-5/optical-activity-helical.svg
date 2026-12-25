@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 345" font-family="'Segoe UI', Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="oa-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="oa-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e11d48"/>
+    </marker>
+    <marker id="oa-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#059669"/>
+    </marker>
+    <marker id="oa-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect width="820" height="345" rx="12" fill="#ffffff"/>
+  <rect x="16" y="14" width="788" height="317" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="410" y="39" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="15">Natural Optical Activity: Fresnel&#39;s Circular Birefringence &amp; MacCullagh&#39;s Formula</text>
+
+  <!-- LEFT: INCOMING LINEAR POLARIZATION -->
+  <circle cx="106" cy="170" r="50" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="106" y1="210" x2="106" y2="130" stroke="#059669" stroke-width="3" marker-end="url(#oa-em)"/>
+  <line x1="106" y1="130" x2="106" y2="210" stroke="#059669" stroke-width="3" marker-end="url(#oa-em)"/>
+  <text x="106" y="102" text-anchor="middle" fill="#065f46" font-weight="bold" font-size="12">Linear input</text>
+  <text x="106" y="236" text-anchor="middle" fill="#475569" font-size="10.5">0&#176; azimuth</text>
+  <text x="106" y="250" text-anchor="middle" fill="#64748b" font-size="9.8">= RCP + LCP</text>
+
+  <!-- Split arrows into crystal -->
+  <line x1="158" y1="158" x2="206" y2="128" stroke="#2563eb" stroke-width="2" marker-end="url(#oa-blue)"/>
+  <line x1="158" y1="182" x2="206" y2="212" stroke="#e11d48" stroke-width="2" marker-end="url(#oa-rose)"/>
+
+  <!-- MIDDLE: CHIRAL CRYSTAL SLAB -->
+  <rect x="212" y="74" width="346" height="192" rx="8" fill="#ede9fe" fill-opacity="0.45" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="385" y="95" text-anchor="middle" fill="#5b21b6" font-weight="bold" font-size="11.2">Chiral Medium (Quartz Optic Axis / Sugar Solution)</text>
+
+  <!-- Axis baselines -->
+  <line x1="222" y1="128" x2="548" y2="128" stroke="#93c5fd" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="222" y1="212" x2="548" y2="212" stroke="#fda4af" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- Helices -->
+  <polyline points="222.0,128.0 226.1,133.7 230.2,139.0 234.2,143.6 238.3,147.1 242.4,149.3 246.4,150.0 250.5,149.2 254.6,146.9 258.7,143.4 262.8,138.7 266.8,133.4 270.9,127.7 275.0,121.9 279.1,116.7 283.1,112.1 287.2,108.7 291.3,106.6 295.4,106.0 299.4,106.9 303.5,109.2 307.6,112.9 311.6,117.6 315.7,122.9 319.8,128.7 323.9,134.4 327.9,139.6 332.0,144.1 336.1,147.4 340.2,149.5 344.2,150.0 348.3,149.0 352.4,146.6 356.5,142.9 360.5,138.1 364.6,132.7 368.7,127.0 372.8,121.3 376.9,116.1 380.9,111.7 385.0,108.4 389.1,106.5 393.1,106.0 397.2,107.1 401.3,109.6 405.4,113.4 409.4,118.2 413.5,123.6 417.6,129.4 421.7,135.0 425.8,140.2 429.8,144.6 433.9,147.8 438.0,149.6 442.1,149.9 446.1,148.8 450.2,146.2 454.3,142.4 458.4,137.5 462.4,132.0 466.5,126.3 470.6,120.6 474.6,115.5 478.7,111.2 482.8,108.1 486.9,106.3 490.9,106.1 495.0,107.3 499.1,110.0 503.2,113.9 507.2,118.8 511.3,124.3 515.4,130.1 519.5,135.7 523.5,140.8 527.6,145.0 531.7,148.1 535.8,149.7 539.8,149.9 543.9,148.5 548.0,145.8" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+  <polyline points="222.0,212.0 226.1,205.4 230.2,199.5 234.2,194.7 238.3,191.4 242.4,190.0 246.4,190.6 250.5,193.2 254.6,197.5 258.7,203.0 262.8,209.4 266.8,216.0 270.9,222.3 275.0,227.6 279.1,231.5 283.1,233.7 287.2,233.8 291.3,232.0 295.4,228.4 299.4,223.3 303.5,217.1 307.6,210.5 311.6,204.1 315.7,198.3 319.8,193.8 323.9,190.9 327.9,190.0 332.0,191.1 336.1,194.0 340.2,198.6 344.2,204.4 348.3,210.9 352.4,217.5 356.5,223.6 360.5,228.6 364.6,232.2 368.7,233.9 372.8,233.6 376.9,231.4 380.9,227.4 385.0,222.0 389.1,215.7 393.1,209.1 397.2,202.7 401.3,197.2 405.4,193.0 409.4,190.6 413.5,190.1 417.6,191.5 421.7,194.9 425.8,199.8 429.8,205.8 433.9,212.3 438.0,218.9 442.1,224.8 446.1,229.5 450.2,232.7 454.3,234.0 458.4,233.3 462.4,230.6 466.5,226.3 470.6,220.7 474.6,214.2 478.7,207.6 482.8,201.4 486.9,196.1 490.9,192.3 495.0,190.3 499.1,190.2 503.2,192.1 507.2,195.8 511.3,201.0 515.4,207.2 519.5,213.8 523.5,220.3 527.6,226.0 531.7,230.4 535.8,233.2 539.8,234.0 543.9,232.8 548.0,229.8" fill="none" stroke="#e11d48" stroke-width="2.4"/>
+
+  <text x="224" y="166" fill="#1d4ed8" font-weight="bold" font-size="10.8">RCP: faster  (l<tspan dy="2" font-size="76%">&#8722;</tspan><tspan dy="-2">&#8203;</tspan> = 1/c<tspan dy="2" font-size="76%">1</tspan><tspan dy="-2">&#8203;</tspan> &#8722; &#960;&#956;/(&#964;c<tspan dy="2" font-size="76%">1</tspan><tspan dy="-2">&#8203;</tspan>&#8308;))</text>
+  <text x="224" y="252" fill="#be123c" font-weight="bold" font-size="10.8">LCP: slower  (l<tspan dy="2" font-size="76%">+</tspan><tspan dy="-2">&#8203;</tspan> = 1/c<tspan dy="2" font-size="76%">1</tspan><tspan dy="-2">&#8203;</tspan> + &#960;&#956;/(&#964;c<tspan dy="2" font-size="76%">1</tspan><tspan dy="-2">&#8203;</tspan>&#8308;))</text>
+
+  <!-- Length L brace below -->
+  <line x1="212" y1="280" x2="558" y2="280" stroke="#334155" stroke-width="1.5" marker-end="url(#oa-slate)"/>
+  <line x1="212" y1="274" x2="212" y2="286" stroke="#334155" stroke-width="1.5"/>
+  <line x1="558" y1="274" x2="558" y2="286" stroke="#334155" stroke-width="1.5"/>
+  <text x="385" y="297" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="11.2">thickness L   &#8658;   phase lag &#916;&#966; = (2&#960;/&#964;)(l<tspan dy="2" font-size="76%">+</tspan><tspan dy="-2">&#8203;</tspan> &#8722; l<tspan dy="2" font-size="76%">&#8722;</tspan><tspan dy="-2">&#8203;</tspan>) L</text>
+
+  <!-- Recombine arrows -->
+  <line x1="564" y1="128" x2="612" y2="158" stroke="#2563eb" stroke-width="2" marker-end="url(#oa-blue)"/>
+  <line x1="564" y1="212" x2="612" y2="182" stroke="#e11d48" stroke-width="2" marker-end="url(#oa-rose)"/>
+
+  <!-- RIGHT: ROTATED LINEAR POLARIZATION -->
+  <circle cx="670" cy="170" r="50" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Old 0 deg ghost -->
+  <line x1="670" y1="128" x2="670" y2="212" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <!-- Rotated by 38 deg clockwise -->
+  <g transform="translate(670 170) rotate(38)">
+    <line x1="0" y1="40" x2="0" y2="-40" stroke="#059669" stroke-width="3" marker-end="url(#oa-em)"/>
+    <line x1="0" y1="-40" x2="0" y2="40" stroke="#059669" stroke-width="3" marker-end="url(#oa-em)"/>
+  </g>
+  <path d="M 670,136 A 34,34 0 0,1 691,143" fill="none" stroke="#7c3aed" stroke-width="2"/>
+  <text x="687" y="131" fill="#5b21b6" font-weight="bold" font-size="11.5">&#952;</text>
+
+  <text x="670" y="102" text-anchor="middle" fill="#065f46" font-weight="bold" font-size="12">Rotated output</text>
+  <text x="670" y="236" text-anchor="middle" fill="#5b21b6" font-weight="bold" font-size="11">&#952; = &#916;&#966;/2 = 2&#960;&#178;&#956;L / (&#964;&#178;c<tspan dy="2" font-size="76%">1</tspan><tspan dy="-2">&#8203;</tspan>&#8308;)</text>
+  <text x="670" y="252" text-anchor="middle" fill="#475569" font-size="10.2">&#8733; L / &#955;&#178; (Biot&#39;s approx. law)</text>
+
+  <!-- Small wave-surface inset at bottom right -->
+  <rect x="608" y="268" width="178" height="50" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <!-- Non-touching sphere & spheroid -->
+  <circle cx="640" cy="293" r="13" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+  <ellipse cx="640" cy="293" rx="19" ry="16" fill="none" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="722" y="289" text-anchor="middle" fill="#334155" font-size="9.6" font-weight="bold">Quartz wave surface:</text>
+  <text x="722" y="302" text-anchor="middle" fill="#64748b" font-size="9.2">sphere &amp; spheroid</text>
+  <text x="722" y="313" text-anchor="middle" fill="#64748b" font-size="9.2">do not touch</text>
+
+  <!-- Bottom left footnote -->
+  <text x="312" y="312" text-anchor="middle" fill="#475569" font-size="9.6">MacCullagh (1836): &#8706;&#178;Y/&#8706;t&#178; = c<tspan dy="2" font-size="76%">1</tspan><tspan dy="-2">&#8203;</tspan>&#178;&#8706;&#178;Y/&#8706;x&#178; + &#956;&#8706;&#179;Z/&#8706;x&#179;, &#160;&#160; &#8706;&#178;Z/&#8706;t&#178; = c<tspan dy="2" font-size="76%">2</tspan><tspan dy="-2">&#8203;</tspan>&#178;&#8706;&#178;Z/&#8706;x&#178; &#8722; &#956;&#8706;&#179;Y/&#8706;x&#179;</text>
+  <text x="312" y="325" text-anchor="middle" fill="#64748b" font-size="9.2">(Note: Biot&#39;s 1/&#955;&#178; law is approximate; exact rotatory dispersion diverges near absorption bands.)</text>
+</svg>

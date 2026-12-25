@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 365" font-family="'Segoe UI', Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="pp-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#334155"/>
+    </marker>
+    <marker id="pp-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="pp-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e11d48"/>
+    </marker>
+    <marker id="pp-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#d97706"/>
+    </marker>
+    <marker id="pp-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="365" rx="12" fill="#ffffff"/>
+  <text x="400" y="29" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="15.5">Which Way Does Light Vibrate? Stokes&#39;s 1852 Sky-Scattering Test</text>
+
+  <!-- LEFT PANEL: 3D-PROJECTED SCATTERING GEOMETRY -->
+  <rect x="18" y="46" width="446" height="300" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="241" y="69" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.2">(a) Unpolarized Sunlight Scattered at 90&#176;</text>
+
+  <!-- Shaded xy scattering plane (horizontal parallelogram centered near origin (236, 198)) -->
+  <polygon points="72,198 320,148 424,200 176,250" fill="#dbeafe" fill-opacity="0.45" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="268" y="142" fill="#1e3a8a" font-size="10" font-style="italic">xy plane</text>
+  <text x="268" y="154" fill="#1e3a8a" font-size="9.2">(old &quot;plane of pol.&quot;)</text>
+
+  <!-- Axes from origin (236, 198) -->
+  <!-- y-axis: sunlight coming from lower-left (108, 224) toward origin (236, 198) and beyond -->
+  <line x1="86" y1="229" x2="224" y2="201" stroke="#d97706" stroke-width="3" marker-end="url(#pp-amber)"/>
+  <line x1="236" y1="198" x2="366" y2="171" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#pp-slate)"/>
+  <text x="374" y="170" fill="#334155" font-size="11" font-weight="bold">+y</text>
+
+  <!-- x-axis: scattered ray to observer toward lower-right (368, 238) -->
+  <line x1="236" y1="198" x2="354" y2="233" stroke="#059669" stroke-width="3" marker-end="url(#pp-em)"/>
+  <text x="364" y="239" fill="#065f46" font-size="11" font-weight="bold">+x (observer)</text>
+
+  <!-- z-axis: vertical upward -->
+  <line x1="236" y1="198" x2="236" y2="96" stroke="#334155" stroke-width="1.5" marker-end="url(#pp-slate)"/>
+  <text x="244" y="102" fill="#334155" font-size="11" font-weight="bold">+z</text>
+
+  <!-- Right-angle symbol between y and x -->
+  <polyline points="218,202 232,206 248,202" fill="none" stroke="#475569" stroke-width="1.2"/>
+  <text x="220" y="220" fill="#475569" font-size="9.5" font-weight="bold">90&#176;</text>
+
+  <!-- Sun badge at left -->
+  <circle cx="62" cy="233" r="17" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="62" y="237" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="bold">Sun</text>
+
+  <!-- Incident wave components (unpolarized = z vertical + x across) -->
+  <!-- z component (blue) -->
+  <line x1="148" y1="216" x2="148" y2="162" stroke="#2563eb" stroke-width="2.4" marker-end="url(#pp-blue)"/>
+  <line x1="148" y1="216" x2="148" y2="270" stroke="#2563eb" stroke-width="2.4" marker-end="url(#pp-blue)"/>
+  <text x="140" y="156" text-anchor="end" fill="#1d4ed8" font-size="10.2" font-weight="bold">z-vibration</text>
+  <text x="140" y="168" text-anchor="end" fill="#1d4ed8" font-size="9.5">(survives!)</text>
+
+  <!-- x component (rose, crossed out at observer!) -->
+  <line x1="148" y1="216" x2="192" y2="229" stroke="#e11d48" stroke-width="2.2" marker-end="url(#pp-rose)"/>
+  <line x1="148" y1="216" x2="104" y2="203" stroke="#e11d48" stroke-width="2.2" marker-end="url(#pp-rose)"/>
+  <text x="122" y="283" text-anchor="middle" fill="#be123c" font-size="10.2" font-weight="bold">x-vibration (blocked</text>
+  <text x="122" y="295" text-anchor="middle" fill="#be123c" font-size="9.5">along +x: transverse!)</text>
+
+  <!-- Molecule at origin -->
+  <circle cx="236" cy="198" r="9" fill="#0f172a" stroke="#ffffff" stroke-width="2"/>
+  <text x="236" y="182" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="bold">air</text>
+
+  <!-- Scattered wave vibration along z ONLY (blue arrows along +x ray) -->
+  <line x1="300" y1="217" x2="300" y2="165" stroke="#2563eb" stroke-width="2.6" marker-end="url(#pp-blue)"/>
+  <line x1="300" y1="217" x2="300" y2="269" stroke="#2563eb" stroke-width="2.6" marker-end="url(#pp-blue)"/>
+  <text x="296" y="284" text-anchor="middle" fill="#1d4ed8" font-size="10.4" font-weight="bold">ONLY z-vibration</text>
+  <text x="296" y="297" text-anchor="middle" fill="#1d4ed8" font-size="9.6">reaches eye (&#8869; xy plane)</text>
+
+  <!-- Red X indicating zero x-component radiated along x -->
+  <circle cx="380" cy="260" r="7.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.3"/>
+  <line x1="376.5" y1="256.5" x2="383.5" y2="263.5" stroke="#e11d48" stroke-width="1.7"/>
+  <line x1="383.5" y1="256.5" x2="376.5" y2="263.5" stroke="#e11d48" stroke-width="1.7"/>
+  <text x="392" y="263" fill="#be123c" font-size="9.5" font-weight="bold">no x-wave</text>
+
+  <text x="241" y="324" text-anchor="middle" fill="#334155" font-size="11">Observed blue sky at 90&#176; is polarized in the <tspan font-weight="bold">xy plane</tspan> (historic rule)</text>
+  <text x="241" y="338" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-size="11">&#8658; The light vibration lies along z, &#8869; to the plane of polarization!</text>
+
+  <!-- RIGHT PANEL: THE TWO CAMPS -->
+  <rect x="482" y="46" width="300" height="300" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="632" y="69" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.2">(b) How the Two Camps Mapped to EM</text>
+
+  <!-- Camp 1: Perpendicular (E field) -->
+  <rect x="500" y="88" width="264" height="106" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="632" y="108" text-anchor="middle" fill="#1e3a8a" font-weight="bold" font-size="12">e &#8869; old plane of polarization</text>
+  <text x="632" y="128" text-anchor="middle" fill="#334155" font-size="10.8">Fresnel (1821)  |  Cauchy II (1836)</text>
+  <text x="632" y="144" text-anchor="middle" fill="#334155" font-size="10.8">Green II (1839)  |  Glazebrook (1888)</text>
+  <text x="632" y="160" text-anchor="middle" fill="#334155" font-size="10.8">Stokes sky scattering (1852)</text>
+  <text x="632" y="182" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-size="11.2">Modern match: e &#8596; Electric field E</text>
+
+  <!-- Camp 2: Parallel (H field) -->
+  <rect x="500" y="206" width="264" height="106" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <text x="632" y="226" text-anchor="middle" fill="#065f46" font-weight="bold" font-size="12">e &#8741; old plane of polarization</text>
+  <text x="632" y="246" text-anchor="middle" fill="#334155" font-size="10.8">Cauchy I (1830)  |  F. Neumann (1832/35)</text>
+  <text x="632" y="262" text-anchor="middle" fill="#334155" font-size="10.8">Green I (1839)   |  MacCullagh (1837/39)</text>
+  <text x="632" y="278" text-anchor="middle" fill="#334155" font-size="10.8">(both valid if density vs rigidity swaps!)</text>
+  <text x="632" y="300" text-anchor="middle" fill="#065f46" font-weight="bold" font-size="11.2">Modern match: e&#775; &#8596; Magnetic field H</text>
+
+  <text x="632" y="332" text-anchor="middle" fill="#475569" font-size="10.3" font-style="italic">Both vectors exist at right angles in every light wave!</text>
+</svg>
