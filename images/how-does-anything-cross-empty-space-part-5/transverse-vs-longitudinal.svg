@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 390" font-family="'Segoe UI', Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="tl-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="tl-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#d97706"/>
+    </marker>
+    <marker id="tl-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="390" rx="12" fill="#ffffff"/>
+  <text x="400" y="30" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="15.5">Poisson&#39;s Decomposition (1828): Two Waves in Every Elastic Solid</text>
+
+  <!-- LEFT PANEL: TRANSVERSE -->
+  <rect x="20" y="46" width="370" height="236" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="205" y="70" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-size="14">(a) Transverse / Shear Wave (c)</text>
+  <text x="205" y="88" text-anchor="middle" fill="#475569" font-size="11.5">div c = 0 (circuital)  |  constant volume, shape sheared</text>
+
+  <polygon points="108.0,140.2 136.0,123.8 136.0,147.8 108.0,164.2" fill="#93c5fd" fill-opacity="0.55" stroke="#1d4ed8" stroke-width="2"/>
+  <polyline points="52.0,108.0 56.7,110.9 61.3,113.7 66.0,116.2 70.7,118.4 75.3,120.1 80.0,121.3 84.7,121.9 89.3,121.9 94.0,121.3 98.7,120.1 103.3,118.4 108.0,116.2 112.7,113.7 117.3,110.9 122.0,108.0 126.7,105.1 131.3,102.3 136.0,99.8 140.7,97.6 145.3,95.9 150.0,94.7 154.7,94.1 159.3,94.1 164.0,94.7 168.7,95.9 173.3,97.6 178.0,99.8 182.7,102.3 187.3,105.1 192.0,108.0 196.7,110.9 201.3,113.7 206.0,116.2 210.7,118.4 215.3,120.1 220.0,121.3 224.7,121.9 229.3,121.9 234.0,121.3 238.7,120.1 243.3,118.4 248.0,116.2 252.7,113.7 257.3,110.9 262.0,108.0 266.7,105.1 271.3,102.3 276.0,99.8 280.7,97.6 285.3,95.9 290.0,94.7 294.7,94.1 299.3,94.1 304.0,94.7 308.7,95.9 313.3,97.6 318.0,99.8 322.7,102.3 327.3,105.1 332.0,108.0" fill="none" stroke="#2563eb" stroke-width="1.3" opacity="0.85"/><polyline points="52.0,132.0 56.7,134.9 61.3,137.7 66.0,140.2 70.7,142.4 75.3,144.1 80.0,145.3 84.7,145.9 89.3,145.9 94.0,145.3 98.7,144.1 103.3,142.4 108.0,140.2 112.7,137.7 117.3,134.9 122.0,132.0 126.7,129.1 131.3,126.3 136.0,123.8 140.7,121.6 145.3,119.9 150.0,118.7 154.7,118.1 159.3,118.1 164.0,118.7 168.7,119.9 173.3,121.6 178.0,123.8 182.7,126.3 187.3,129.1 192.0,132.0 196.7,134.9 201.3,137.7 206.0,140.2 210.7,142.4 215.3,144.1 220.0,145.3 224.7,145.9 229.3,145.9 234.0,145.3 238.7,144.1 243.3,142.4 248.0,140.2 252.7,137.7 257.3,134.9 262.0,132.0 266.7,129.1 271.3,126.3 276.0,123.8 280.7,121.6 285.3,119.9 290.0,118.7 294.7,118.1 299.3,118.1 304.0,118.7 308.7,119.9 313.3,121.6 318.0,123.8 322.7,126.3 327.3,129.1 332.0,132.0" fill="none" stroke="#2563eb" stroke-width="1.3" opacity="0.85"/><polyline points="52.0,156.0 56.7,158.9 61.3,161.7 66.0,164.2 70.7,166.4 75.3,168.1 80.0,169.3 84.7,169.9 89.3,169.9 94.0,169.3 98.7,168.1 103.3,166.4 108.0,164.2 112.7,161.7 117.3,158.9 122.0,156.0 126.7,153.1 131.3,150.3 136.0,147.8 140.7,145.6 145.3,143.9 150.0,142.7 154.7,142.1 159.3,142.1 164.0,142.7 168.7,143.9 173.3,145.6 178.0,147.8 182.7,150.3 187.3,153.1 192.0,156.0 196.7,158.9 201.3,161.7 206.0,164.2 210.7,166.4 215.3,168.1 220.0,169.3 224.7,169.9 229.3,169.9 234.0,169.3 238.7,168.1 243.3,166.4 248.0,164.2 252.7,161.7 257.3,158.9 262.0,156.0 266.7,153.1 271.3,150.3 276.0,147.8 280.7,145.6 285.3,143.9 290.0,142.7 294.7,142.1 299.3,142.1 304.0,142.7 308.7,143.9 313.3,145.6 318.0,147.8 322.7,150.3 327.3,153.1 332.0,156.0" fill="none" stroke="#2563eb" stroke-width="1.3" opacity="0.85"/><polyline points="52.0,180.0 56.7,182.9 61.3,185.7 66.0,188.2 70.7,190.4 75.3,192.1 80.0,193.3 84.7,193.9 89.3,193.9 94.0,193.3 98.7,192.1 103.3,190.4 108.0,188.2 112.7,185.7 117.3,182.9 122.0,180.0 126.7,177.1 131.3,174.3 136.0,171.8 140.7,169.6 145.3,167.9 150.0,166.7 154.7,166.1 159.3,166.1 164.0,166.7 168.7,167.9 173.3,169.6 178.0,171.8 182.7,174.3 187.3,177.1 192.0,180.0 196.7,182.9 201.3,185.7 206.0,188.2 210.7,190.4 215.3,192.1 220.0,193.3 224.7,193.9 229.3,193.9 234.0,193.3 238.7,192.1 243.3,190.4 248.0,188.2 252.7,185.7 257.3,182.9 262.0,180.0 266.7,177.1 271.3,174.3 276.0,171.8 280.7,169.6 285.3,167.9 290.0,166.7 294.7,166.1 299.3,166.1 304.0,166.7 308.7,167.9 313.3,169.6 318.0,171.8 322.7,174.3 327.3,177.1 332.0,180.0" fill="none" stroke="#2563eb" stroke-width="1.3" opacity="0.85"/><polyline points="52.0,204.0 56.7,206.9 61.3,209.7 66.0,212.2 70.7,214.4 75.3,216.1 80.0,217.3 84.7,217.9 89.3,217.9 94.0,217.3 98.7,216.1 103.3,214.4 108.0,212.2 112.7,209.7 117.3,206.9 122.0,204.0 126.7,201.1 131.3,198.3 136.0,195.8 140.7,193.6 145.3,191.9 150.0,190.7 154.7,190.1 159.3,190.1 164.0,190.7 168.7,191.9 173.3,193.6 178.0,195.8 182.7,198.3 187.3,201.1 192.0,204.0 196.7,206.9 201.3,209.7 206.0,212.2 210.7,214.4 215.3,216.1 220.0,217.3 224.7,217.9 229.3,217.9 234.0,217.3 238.7,216.1 243.3,214.4 248.0,212.2 252.7,209.7 257.3,206.9 262.0,204.0 266.7,201.1 271.3,198.3 276.0,195.8 280.7,193.6 285.3,191.9 290.0,190.7 294.7,190.1 299.3,190.1 304.0,190.7 308.7,191.9 313.3,193.6 318.0,195.8 322.7,198.3 327.3,201.1 332.0,204.0" fill="none" stroke="#2563eb" stroke-width="1.3" opacity="0.85"/><line x1="52.0" y1="108.0" x2="52.0" y2="204.0" stroke="#2563eb" stroke-width="1.3" opacity="0.85"/><line x1="80.0" y1="121.3" x2="80.0" y2="217.3" stroke="#2563eb" stroke-width="1.3" opacity="0.85"/><line x1="108.0" y1="116.2" x2="108.0" y2="212.2" stroke="#2563eb" stroke-width="1.3" opacity="0.85"/><line x1="136.0" y1="99.8" x2="136.0" y2="195.8" stroke="#2563eb" stroke-width="1.3" opacity="0.85"/><line x1="164.0" y1="94.7" x2="164.0" y2="190.7" stroke="#2563eb" stroke-width="1.3" opacity="0.85"/><line x1="192.0" y1="108.0" x2="192.0" y2="204.0" stroke="#2563eb" stroke-width="1.3" opacity="0.85"/><line x1="220.0" y1="121.3" x2="220.0" y2="217.3" stroke="#2563eb" stroke-width="1.3" opacity="0.85"/><line x1="248.0" y1="116.2" x2="248.0" y2="212.2" stroke="#2563eb" stroke-width="1.3" opacity="0.85"/><line x1="276.0" y1="99.8" x2="276.0" y2="195.8" stroke="#2563eb" stroke-width="1.3" opacity="0.85"/><line x1="304.0" y1="94.7" x2="304.0" y2="190.7" stroke="#2563eb" stroke-width="1.3" opacity="0.85"/><line x1="332.0" y1="108.0" x2="332.0" y2="204.0" stroke="#2563eb" stroke-width="1.3" opacity="0.85"/>
+
+  <!-- Displacement arrow (up/down) -->
+  <line x1="122" y1="122" x2="122" y2="96" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#tl-blue)"/>
+  <line x1="192" y1="190" x2="192" y2="216" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#tl-blue)"/>
+  <text x="157" y="232" text-anchor="middle" fill="#1d4ed8" font-size="10.8" font-weight="bold">vibration &#8869; wave direction</text>
+
+  <!-- Propagation arrow -->
+  <line x1="252" y1="244" x2="328" y2="244" stroke="#334155" stroke-width="2" marker-end="url(#tl-slate)"/>
+  <text x="246" y="248" text-anchor="end" fill="#334155" font-size="11" font-weight="bold">propagation</text>
+  <text x="205" y="270" text-anchor="middle" fill="#1e3a8a" font-weight="bold" font-size="12.5">v<tspan dy="3" font-size="78%">T</tspan><tspan dy="-3">&#8203;</tspan> = &#8730;(n / &#961;)   (light candidate)</text>
+
+  <!-- RIGHT PANEL: LONGITUDINAL -->
+  <rect x="410" y="46" width="370" height="236" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="595" y="70" text-anchor="middle" fill="#b45309" font-weight="bold" font-size="14">(b) Longitudinal / Compressional Wave (b)</text>
+  <text x="595" y="88" text-anchor="middle" fill="#475569" font-size="11.5">curl b = 0 (irrotational)  |  density oscillates like sound</text>
+
+  <rect x="450.0" y="108.0" width="38.0" height="96.0" fill="#fef3c7" fill-opacity="0.55"/><rect x="488.0" y="108.0" width="24.2" height="96.0" fill="#fbbf24" fill-opacity="0.40"/><rect x="512.2" y="108.0" width="15.7" height="96.0" fill="#fbbf24" fill-opacity="0.40"/><rect x="527.8" y="108.0" width="24.2" height="96.0" fill="#fbbf24" fill-opacity="0.40"/><rect x="552.0" y="108.0" width="38.0" height="96.0" fill="#fef3c7" fill-opacity="0.55"/><rect x="590.0" y="108.0" width="38.0" height="96.0" fill="#fef3c7" fill-opacity="0.55"/><rect x="628.0" y="108.0" width="24.2" height="96.0" fill="#fbbf24" fill-opacity="0.40"/><rect x="652.2" y="108.0" width="15.7" height="96.0" fill="#fbbf24" fill-opacity="0.40"/><rect x="667.8" y="108.0" width="24.2" height="96.0" fill="#fbbf24" fill-opacity="0.40"/><rect x="692.0" y="108.0" width="38.0" height="96.0" fill="#fef3c7" fill-opacity="0.55"/>
+  <rect x="512.2" y="132.0" width="15.7" height="24.0" fill="#f59e0b" fill-opacity="0.55" stroke="#b45309" stroke-width="2"/>
+  <line x1="450.0" y1="108.0" x2="730.0" y2="108.0" stroke="#d97706" stroke-width="1.3" opacity="0.75"/><line x1="450.0" y1="132.0" x2="730.0" y2="132.0" stroke="#d97706" stroke-width="1.3" opacity="0.75"/><line x1="450.0" y1="156.0" x2="730.0" y2="156.0" stroke="#d97706" stroke-width="1.3" opacity="0.75"/><line x1="450.0" y1="180.0" x2="730.0" y2="180.0" stroke="#d97706" stroke-width="1.3" opacity="0.75"/><line x1="450.0" y1="204.0" x2="730.0" y2="204.0" stroke="#d97706" stroke-width="1.3" opacity="0.75"/><line x1="450.0" y1="108.0" x2="450.0" y2="204.0" stroke="#d97706" stroke-width="1.5" opacity="0.9"/><line x1="488.0" y1="108.0" x2="488.0" y2="204.0" stroke="#d97706" stroke-width="1.5" opacity="0.9"/><line x1="512.2" y1="108.0" x2="512.2" y2="204.0" stroke="#d97706" stroke-width="1.5" opacity="0.9"/><line x1="527.8" y1="108.0" x2="527.8" y2="204.0" stroke="#d97706" stroke-width="1.5" opacity="0.9"/><line x1="552.0" y1="108.0" x2="552.0" y2="204.0" stroke="#d97706" stroke-width="1.5" opacity="0.9"/><line x1="590.0" y1="108.0" x2="590.0" y2="204.0" stroke="#d97706" stroke-width="1.5" opacity="0.9"/><line x1="628.0" y1="108.0" x2="628.0" y2="204.0" stroke="#d97706" stroke-width="1.5" opacity="0.9"/><line x1="652.2" y1="108.0" x2="652.2" y2="204.0" stroke="#d97706" stroke-width="1.5" opacity="0.9"/><line x1="667.8" y1="108.0" x2="667.8" y2="204.0" stroke="#d97706" stroke-width="1.5" opacity="0.9"/><line x1="692.0" y1="108.0" x2="692.0" y2="204.0" stroke="#d97706" stroke-width="1.5" opacity="0.9"/><line x1="730.0" y1="108.0" x2="730.0" y2="204.0" stroke="#d97706" stroke-width="1.5" opacity="0.9"/>
+
+  <!-- Displacement arrows (left/right) -->
+  <line x1="504" y1="156" x2="528" y2="156" stroke="#b45309" stroke-width="2.2" marker-end="url(#tl-amber)"/>
+  <line x1="556" y1="156" x2="536" y2="156" stroke="#b45309" stroke-width="2.2" marker-end="url(#tl-amber)"/>
+  <text x="520" y="220" text-anchor="middle" fill="#92400e" font-size="10.2" font-weight="bold">compressed</text>
+  <text x="595" y="220" text-anchor="middle" fill="#92400e" font-size="10.2">rarefied</text>
+  <text x="662" y="220" text-anchor="middle" fill="#92400e" font-size="10.2" font-weight="bold">compressed</text>
+  <text x="550" y="234" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="bold">vibration &#8741; wave direction</text>
+
+  <!-- Propagation arrow -->
+  <line x1="652" y1="244" x2="728" y2="244" stroke="#334155" stroke-width="2" marker-end="url(#tl-slate)"/>
+  <text x="646" y="248" text-anchor="end" fill="#334155" font-size="11" font-weight="bold">propagation</text>
+  <text x="595" y="270" text-anchor="middle" fill="#92400e" font-weight="bold" font-size="12.5">v<tspan dy="3" font-size="78%">L</tspan><tspan dy="-3">&#8203;</tspan> = &#8730;((k + 4n/3) / &#961;)   (unwanted for light)</text>
+
+  <!-- BOTTOM STRIP: SPEED RATIO COMPARISON -->
+  <rect x="20" y="296" width="760" height="76" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="400" y="317" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="12.5">Three Ways Nineteenth-Century Aether Models Tuned v<tspan dy="3" font-size="78%">L</tspan><tspan dy="-3">&#8203;</tspan> / v<tspan dy="3" font-size="78%">T</tspan><tspan dy="-3">&#8203;</tspan> = &#8730;(k/n + 4/3)</text>
+
+  <rect x="38" y="328" width="222" height="34" rx="6" fill="#ffffff" stroke="#e11d48" stroke-width="1.2"/>
+  <text x="149" y="343" text-anchor="middle" fill="#be123c" font-weight="bold" font-size="11">Cauchy-Kelvin labile (1839/88)</text>
+  <text x="149" y="357" text-anchor="middle" fill="#475569" font-size="10.4">k = &#8722;4n/3  &#8658;  v<tspan dy="2" font-size="78%">L</tspan><tspan dy="-2">&#8203;</tspan> = 0  (zero energy)</text>
+
+  <rect x="289" y="328" width="222" height="34" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+  <text x="400" y="343" text-anchor="middle" fill="#334155" font-weight="bold" font-size="11">Navier central-force (1821/27)</text>
+  <text x="400" y="357" text-anchor="middle" fill="#475569" font-size="10.4">k = 5n/3 (&#957; = 1/4)  &#8658;  v<tspan dy="2" font-size="78%">L</tspan><tspan dy="-2">&#8203;</tspan> = &#8730;3 v<tspan dy="2" font-size="78%">T</tspan><tspan dy="-2">&#8203;</tspan></text>
+
+  <rect x="540" y="328" width="222" height="34" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.2"/>
+  <text x="651" y="343" text-anchor="middle" fill="#065f46" font-weight="bold" font-size="11">Green incompressible (1837)</text>
+  <text x="651" y="357" text-anchor="middle" fill="#475569" font-size="10.4">k &#8594; &#8734;  &#8658;  v<tspan dy="2" font-size="78%">L</tspan><tspan dy="-2">&#8203;</tspan> &#8594; &#8734;  (evanescent)</text>
+</svg>

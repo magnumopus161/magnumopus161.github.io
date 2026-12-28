@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 356" font-family="'Segoe UI', Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="g2b" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.2,5 L0,9 z" fill="#2563eb"/></marker>
+    <marker id="g2r" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.2,5 L0,9 z" fill="#e11d48"/></marker>
+    <marker id="g2g" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.2,5 L0,9 z" fill="#059669"/></marker>
+    <marker id="g2s" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.2,5 L0,9 z" fill="#475569"/></marker>
+  </defs>
+  <rect width="780" height="356" rx="12" fill="#ffffff"/>
+
+  <!-- Panel (a): Grotthuss / Davy 1805-1806 -->
+  <rect x="18" y="16" width="374" height="324" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="205" y="42" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.8">(a) Grotthuss &amp; Davy Chain (1805-1806)</text>
+  <text x="205" y="60" text-anchor="middle" fill="#475569" font-size="10.6">No atom travels across the whole tank; bonds swap in a relay.</text>
+
+  <!-- Tank walls -->
+  <rect x="44" y="88" width="322" height="172" rx="6" fill="#eff6ff" stroke="#94a3b8" stroke-width="1.4"/>
+  <!-- Electrodes -->
+  <rect x="48" y="96" width="12" height="156" rx="2" fill="#e11d48"/>
+  <text x="54" y="81" text-anchor="middle" fill="#be123c" font-weight="bold" font-size="12.5">+ pole</text>
+  <rect x="350" y="96" width="12" height="156" rx="2" fill="#2563eb"/>
+  <text x="356" y="81" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-size="12.5">- pole</text>
+
+  <!-- Step 1 -->
+  <text x="205" y="106" text-anchor="middle" fill="#334155" font-size="10" font-weight="bold">1. Chain polarizes between the poles</text>
+  <circle cx="86" cy="126" r="11" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="86" y="130" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="bold">O-</text><line x1="97" y1="126" x2="103" y2="126" stroke="#475569" stroke-width="2"/><circle cx="110" cy="126" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="110" y="129.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="bold">H+</text><circle cx="140" cy="126" r="11" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="140" y="130" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="bold">O-</text><line x1="151" y1="126" x2="157" y2="126" stroke="#475569" stroke-width="2"/><circle cx="164" cy="126" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="164" y="129.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="bold">H+</text><circle cx="194" cy="126" r="11" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="194" y="130" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="bold">O-</text><line x1="205" y1="126" x2="211" y2="126" stroke="#475569" stroke-width="2"/><circle cx="218" cy="126" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="218" y="129.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="bold">H+</text><circle cx="248" cy="126" r="11" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="248" y="130" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="bold">O-</text><line x1="259" y1="126" x2="265" y2="126" stroke="#475569" stroke-width="2"/><circle cx="272" cy="126" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="272" y="129.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="bold">H+</text><circle cx="302" cy="126" r="11" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="302" y="130" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="bold">O-</text><line x1="313" y1="126" x2="319" y2="126" stroke="#475569" stroke-width="2"/><circle cx="326" cy="126" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="326" y="129.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="bold">H+</text>
+
+  <!-- Transition arrow down -->
+  <line x1="205" y1="146" x2="205" y2="173" stroke="#475569" stroke-width="1.8" marker-end="url(#g2s)"/>
+  <text x="215" y="164" fill="#334155" font-size="9.8">2. Break &amp; re-pair neighbors</text>
+
+  <!-- Step 2 -->
+  <circle cx="72" cy="204" r="10" fill="#fecdd3" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="3 2"/><text x="72" y="208" text-anchor="middle" fill="#9f1239" font-size="9" font-weight="bold">O&#8593;</text><circle cx="340" cy="204" r="8.5" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="3 2"/><text x="340" y="207.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="bold">H&#8593;</text><circle cx="114" cy="222" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="114" y="225.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="bold">H+</text><line x1="123" y1="222" x2="128" y2="222" stroke="#059669" stroke-width="2.2"/><circle cx="138" cy="222" r="11" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="138" y="226" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="bold">O-</text><circle cx="168" cy="222" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="168" y="225.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="bold">H+</text><line x1="177" y1="222" x2="182" y2="222" stroke="#059669" stroke-width="2.2"/><circle cx="192" cy="222" r="11" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="192" y="226" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="bold">O-</text><circle cx="222" cy="222" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="222" y="225.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="bold">H+</text><line x1="231" y1="222" x2="236" y2="222" stroke="#059669" stroke-width="2.2"/><circle cx="246" cy="222" r="11" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="246" y="226" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="bold">O-</text><circle cx="276" cy="222" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="276" y="225.5" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="bold">H+</text><line x1="285" y1="222" x2="290" y2="222" stroke="#059669" stroke-width="2.2"/><circle cx="300" cy="222" r="11" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="300" y="226" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="bold">O-</text>
+  <text x="205" y="250" text-anchor="middle" fill="#065f46" font-size="9.8" font-weight="bold">3. Flipped pairs rotate back to step 1</text>
+
+  <!-- Bottom note -->
+  <rect x="32" y="274" width="346" height="52" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="205" y="292" text-anchor="middle" fill="#0f172a" font-size="10.2" font-weight="bold">Historical spark of a modern idea</text>
+  <text x="205" y="307" text-anchor="middle" fill="#475569" font-size="9.6">Grotthuss (Rome 1805; Ann. de Chim. vol. 58, 1806) inspired the</text>
+  <text x="205" y="319" text-anchor="middle" fill="#475569" font-size="9.6">modern proton-hopping mechanism along H-bonded water chains.</text>
+
+  <!-- Panel (b): De La Rive 1825 -->
+  <rect x="408" y="16" width="354" height="324" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="585" y="42" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.8">(b) De La Rive's Objection (1825)</text>
+  <text x="585" y="60" text-anchor="middle" fill="#475569" font-size="10.6">Two different liquids in series break a pure swap chain.</text>
+
+  <!-- Two compartments -->
+  <rect x="434" y="96" width="150" height="148" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="584" y="96" width="150" height="148" rx="4" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <!-- Porous divider -->
+  <line x1="584" y1="96" x2="584" y2="244" stroke="#475569" stroke-width="3" stroke-dasharray="6 4"/>
+  <text x="584" y="259" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="bold">barrier / bridge</text>
+
+  <text x="512" y="116" text-anchor="middle" fill="#92400e" font-size="10.8" font-weight="bold">ZnSO<tspan dy="3" font-size="76%">4</tspan><tspan dy="-3">&#8203;</tspan> solution</text>
+  <text x="656" y="116" text-anchor="middle" fill="#1e40af" font-size="10.8" font-weight="bold">Pure water (H<tspan dy="3" font-size="76%">2</tspan><tspan dy="-3">&#8203;</tspan>O)</text>
+  <text x="656" y="131" text-anchor="middle" fill="#64748b" font-size="9.2">(no ZnSO<tspan dy="3" font-size="76%">4</tspan><tspan dy="-3">&#8203;</tspan> to relay!)</text>
+
+  <!-- Electrodes -->
+  <rect x="440" y="106" width="12" height="130" rx="2" fill="#e11d48"/>
+  <text x="446" y="88" text-anchor="middle" fill="#be123c" font-weight="bold" font-size="12">+ pole</text>
+  <rect x="716" y="106" width="12" height="130" rx="2" fill="#2563eb"/>
+  <text x="722" y="88" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-size="12">- pole</text>
+
+  <!-- Migrating zinc ion arrow rightwards -->
+  <circle cx="496" cy="176" r="14" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+  <text x="496" y="180" text-anchor="middle" fill="#78350f" font-size="9.5" font-weight="bold">Zn</text>
+  <line x1="513" y1="176" x2="682" y2="176" stroke="#b45309" stroke-width="2.6" marker-end="url(#g2r)"/>
+  <rect x="506" y="152" width="166" height="17" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#fcd34d" stroke-width="0.9"/>
+  <text x="589" y="164" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="bold">bodily transport across divider</text>
+
+  <!-- Deposit of zinc oxide at negative pole -->
+  <rect x="703" y="160" width="13" height="36" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="1.2"/>
+  <text x="698" y="213" text-anchor="end" fill="#0f172a" font-size="9.6" font-weight="bold">Zn oxide appears here!</text>
+  <line x1="696" y1="204" x2="707" y2="191" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- Bottom note -->
+  <rect x="424" y="274" width="322" height="52" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="585" y="292" text-anchor="middle" fill="#065f46" font-size="10.2" font-weight="bold">Modern verdict: both mechanisms are real</text>
+  <text x="585" y="307" text-anchor="middle" fill="#334155" font-size="9.5">Ordinary ions (like Zn<tspan dy="-4" font-size="74%">2+</tspan><tspan dy="4">&#8203;</tspan>, SO<tspan dy="3" font-size="76%">4</tspan><tspan dy="-3">&#8203;</tspan><tspan dy="-4" font-size="74%">2-</tspan><tspan dy="4">&#8203;</tspan>) drift bodily through solution;</text>
+  <text x="585" y="319" text-anchor="middle" fill="#334155" font-size="9.5">H<tspan dy="-4" font-size="74%">+</tspan><tspan dy="4">&#8203;</tspan> and OH<tspan dy="-4" font-size="74%">-</tspan><tspan dy="4">&#8203;</tspan> also hop via Grotthuss-type hydrogen-bond relays.</text>
+</svg>

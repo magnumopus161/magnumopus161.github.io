@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 350" font-family="'Segoe UI', Arial, sans-serif" font-size="12">
+  <defs>
+    <marker id="arR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e11d48"/>
+    </marker>
+    <marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="780" height="350" rx="12" fill="#ffffff"/>
+
+  <!-- Panel (a): Williamson-Clausius -->
+  <rect x="16" y="16" width="352" height="318" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="192" y="40" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.5">(a) Williamson-Clausius Exchange (1850-1857)</text>
+
+  <!-- Sub-box 1: No field -->
+  <rect x="34" y="56" width="316" height="106" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+  <text x="48" y="76" fill="#334155" font-weight="bold" font-size="11.5">Zero applied field (E = 0): random partner swaps</text>
+  <!-- Bound & swapping pairs -->
+  <circle cx="96" cy="112" r="11" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="96" y="116" text-anchor="middle" fill="#9f1239" font-weight="bold" font-size="12">+</text>
+  <circle cx="120" cy="112" r="11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="120" y="116" text-anchor="middle" fill="#1e3a8a" font-weight="bold" font-size="13">-</text>
+
+  <circle cx="186" cy="100" r="11" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="186" y="104" text-anchor="middle" fill="#9f1239" font-weight="bold" font-size="12">+</text>
+  <circle cx="222" cy="126" r="11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="222" y="130" text-anchor="middle" fill="#1e3a8a" font-weight="bold" font-size="13">-</text>
+  <line x1="196" y1="107" x2="212" y2="119" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="204" y="149" text-anchor="middle" fill="#64748b" font-size="10">briefly free</text>
+
+  <circle cx="278" cy="112" r="11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="278" y="116" text-anchor="middle" fill="#1e3a8a" font-weight="bold" font-size="13">-</text>
+  <circle cx="302" cy="112" r="11" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="302" y="116" text-anchor="middle" fill="#9f1239" font-weight="bold" font-size="12">+</text>
+
+  <!-- Curved swap arrows -->
+  <path d="M 122,97 Q 152,78 174,92" fill="none" stroke="#475569" stroke-width="1.2" marker-end="url(#arS)"/>
+  <path d="M 234,118 Q 254,104 266,108" fill="none" stroke="#475569" stroke-width="1.2" marker-end="url(#arS)"/>
+  <text x="192" y="158" text-anchor="middle" fill="#64748b" font-size="10"></text>
+
+  <!-- Sub-box 2: Tiny field -->
+  <rect x="34" y="176" width="316" height="114" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.3"/>
+  <text x="48" y="196" fill="#334155" font-weight="bold" font-size="11.5">Any tiny field (E &gt; 0): free ions immediately drift</text>
+
+  <!-- Anode & Cathode strips -->
+  <rect x="44" y="206" width="10" height="72" rx="2" fill="#e11d48" fill-opacity="0.85"/>
+  <text x="49" y="290" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="bold">+</text>
+  <rect x="330" y="206" width="10" height="72" rx="2" fill="#2563eb" fill-opacity="0.85"/>
+  <text x="335" y="290" text-anchor="middle" fill="#1e3a8a" font-size="9.5" font-weight="bold">-</text>
+
+  <!-- Field arrow -->
+  <line x1="120" y1="214" x2="262" y2="214" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arS)"/>
+  <text x="191" y="210" text-anchor="middle" fill="#475569" font-size="10" font-weight="bold">E field</text>
+
+  <!-- Cations moving right -->
+  <circle cx="110" cy="236" r="9.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/>
+  <text x="110" y="240" text-anchor="middle" fill="#9f1239" font-weight="bold" font-size="11">+</text>
+  <line x1="122" y1="236" x2="152" y2="236" stroke="#e11d48" stroke-width="2" marker-end="url(#arR)"/>
+
+  <circle cx="222" cy="236" r="9.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/>
+  <text x="222" y="240" text-anchor="middle" fill="#9f1239" font-weight="bold" font-size="11">+</text>
+  <line x1="234" y1="236" x2="264" y2="236" stroke="#e11d48" stroke-width="2" marker-end="url(#arR)"/>
+  <text x="276" y="240" fill="#9f1239" font-size="10.5" font-weight="bold">u</text>
+
+  <!-- Anions moving left -->
+  <circle cx="164" cy="266" r="9.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="164" y="270" text-anchor="middle" fill="#1e3a8a" font-weight="bold" font-size="12">-</text>
+  <line x1="152" y1="266" x2="104" y2="266" stroke="#2563eb" stroke-width="2" marker-end="url(#arB)"/>
+
+  <circle cx="272" cy="266" r="9.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="272" y="270" text-anchor="middle" fill="#1e3a8a" font-weight="bold" font-size="12">-</text>
+  <line x1="260" y1="266" x2="212" y2="266" stroke="#2563eb" stroke-width="2" marker-end="url(#arB)"/>
+  <text x="95" y="270" fill="#1e3a8a" font-size="10.5" font-weight="bold">v</text>
+
+  <text x="192" y="310" text-anchor="middle" fill="#475569" font-size="10.8">No voltage threshold needed: current obeys Ohm's law</text>
+  <text x="192" y="324" text-anchor="middle" fill="#475569" font-size="10.8">(unlike Grotthuss's field-induced splitting model).</text>
+
+  <!-- Panel (b): Hittorf -->
+  <rect x="386" y="16" width="378" height="318" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="575" y="40" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.5">(b) Hittorf Migration Example: v / u = 2 / 1</text>
+
+  <!-- BEFORE box -->
+  <text x="575" y="64" text-anchor="middle" fill="#334155" font-weight="bold" font-size="11.5">Initial state: 5 ion pairs in each half</text>
+  <rect x="404" y="72" width="342" height="90" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+  <rect x="404" y="72" width="10" height="90" rx="2" fill="#e11d48" fill-opacity="0.85"/>
+  <rect x="736" y="72" width="10" height="90" rx="2" fill="#2563eb" fill-opacity="0.85"/>
+  <line x1="579" y1="72" x2="579" y2="162" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="494" y="92" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="bold">Anode (+) half: 5</text>
+  <text x="664" y="92" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="bold">Cathode (-) half: 5</text>
+  <circle cx="434" cy="116" r="8.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="434" y="120" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="bold">+</text><circle cx="434" cy="144" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="434" y="148" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">-</text><circle cx="464" cy="116" r="8.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="464" y="120" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="bold">+</text><circle cx="464" cy="144" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="464" y="148" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">-</text><circle cx="494" cy="116" r="8.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="494" y="120" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="bold">+</text><circle cx="494" cy="144" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="494" y="148" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">-</text><circle cx="524" cy="116" r="8.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="524" y="120" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="bold">+</text><circle cx="524" cy="144" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="524" y="148" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">-</text><circle cx="554" cy="116" r="8.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="554" y="120" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="bold">+</text><circle cx="554" cy="144" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="554" y="148" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">-</text><circle cx="604" cy="116" r="8.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="604" y="120" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="bold">+</text><circle cx="604" cy="144" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="604" y="148" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">-</text><circle cx="634" cy="116" r="8.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="634" y="120" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="bold">+</text><circle cx="634" cy="144" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="634" y="148" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">-</text><circle cx="664" cy="116" r="8.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="664" y="120" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="bold">+</text><circle cx="664" cy="144" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="664" y="148" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">-</text><circle cx="694" cy="116" r="8.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="694" y="120" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="bold">+</text><circle cx="694" cy="144" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="694" y="148" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">-</text><circle cx="724" cy="116" r="8.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="724" y="120" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="bold">+</text><circle cx="724" cy="144" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="724" y="148" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">-</text>
+
+  <!-- Crossing indicator arrows between boxes -->
+  <line x1="560" y1="168" x2="600" y2="168" stroke="#e11d48" stroke-width="2" marker-end="url(#arR)"/>
+  <text x="580" y="181" text-anchor="middle" fill="#9f1239" font-size="10" font-weight="bold">1 cation (u = 1)</text>
+  <line x1="600" y1="189" x2="560" y2="189" stroke="#2563eb" stroke-width="2" marker-end="url(#arB)"/>
+  <text x="580" y="202" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="bold">2 anions (v = 2) cross</text>
+
+  <!-- AFTER box -->
+  <rect x="404" y="208" width="342" height="72" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+  <rect x="404" y="208" width="10" height="72" rx="2" fill="#e11d48" fill-opacity="0.85"/>
+  <rect x="736" y="208" width="10" height="72" rx="2" fill="#2563eb" fill-opacity="0.85"/>
+  <line x1="579" y1="208" x2="579" y2="280" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <circle cx="450" cy="222" r="8.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="450" y="226" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="bold">+</text><circle cx="450" cy="250" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="450" y="254" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">-</text><circle cx="480" cy="222" r="8.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="480" y="226" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="bold">+</text><circle cx="480" cy="250" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="480" y="254" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">-</text><circle cx="510" cy="222" r="8.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="510" y="226" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="bold">+</text><circle cx="510" cy="250" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="510" y="254" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">-</text><circle cx="540" cy="222" r="8.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="540" y="226" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="bold">+</text><circle cx="540" cy="250" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="540" y="254" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">-</text><circle cx="614" cy="222" r="8.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="614" y="226" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="bold">+</text><circle cx="614" cy="250" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="614" y="254" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">-</text><circle cx="644" cy="222" r="8.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="644" y="226" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="bold">+</text><circle cx="644" cy="250" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="644" y="254" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">-</text><circle cx="674" cy="222" r="8.5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/><text x="674" y="226" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="bold">+</text><circle cx="674" cy="250" r="8.5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="674" y="254" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">-</text><circle cx="418" cy="216" r="6.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/><circle cx="734" cy="216" r="6.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/><circle cx="418" cy="236" r="6.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/><circle cx="734" cy="236" r="6.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/><circle cx="418" cy="256" r="6.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/><circle cx="734" cy="256" r="6.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+  <text x="494" y="273" text-anchor="middle" fill="#065f46" font-size="10.2" font-weight="bold">Remaining: 4 (lost 1 = u)</text>
+  <text x="664" y="273" text-anchor="middle" fill="#be123c" font-size="10.2" font-weight="bold">Remaining: 3 (lost 2 = v)</text>
+
+  <!-- Summary note -->
+  <text x="575" y="298" text-anchor="middle" fill="#0f172a" font-size="10.8" font-weight="bold">3 (= u + v) discharged at each electrode (gray)</text>
+  <text x="575" y="314" text-anchor="middle" fill="#475569" font-size="10.5">Transport numbers: t<tspan dy="2" font-size="78%">+</tspan><tspan dy="-2">&#8203;</tspan> = u/(u+v) = 1/3,  t<tspan dy="2" font-size="78%">-</tspan><tspan dy="-2">&#8203;</tspan> = v/(u+v) = 2/3</text>
+  <text x="575" y="328" text-anchor="middle" fill="#475569" font-size="10.2">Combined with Kohlrausch's (u+v), yields individual speeds!</text>
+</svg>

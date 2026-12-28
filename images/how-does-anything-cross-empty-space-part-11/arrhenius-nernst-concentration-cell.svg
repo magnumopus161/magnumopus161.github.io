@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 350" font-family="'Segoe UI', Arial, sans-serif" font-size="12">
+  <defs>
+    <linearGradient id="concGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#dbeafe" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0.32"/>
+    </linearGradient>
+    <marker id="nR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e11d48"/>
+    </marker>
+    <marker id="nB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="nG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="780" height="350" rx="12" fill="#ffffff"/>
+
+  <!-- Panel (a): Nernst liquid junction -->
+  <rect x="16" y="16" width="352" height="318" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="192" y="40" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.5">(a) Nernst Liquid-Junction Balance (1888-1889)</text>
+  <text x="192" y="57" text-anchor="middle" fill="#475569" font-size="10.4">Case: cations faster than anions (u &gt; v, e.g. HCl)</text>
+
+  <!-- Concentration gradient box -->
+  <rect x="34" y="76" width="316" height="148" rx="8" fill="url(#concGrad)" stroke="#64748b" stroke-width="1.5"/>
+  <text x="72" y="96" text-anchor="middle" fill="#1e3a8a" font-weight="bold" font-size="11.5">Dilute (c&#8321;)</text>
+  <text x="310" y="96" text-anchor="middle" fill="#1e3a8a" font-weight="bold" font-size="11.5">Strong (c&#8322;)</text>
+  <text x="72" y="112" text-anchor="middle" fill="#be123c" font-size="9.8" font-weight="bold">net (+) side</text>
+  <text x="310" y="112" text-anchor="middle" fill="#1d4ed8" font-size="9.8" font-weight="bold">net (-) side</text>
+
+  <!-- Faster cation diffusing left -->
+  <circle cx="230" cy="136" r="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="230" y="140" text-anchor="middle" fill="#9f1239" font-weight="bold" font-size="12">+</text>
+  <line x1="218" y1="136" x2="128" y2="136" stroke="#e11d48" stroke-width="2.4" marker-end="url(#nR)"/>
+  <text x="166" y="125" text-anchor="middle" fill="#9f1239" font-size="9.8" font-weight="bold">osmotic drift (fast, u)</text>
+
+  <!-- Slower anion diffusing left -->
+  <circle cx="230" cy="170" r="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="230" y="174" text-anchor="middle" fill="#1e3a8a" font-weight="bold" font-size="13">-</text>
+  <line x1="218" y1="170" x2="168" y2="170" stroke="#2563eb" stroke-width="2.4" marker-end="url(#nB)"/>
+  <text x="174" y="187" text-anchor="middle" fill="#1e3a8a" font-size="9.8" font-weight="bold">osmotic drift (slow, v)</text>
+
+  <!-- Internal E field pointing right (from net + on left to net - on right) -->
+  <line x1="116" y1="206" x2="268" y2="206" stroke="#059669" stroke-width="2.4" marker-end="url(#nG)"/>
+  <text x="192" y="201" text-anchor="middle" fill="#065f46" font-size="9.8" font-weight="bold">internal field E = -dV/dx slows (+), speeds (-)</text>
+
+  <!-- Equations box -->
+  <rect x="34" y="236" width="316" height="84" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="192" y="257" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="10.8">Open-circuit steady state (i = 0):</text>
+  <text x="192" y="278" text-anchor="middle" fill="#065f46" font-weight="bold" font-size="11.2">V(c&#8322;) - V(c&#8321;) = - [(u-v)/(u+v)] (RT / zF) ln(c&#8322;/c&#8321;)</text>
+  <text x="192" y="297" text-anchor="middle" fill="#475569" font-size="9.8">Full M|M&#8314;(c&#8321;)||M&#8314;(c&#8322;)|M cell adds electrode drop:</text>
+  <text x="192" y="312" text-anchor="middle" fill="#334155" font-size="10.1" font-weight="bold">E<tspan dy="2" font-size="78%">cell</tspan><tspan dy="-2">&#8203;</tspan> = [2v / (u+v)] (RT / zF) ln(c&#8322;/c&#8321;)</text>
+
+  <!-- Panel (b): Weak vs Strong electrolyte curves -->
+  <rect x="386" y="16" width="378" height="318" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="575" y="40" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.5">(b) Equivalent Conductivity vs &#8730;c (25 &#176;C)</text>
+  <text x="575" y="57" text-anchor="middle" fill="#475569" font-size="10.4">Why Arrhenius-Ostwald works for weak, fails for strong</text>
+
+  <rect x="440" y="76" width="302" height="184" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <line x1="435" y1="260.0" x2="440" y2="260.0" stroke="#64748b" stroke-width="1"/><line x1="440" y1="260.0" x2="742" y2="260.0" stroke="#e2e8f0" stroke-width="0.9"/><text x="432" y="263.5" text-anchor="end" fill="#475569" font-size="9.8">0.00</text><line x1="435" y1="214.0" x2="440" y2="214.0" stroke="#64748b" stroke-width="1"/><line x1="440" y1="214.0" x2="742" y2="214.0" stroke="#e2e8f0" stroke-width="0.9"/><text x="432" y="217.5" text-anchor="end" fill="#475569" font-size="9.8">0.25</text><line x1="435" y1="168.0" x2="440" y2="168.0" stroke="#64748b" stroke-width="1"/><line x1="440" y1="168.0" x2="742" y2="168.0" stroke="#e2e8f0" stroke-width="0.9"/><text x="432" y="171.5" text-anchor="end" fill="#475569" font-size="9.8">0.50</text><line x1="435" y1="122.0" x2="440" y2="122.0" stroke="#64748b" stroke-width="1"/><line x1="440" y1="122.0" x2="742" y2="122.0" stroke="#e2e8f0" stroke-width="0.9"/><text x="432" y="125.5" text-anchor="end" fill="#475569" font-size="9.8">0.75</text><line x1="435" y1="76.0" x2="440" y2="76.0" stroke="#64748b" stroke-width="1"/><line x1="440" y1="76.0" x2="742" y2="76.0" stroke="#e2e8f0" stroke-width="0.9"/><text x="432" y="79.5" text-anchor="end" fill="#475569" font-size="9.8">1.00</text>
+  <line x1="440" y1="260" x2="742" y2="260" stroke="#334155" stroke-width="1.4"/>
+  <line x1="440" y1="76" x2="440" y2="260" stroke="#334155" stroke-width="1.4"/>
+  <line x1="440.0" y1="260" x2="440.0" y2="265" stroke="#64748b" stroke-width="1"/><text x="440.0" y="278" text-anchor="middle" fill="#475569" font-size="10">0.0</text><line x1="526.3" y1="260" x2="526.3" y2="265" stroke="#64748b" stroke-width="1"/><text x="526.3" y="278" text-anchor="middle" fill="#475569" font-size="10">0.1</text><line x1="612.6" y1="260" x2="612.6" y2="265" stroke="#64748b" stroke-width="1"/><text x="612.6" y="278" text-anchor="middle" fill="#475569" font-size="10">0.2</text><line x1="698.9" y1="260" x2="698.9" y2="265" stroke="#64748b" stroke-width="1"/><text x="698.9" y="278" text-anchor="middle" fill="#475569" font-size="10">0.3</text>
+
+  <!-- Limit dot at sqrt(c)=0 -->
+  <polyline points="440.0,76.0 440.4,76.1 443.4,76.5 446.5,76.9 449.5,77.3 452.5,77.7 455.5,78.1 458.5,78.5 461.5,78.8 464.6,79.2 467.6,79.6 470.6,80.0 473.6,80.4 476.6,80.7 479.6,81.1 482.7,81.5 485.7,81.9 488.7,82.2 491.7,82.6 494.7,83.0 497.7,83.3 500.7,83.7 503.8,84.0 506.8,84.4 509.8,84.7 512.8,85.1 515.8,85.4 518.8,85.8 521.9,86.1 524.9,86.4 527.9,86.8 530.9,87.1 533.9,87.5 536.9,87.8 539.9,88.1 543.0,88.4 546.0,88.8 549.0,89.1 552.0,89.4 555.0,89.7 558.0,90.0 561.1,90.4 564.1,90.7 567.1,91.0 570.1,91.3 573.1,91.6 576.1,91.9 579.2,92.2 582.2,92.5 585.2,92.8 588.2,93.1 591.2,93.4 594.2,93.7 597.2,94.0 600.3,94.3 603.3,94.6 606.3,94.8 609.3,95.1 612.3,95.4 615.3,95.7 618.4,96.0 621.4,96.3 624.4,96.5 627.4,96.8 630.4,97.1 633.4,97.4 636.5,97.6 639.5,97.9 642.5,98.2 645.5,98.4 648.5,98.7 651.5,99.0 654.5,99.2 657.6,99.5 660.6,99.8 663.6,100.0 666.6,100.3 669.6,100.5 672.6,100.8 675.7,101.0 678.7,101.3 681.7,101.5 684.7,101.8 687.7,102.0 690.7,102.3 693.7,102.5 696.8,102.8 699.8,103.0 702.8,103.2 705.8,103.5 708.8,103.7 711.8,103.9 714.9,104.2 717.9,104.4 720.9,104.6 723.9,104.9 726.9,105.1 729.9,105.3 733.0,105.6 736.0,105.8 739.0,106.0 742.0,106.2" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+  <polyline points="440.0,76.0 440.4,78.5 443.4,142.5 446.5,181.2 449.5,201.3 452.5,213.4 455.5,221.4 458.5,227.1 461.5,231.3 464.6,234.5 467.6,237.1 470.6,239.3 473.6,241.0 476.6,242.5 479.6,243.8 482.7,244.9 485.7,245.8 488.7,246.7 491.7,247.4 494.7,248.1 497.7,248.7 500.7,249.2 503.8,249.7 506.8,250.2 509.8,250.6 512.8,251.0 515.8,251.3 518.8,251.7 521.9,252.0 524.9,252.2 527.9,252.5 530.9,252.7 533.9,253.0 536.9,253.2 539.9,253.4 543.0,253.6 546.0,253.8 549.0,253.9 552.0,254.1 555.0,254.2 558.0,254.4 561.1,254.5 564.1,254.7 567.1,254.8 570.1,254.9 573.1,255.0 576.1,255.1 579.2,255.2 582.2,255.3 585.2,255.4 588.2,255.5 591.2,255.6 594.2,255.7 597.2,255.8 600.3,255.8 603.3,255.9 606.3,256.0 609.3,256.1 612.3,256.1 615.3,256.2 618.4,256.3 621.4,256.3 624.4,256.4 627.4,256.4 630.4,256.5 633.4,256.6 636.5,256.6 639.5,256.7 642.5,256.7 645.5,256.8 648.5,256.8 651.5,256.8 654.5,256.9 657.6,256.9 660.6,257.0 663.6,257.0 666.6,257.1 669.6,257.1 672.6,257.1 675.7,257.2 678.7,257.2 681.7,257.2 684.7,257.3 687.7,257.3 690.7,257.3 693.7,257.4 696.8,257.4 699.8,257.4 702.8,257.5 705.8,257.5 708.8,257.5 711.8,257.5 714.9,257.6 717.9,257.6 720.9,257.6 723.9,257.6 726.9,257.7 729.9,257.7 733.0,257.7 736.0,257.7 739.0,257.8 742.0,257.8" fill="none" stroke="#e11d48" stroke-width="2.6"/>
+  <circle cx="440.0" cy="76.0" r="4.5" fill="#059669"/>
+  <text x="452.9" y="69.0" fill="#065f46" font-weight="bold" font-size="9.8">&#955;&#8320; = F(u + v)</text>
+
+  <!-- Direct curve labels -->
+  <text x="598" y="106" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-size="10.5">Strong (KCl-like)</text>
+  <text x="598" y="119" text-anchor="middle" fill="#1e3a8a" font-size="9.5">100% ionized; ion-cloud drag</text>
+  <text x="598" y="131" text-anchor="middle" fill="#1e3a8a" font-size="9.3">(Debye-H&#252;ckel-Onsager, 1923-26)</text>
+
+  <text x="562" y="218" text-anchor="middle" fill="#be123c" font-weight="bold" font-size="10.5">Weak (acetic acid, K = 1.8&#215;10&#8315;&#8309;)</text>
+  <text x="562" y="231" text-anchor="middle" fill="#9f1239" font-size="9.5">Ostwald dilution law: &#945;&#178;c/(1-&#945;) = K</text>
+
+  <text x="591.0" y="297" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="bold">&#8730;c  (mol&#189; L&#8315;&#189;)</text>
+  <text x="403" y="168.0" text-anchor="middle" fill="#0f172a" font-size="10.8" font-weight="bold" transform="rotate(-90 403 168.0)">&#923; / &#923;&#8320;  (normalized)</text>
+
+  <text x="575" y="317" text-anchor="middle" fill="#475569" font-size="10.1">Both curves converge to Kohlrausch's independent-ion limit &#955;&#8320;</text>
+  <text x="575" y="329" text-anchor="middle" fill="#475569" font-size="10.1">at infinite dilution (c &#8594; 0).</text>
+</svg>

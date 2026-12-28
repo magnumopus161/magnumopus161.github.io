@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" font-family="'Segoe UI', Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="m5b" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,1 L9.2,5 L0,9 z" fill="#2563eb"/></marker>
+    <marker id="m5r" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.2,5 L0,9 z" fill="#e11d48"/></marker>
+    <marker id="m5g" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.2,5 L0,9 z" fill="#059669"/></marker>
+  </defs>
+  <rect width="780" height="340" rx="12" fill="#ffffff"/>
+
+  <!-- Panel (a): Amperian molecular currents -->
+  <rect x="18" y="16" width="356" height="308" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="196" y="42" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.8">(a) Amp&#232;re's Molecular Currents</text>
+  <text x="196" y="60" text-anchor="middle" fill="#475569" font-size="10.4">Cross-section perpendicular to N-S axis (N pole out of page &#8857;)</text>
+
+  <!-- Magnet body outline -->
+  <rect x="46" y="102" width="272" height="172" rx="18" fill="#ffffff" stroke="#e11d48" stroke-width="2.6"/>
+
+  <!-- 5x3 grid of counterclockwise loops -->
+    <circle cx="78" cy="136" r="22" fill="#dbeafe" fill-opacity="0.45" stroke="#2563eb" stroke-width="1.8"/>
+  <path d="M 82,114 L 75,114" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <path d="M 74,158 L 81,158" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <circle cx="130" cy="136" r="22" fill="#dbeafe" fill-opacity="0.45" stroke="#2563eb" stroke-width="1.8"/>
+  <path d="M 134,114 L 127,114" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <path d="M 126,158 L 133,158" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <circle cx="182" cy="136" r="22" fill="#dbeafe" fill-opacity="0.45" stroke="#2563eb" stroke-width="1.8"/>
+  <path d="M 186,114 L 179,114" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <path d="M 178,158 L 185,158" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <circle cx="234" cy="136" r="22" fill="#dbeafe" fill-opacity="0.45" stroke="#2563eb" stroke-width="1.8"/>
+  <path d="M 238,114 L 231,114" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <path d="M 230,158 L 237,158" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <circle cx="286" cy="136" r="22" fill="#dbeafe" fill-opacity="0.45" stroke="#2563eb" stroke-width="1.8"/>
+  <path d="M 290,114 L 283,114" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <path d="M 282,158 L 289,158" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <circle cx="78" cy="188" r="22" fill="#dbeafe" fill-opacity="0.45" stroke="#2563eb" stroke-width="1.8"/>
+  <path d="M 82,166 L 75,166" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <path d="M 74,210 L 81,210" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <circle cx="130" cy="188" r="22" fill="#dbeafe" fill-opacity="0.45" stroke="#2563eb" stroke-width="1.8"/>
+  <path d="M 134,166 L 127,166" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <path d="M 126,210 L 133,210" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <circle cx="182" cy="188" r="22" fill="#dbeafe" fill-opacity="0.45" stroke="#2563eb" stroke-width="1.8"/>
+  <path d="M 186,166 L 179,166" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <path d="M 178,210 L 185,210" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <circle cx="234" cy="188" r="22" fill="#dbeafe" fill-opacity="0.45" stroke="#2563eb" stroke-width="1.8"/>
+  <path d="M 238,166 L 231,166" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <path d="M 230,210 L 237,210" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <circle cx="286" cy="188" r="22" fill="#dbeafe" fill-opacity="0.45" stroke="#2563eb" stroke-width="1.8"/>
+  <path d="M 290,166 L 283,166" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <path d="M 282,210 L 289,210" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <circle cx="78" cy="240" r="22" fill="#dbeafe" fill-opacity="0.45" stroke="#2563eb" stroke-width="1.8"/>
+  <path d="M 82,218 L 75,218" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <path d="M 74,262 L 81,262" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <circle cx="130" cy="240" r="22" fill="#dbeafe" fill-opacity="0.45" stroke="#2563eb" stroke-width="1.8"/>
+  <path d="M 134,218 L 127,218" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <path d="M 126,262 L 133,262" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <circle cx="182" cy="240" r="22" fill="#dbeafe" fill-opacity="0.45" stroke="#2563eb" stroke-width="1.8"/>
+  <path d="M 186,218 L 179,218" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <path d="M 178,262 L 185,262" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <circle cx="234" cy="240" r="22" fill="#dbeafe" fill-opacity="0.45" stroke="#2563eb" stroke-width="1.8"/>
+  <path d="M 238,218 L 231,218" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <path d="M 230,262 L 237,262" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <circle cx="286" cy="240" r="22" fill="#dbeafe" fill-opacity="0.45" stroke="#2563eb" stroke-width="1.8"/>
+  <path d="M 290,218 L 283,218" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+  <path d="M 282,262 L 289,262" stroke="#2563eb" stroke-width="2" marker-end="url(#m5b)"/>
+
+  <!-- Boundary macroscopic current direction arrows (CCW around outer rim!) -->
+  <line x1="210" y1="102" x2="152" y2="102" stroke="#e11d48" stroke-width="3" marker-end="url(#m5r)"/>
+  <line x1="152" y1="274" x2="210" y2="274" stroke="#e11d48" stroke-width="3" marker-end="url(#m5r)"/>
+  <line x1="46" y1="160" x2="46" y2="212" stroke="#e11d48" stroke-width="3" marker-end="url(#m5r)"/>
+  <line x1="318" y1="212" x2="318" y2="160" stroke="#e11d48" stroke-width="3" marker-end="url(#m5r)"/>
+
+  <!-- Interior cancellation highlight -->
+  <text x="328" y="156" fill="#be123c" font-size="9.5" font-weight="bold">net</text>
+  <text x="328" y="168" fill="#be123c" font-size="9.5" font-weight="bold">rim</text>
+  <text x="328" y="180" fill="#be123c" font-size="9.5" font-weight="bold">flow</text>
+
+  <text x="182" y="294" text-anchor="middle" fill="#334155" font-size="10">Interior neighbors flow oppositely and cancel out.</text>
+  <text x="182" y="310" text-anchor="middle" fill="#64748b" font-size="9.4">Modern origin: quantum electron spin + orbital motion.</text>
+
+  <!-- Panel (b): Equivalent Magnetic Shell -->
+  <rect x="392" y="16" width="370" height="308" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="577" y="42" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.8">(b) Equivalent Magnetic Shell</text>
+  <text x="577" y="60" text-anchor="middle" fill="#475569" font-size="10.4">Any surface bounded by loop C reproduces its external B field.</text>
+
+  <!-- Back arc of loop (dashed behind dome) -->
+  <path d="M 462,216 C 462,172 722,172 722,216" fill="none" stroke="#92400e" stroke-width="3.2" stroke-dasharray="6 4"/>
+  <!-- Dome-shaped magnetic shell bounded by loop C -->
+  <path d="M 462,216 C 462,172 722,172 722,216 C 722,130 462,130 462,216 Z" fill="#fef3c7" fill-opacity="0.72" stroke="#d97706" stroke-width="1.5"/>
+  <path d="M 462,216 C 462,262 722,262 722,216 C 722,130 462,130 462,216 Z" fill="#dbeafe" fill-opacity="0.40" stroke="#d97706" stroke-width="1.5"/>
+
+  <!-- Front arc of current loop (flows LEFT -> RIGHT in front = CCW from above!) -->
+  <path d="M 462,216 C 462,262 722,262 722,216" fill="none" stroke="#b45309" stroke-width="4"/>
+  <line x1="564" y1="250" x2="622" y2="250" stroke="#78350f" stroke-width="2.6" marker-end="url(#m5r)"/>
+  <text x="593" y="272" text-anchor="middle" fill="#92400e" font-size="10.6" font-weight="bold">current i around boundary C</text>
+
+  <!-- Normal dipoles across the shell (red tip N up, blue tail S down) -->
+    <g transform="translate(510,178) rotate(-22)"><line x1="0" y1="14" x2="0" y2="-16" stroke="#475569" stroke-width="1.6"/><polygon points="0,-20 4.5,-10 -4.5,-10" fill="#e11d48"/><circle cx="0" cy="14" r="3.6" fill="#2563eb"/></g>
+  <g transform="translate(552,160) rotate(-10)"><line x1="0" y1="14" x2="0" y2="-16" stroke="#475569" stroke-width="1.6"/><polygon points="0,-20 4.5,-10 -4.5,-10" fill="#e11d48"/><circle cx="0" cy="14" r="3.6" fill="#2563eb"/></g>
+  <g transform="translate(596,154) rotate(2)"><line x1="0" y1="14" x2="0" y2="-16" stroke="#475569" stroke-width="1.6"/><polygon points="0,-20 4.5,-10 -4.5,-10" fill="#e11d48"/><circle cx="0" cy="14" r="3.6" fill="#2563eb"/></g>
+  <g transform="translate(640,160) rotate(14)"><line x1="0" y1="14" x2="0" y2="-16" stroke="#475569" stroke-width="1.6"/><polygon points="0,-20 4.5,-10 -4.5,-10" fill="#e11d48"/><circle cx="0" cy="14" r="3.6" fill="#2563eb"/></g>
+  <g transform="translate(678,178) rotate(25)"><line x1="0" y1="14" x2="0" y2="-16" stroke="#475569" stroke-width="1.6"/><polygon points="0,-20 4.5,-10 -4.5,-10" fill="#e11d48"/><circle cx="0" cy="14" r="3.6" fill="#2563eb"/></g>
+  <g transform="translate(536,198) rotate(-14)"><line x1="0" y1="14" x2="0" y2="-16" stroke="#475569" stroke-width="1.6"/><polygon points="0,-20 4.5,-10 -4.5,-10" fill="#e11d48"/><circle cx="0" cy="14" r="3.6" fill="#2563eb"/></g>
+  <g transform="translate(582,188) rotate(-2)"><line x1="0" y1="14" x2="0" y2="-16" stroke="#475569" stroke-width="1.6"/><polygon points="0,-20 4.5,-10 -4.5,-10" fill="#e11d48"/><circle cx="0" cy="14" r="3.6" fill="#2563eb"/></g>
+  <g transform="translate(626,190) rotate(10)"><line x1="0" y1="14" x2="0" y2="-16" stroke="#475569" stroke-width="1.6"/><polygon points="0,-20 4.5,-10 -4.5,-10" fill="#e11d48"/><circle cx="0" cy="14" r="3.6" fill="#2563eb"/></g>
+  <g transform="translate(664,204) rotate(22)"><line x1="0" y1="14" x2="0" y2="-16" stroke="#475569" stroke-width="1.6"/><polygon points="0,-20 4.5,-10 -4.5,-10" fill="#e11d48"/><circle cx="0" cy="14" r="3.6" fill="#2563eb"/></g>
+
+  <!-- Top / bottom polarity labels -->
+  <text x="592" y="106" text-anchor="middle" fill="#be123c" font-weight="bold" font-size="11.5">N face (+ surface poles, normal n)</text>
+  <text x="592" y="232" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-size="10.4">S face underneath</text>
+
+  <!-- Legend pill -->
+  <rect x="424" y="286" width="306" height="24" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="577" y="302" text-anchor="middle" fill="#334155" font-size="9.7">Shell dipole density &#8733; i; exact shape of dome does not matter outside!</text>
+</svg>

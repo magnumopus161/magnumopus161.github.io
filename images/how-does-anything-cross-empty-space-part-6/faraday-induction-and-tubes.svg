@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" font-family="'Segoe UI', Arial, sans-serif" font-size="12">
+  <defs>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0,1 L 9,5 L 0,9 z" fill="#e11d48"/>
+    </marker>
+  </defs>
+  <rect width="780" height="340" rx="12" fill="#ffffff"/>
+
+  <!-- Panel (a): Faraday's Iron Ring (29 Aug 1831) -->
+  <rect x="18" y="16" width="364" height="308" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="200" y="40" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.5">(a) Iron-Ring Induction (29 Aug 1831)</text>
+
+  <!-- Soft iron ring -->
+  <circle cx="142" cy="152" r="54" fill="none" stroke="#94a3b8" stroke-width="20"/>
+  <circle cx="142" cy="152" r="64" fill="none" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="142" cy="152" r="44" fill="none" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="142" cy="152" r="54" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <polygon points="146,98 137,93.5 137,102.5" fill="#0d9488"/>
+  <polygon points="138,206 147,201.5 147,210.5" fill="#0d9488"/>
+  <text x="142" y="149" text-anchor="middle" fill="#475569" font-size="10" font-weight="bold">soft iron</text>
+  <text x="142" y="162" text-anchor="middle" fill="#0d9488" font-size="9.5" font-weight="bold">flux &#934;<tspan dy="3" font-size="76%">B</tspan><tspan dy="-3">&#8203;</tspan></text>
+
+  <!-- Primary coil A wires to battery/switch -->
+  <line x1="115.6" y1="183.4" x2="98.9" y2="203.3" stroke="#e11d48" stroke-width="3.2" stroke-linecap="round"/><line x1="107.8" y1="174.6" x2="86.1" y2="189.0" stroke="#e11d48" stroke-width="3.2" stroke-linecap="round"/><line x1="102.8" y1="164.0" x2="77.9" y2="171.6" stroke="#e11d48" stroke-width="3.2" stroke-linecap="round"/><line x1="101.0" y1="152.4" x2="75.0" y2="152.6" stroke="#e11d48" stroke-width="3.2" stroke-linecap="round"/><line x1="102.6" y1="140.7" x2="77.6" y2="133.5" stroke="#e11d48" stroke-width="3.2" stroke-linecap="round"/><line x1="107.4" y1="130.0" x2="85.5" y2="116.0" stroke="#e11d48" stroke-width="3.2" stroke-linecap="round"/><line x1="115.1" y1="121.1" x2="98.0" y2="101.4" stroke="#e11d48" stroke-width="3.2" stroke-linecap="round"/>
+  <polyline points="99,112 52,112 52,135" fill="none" stroke="#e11d48" stroke-width="1.8"/>
+  <polyline points="99,192 52,192 52,172" fill="none" stroke="#e11d48" stroke-width="1.8"/>
+  <line x1="40" y1="145" x2="64" y2="145" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="46" y1="152" x2="58" y2="152" stroke="#0f172a" stroke-width="3.2"/>
+  <line x1="40" y1="159" x2="64" y2="159" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="46" y1="166" x2="58" y2="166" stroke="#0f172a" stroke-width="3.2"/>
+  <line x1="52" y1="135" x2="52" y2="145" stroke="#e11d48" stroke-width="1.8"/>
+  <line x1="52" y1="166" x2="52" y2="172" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="52" y="102" text-anchor="middle" fill="#9f1239" font-size="9.8" font-weight="bold">Coil A</text>
+  <text x="37" y="158" text-anchor="end" fill="#334155" font-size="9">+</text>
+  <circle cx="70" cy="192" r="2.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+  <line x1="70" y1="192" x2="84" y2="183" stroke="#0f172a" stroke-width="1.8"/>
+  <circle cx="86" cy="192" r="2.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>
+  <text x="77" y="208" text-anchor="middle" fill="#475569" font-size="9">switch</text>
+
+  <!-- Secondary coil B wires to galvanometer -->
+  <line x1="168.4" y1="120.6" x2="185.1" y2="100.7" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/><line x1="176.2" y1="129.4" x2="197.9" y2="115.0" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/><line x1="181.2" y1="140.0" x2="206.1" y2="132.4" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/><line x1="183.0" y1="151.6" x2="209.0" y2="151.4" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/><line x1="181.4" y1="163.3" x2="206.4" y2="170.5" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/><line x1="176.6" y1="174.0" x2="198.5" y2="188.0" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/><line x1="168.9" y1="182.9" x2="186.0" y2="202.6" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/>
+  <polyline points="185,112 238,112 238,136" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+  <polyline points="185,192 238,192 238,168" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="238" cy="152" r="16" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.8"/>
+  <line x1="238" y1="162" x2="245" y2="143" stroke="#e11d48" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="238" cy="152" r="2" fill="#0f172a"/>
+  <text x="238" y="102" text-anchor="middle" fill="#1e3a8a" font-size="9.8" font-weight="bold">Coil B</text>
+  <text x="238" y="208" text-anchor="middle" fill="#475569" font-size="9">galvanometer</text>
+
+  <!-- Pulse inset graph -->
+  <rect x="272" y="84" width="98" height="132" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="321" y="99" text-anchor="middle" fill="#0f172a" font-size="9.2" font-weight="bold">Make / Break</text>
+  <line x1="282" y1="138" x2="360" y2="138" stroke="#94a3b8" stroke-width="1"/>
+  <text x="282" y="114" fill="#9f1239" font-size="8.8" font-weight="bold">I<tspan dy="3" font-size="76%">A</tspan><tspan dy="-3">&#8203;</tspan> (primary)</text>
+  <polyline points="282,138 298,138 298,120 340,120 340,138 360,138" fill="none" stroke="#e11d48" stroke-width="2"/>
+  <line x1="282" y1="184" x2="360" y2="184" stroke="#94a3b8" stroke-width="1"/>
+  <text x="282" y="162" fill="#1e3a8a" font-size="8.8" font-weight="bold">I<tspan dy="3" font-size="76%">B</tspan><tspan dy="-3">&#8203;</tspan> (induced)</text>
+  <polyline points="282,184 295,184 298,166 303,184 337,184 340,202 345,184 360,184" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <text x="319" y="178" text-anchor="middle" fill="#64748b" font-size="7.8">steady: 0</text>
+  <text x="352" y="210" text-anchor="end" fill="#64748b" font-size="7.8">time &#8594;</text>
+  <line x1="298" y1="138" x2="298" y2="164" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2 2"/>
+  <line x1="340" y1="138" x2="340" y2="184" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2 2"/>
+
+  <rect x="34" y="232" width="332" height="44" rx="6" fill="#fff1f2" stroke="#fecdd3" stroke-width="1"/>
+  <text x="200" y="250" text-anchor="middle" fill="#9f1239" font-size="10.5" font-weight="bold">Current appears only while &#934;<tspan dy="3" font-size="76%">B</tspan><tspan dy="-3">&#8203;</tspan> changes</text>
+  <text x="200" y="266" text-anchor="middle" fill="#475569" font-size="10">Close switch: +kick | Steady: zero | Open switch: &#8722;kick</text>
+
+  <text x="200" y="295" text-anchor="middle" fill="#334155" font-size="10.8">First transformer: changing current in A varies</text>
+  <text x="200" y="311" text-anchor="middle" fill="#334155" font-size="10.8">magnetic flux in the iron ring, inducing EMF in B.</text>
+
+  <!-- Panel (b): Tube of Magnetic Force & Cutting Lines -->
+  <rect x="398" y="16" width="364" height="308" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="580" y="40" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.5">(b) Tube of Force &amp; Line-Cutting Law</text>
+
+  <!-- Exact tube envelope matching top and bottom field lines -->
+  <path d="M 436,134.0 C 510,118.0 605,126.0 696,98.0 L 696,206.0 C 605,210.0 510,154.0 436,170.0 Z" fill="#ccfbf1" fill-opacity="0.5" stroke="none"/>
+  <path d="M 436,134.0 C 510,118.0 605,126.0 696,98.0" fill="none" stroke="#0d9488" stroke-width="1.55"/><path d="M 436,143.0 C 510,127.0 605,147.0 696,125.0" fill="none" stroke="#0d9488" stroke-width="1.55"/><polygon points="586.1,136.3 577.1,132.8 577.1,139.8" fill="#0d9488"/><path d="M 436,152.0 C 510,136.0 605,168.0 696,152.0" fill="none" stroke="#0d9488" stroke-width="2.0"/><polygon points="586.1,153.9 577.1,150.4 577.1,157.4" fill="#0d9488"/><path d="M 436,161.0 C 510,145.0 605,189.0 696,179.0" fill="none" stroke="#0d9488" stroke-width="1.55"/><polygon points="586.1,171.5 577.1,168.0 577.1,175.0" fill="#0d9488"/><path d="M 436,170.0 C 510,154.0 605,210.0 696,206.0" fill="none" stroke="#0d9488" stroke-width="1.55"/>
+
+  <!-- Cross-section ellipse A_1 (left, narrow) -->
+  <ellipse cx="436" cy="152" rx="7" ry="18" fill="#99f6e4" fill-opacity="0.65" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="436" y="121" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="bold">A<tspan dy="3" font-size="76%">1</tspan><tspan dy="-3">&#8203;</tspan></text>
+  <text x="436" y="187" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="bold">strong B<tspan dy="3" font-size="76%">1</tspan><tspan dy="-3">&#8203;</tspan></text>
+  <text x="436" y="200" text-anchor="middle" fill="#475569" font-size="9">(crowded)</text>
+
+  <!-- Cross-section ellipse A_2 (right, wide) -->
+  <ellipse cx="696" cy="152" rx="12" ry="54" fill="#99f6e4" fill-opacity="0.45" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="696" y="88" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="bold">A<tspan dy="3" font-size="76%">2</tspan><tspan dy="-3">&#8203;</tspan></text>
+  <text x="696" y="222" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="bold">weak B<tspan dy="3" font-size="76%">2</tspan><tspan dy="-3">&#8203;</tspan></text>
+  <text x="696" y="235" text-anchor="middle" fill="#475569" font-size="9">(spread out)</text>
+
+  <!-- Moving wire cutting the tube -->
+  <line x1="548" y1="90" x2="548" y2="210" stroke="#e11d48" stroke-width="4.2" stroke-linecap="round"/>
+  <circle cx="548" cy="90" r="4" fill="#e11d48"/>
+  <circle cx="548" cy="210" r="4" fill="#e11d48"/>
+  <line x1="552" y1="104" x2="584" y2="86" stroke="#e11d48" stroke-width="2" marker-end="url(#arrRed)"/>
+  <text x="588" y="85" fill="#9f1239" font-size="10.5" font-weight="bold">v</text>
+  <text x="548" y="79" text-anchor="middle" fill="#9f1239" font-size="10" font-weight="bold">moving wire</text>
+
+  <rect x="424" y="242" width="312" height="34" rx="6" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2"/>
+  <text x="580" y="263" text-anchor="middle" fill="#115e59" font-size="11.2" font-weight="bold">B<tspan dy="3" font-size="76%">1</tspan><tspan dy="-3">&#8203;</tspan>A<tspan dy="3" font-size="76%">1</tspan><tspan dy="-3">&#8203;</tspan> = B<tspan dy="3" font-size="76%">2</tspan><tspan dy="-3">&#8203;</tspan>A<tspan dy="3" font-size="76%">2</tspan><tspan dy="-3">&#8203;</tspan> = const   |   EMF &#8733; |d&#934;<tspan dy="3" font-size="76%">B</tspan><tspan dy="-3">&#8203;</tspan>/dt|</text>
+
+  <text x="580" y="295" text-anchor="middle" fill="#334155" font-size="10.8">Same number of unit lines thread every cross-section.</text>
+  <text x="580" y="311" text-anchor="middle" fill="#334155" font-size="10.8">Induced EMF depends only on lines cut per second.</text>
+</svg>

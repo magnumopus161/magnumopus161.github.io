@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 336" font-family="'Segoe UI', Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e11d48"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="780" height="336" rx="12" fill="#ffffff"/>
+  <!-- Left Panel: Skin Effect -->
+  <rect x="20" y="16" width="360" height="304" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="200" y="42" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-size="14">(a) Skin Effect in Good Conductors</text>
+  <text x="200" y="59" text-anchor="middle" fill="#475569" font-size="11">Lamb (1883), Heaviside (1885), Rayleigh (1886)</text>
+
+  <!-- Wire cross-section mini icons (DC vs High-f AC) cleanly above plot top (122) -->
+  <circle cx="118" cy="88" r="15" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="141" y="85" fill="#334155" font-size="10.2" font-weight="bold">DC / low f</text>
+  <text x="141" y="97" fill="#64748b" font-size="9.5">uniform J</text>
+
+  <circle cx="238" cy="88" r="15" fill="#e2e8f0" stroke="#1d4ed8" stroke-width="4.5"/>
+  <circle cx="238" cy="88" r="12.8" fill="#f1f5f9" stroke="none"/>
+  <text x="261" y="85" fill="#334155" font-size="10.2" font-weight="bold">high f AC</text>
+  <text x="261" y="97" fill="#64748b" font-size="9.5">B &#8776; 0 inside</text>
+
+  <!-- Decay plot axes -->
+  <rect x="82" y="122" width="256" height="106" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <polygon points="86.0,224.0 86.0,128.0 89.0,132.7 92.0,137.1 95.0,141.4 98.0,145.4 101.0,149.2 104.0,152.9 107.0,156.3 110.0,159.6 113.0,162.8 116.0,165.8 119.0,168.6 122.0,171.3 125.0,173.9 128.0,176.3 131.0,178.7 134.0,180.9 137.0,183.0 140.0,185.0 143.0,186.9 146.0,188.7 149.0,190.4 152.0,192.0 155.0,193.6 158.0,195.1 161.0,196.5 164.0,197.8 167.0,199.1 170.0,200.3 173.0,201.5 176.0,202.6 179.0,203.6 182.0,204.6 185.0,205.6 188.0,206.5 191.0,207.3 194.0,208.1 197.0,208.9 200.0,209.6 203.0,210.3 206.0,211.0 209.0,211.6 212.0,212.2 215.0,212.8 218.0,213.4 221.0,213.9 224.0,214.4 227.0,214.8 230.0,215.3 233.0,215.7 236.0,216.1 239.0,216.5 242.0,216.9 245.0,217.2 248.0,217.5 251.0,217.9 254.0,218.2 257.0,218.4 260.0,218.7 263.0,219.0 266.0,219.2 269.0,219.5 272.0,219.7 275.0,219.9 278.0,220.1 281.0,220.3 284.0,220.5 287.0,220.6 290.0,220.8 293.0,221.0 296.0,221.1 299.0,221.2 302.0,221.4 305.0,221.5 308.0,221.6 311.0,221.7 314.0,221.9 317.0,222.0 320.0,222.1 323.0,222.2 326.0,222.2 326.0,224.0" fill="#dbeafe" opacity="0.65"/>
+  <polyline points="86.0,128.0 89.0,132.7 92.0,137.1 95.0,141.4 98.0,145.4 101.0,149.2 104.0,152.9 107.0,156.3 110.0,159.6 113.0,162.8 116.0,165.8 119.0,168.6 122.0,171.3 125.0,173.9 128.0,176.3 131.0,178.7 134.0,180.9 137.0,183.0 140.0,185.0 143.0,186.9 146.0,188.7 149.0,190.4 152.0,192.0 155.0,193.6 158.0,195.1 161.0,196.5 164.0,197.8 167.0,199.1 170.0,200.3 173.0,201.5 176.0,202.6 179.0,203.6 182.0,204.6 185.0,205.6 188.0,206.5 191.0,207.3 194.0,208.1 197.0,208.9 200.0,209.6 203.0,210.3 206.0,211.0 209.0,211.6 212.0,212.2 215.0,212.8 218.0,213.4 221.0,213.9 224.0,214.4 227.0,214.8 230.0,215.3 233.0,215.7 236.0,216.1 239.0,216.5 242.0,216.9 245.0,217.2 248.0,217.5 251.0,217.9 254.0,218.2 257.0,218.4 260.0,218.7 263.0,219.0 266.0,219.2 269.0,219.5 272.0,219.7 275.0,219.9 278.0,220.1 281.0,220.3 284.0,220.5 287.0,220.6 290.0,220.8 293.0,221.0 296.0,221.1 299.0,221.2 302.0,221.4 305.0,221.5 308.0,221.6 311.0,221.7 314.0,221.9 317.0,222.0 320.0,222.1 323.0,222.2 326.0,222.2" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+
+  <line x1="86" y1="224" x2="332" y2="224" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-slate)"/>
+  <line x1="86" y1="224" x2="86" y2="120" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-slate)"/>
+
+  <!-- Skin depth d = delta marker -->
+  <line x1="146.0" y1="224.0" x2="146.0" y2="188.7" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="86.0" y1="188.7" x2="146.0" y2="188.7" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="146.0" cy="188.7" r="4" fill="#e11d48"/>
+  <text x="80" y="192.7" text-anchor="end" fill="#be123c" font-size="9.8" font-weight="bold">1/e</text>
+  <text x="80" y="132" text-anchor="end" fill="#334155" font-size="9.8">1.0</text>
+  <text x="80" y="227" text-anchor="end" fill="#334155" font-size="9.8">0</text>
+  <text x="54" y="176" text-anchor="middle" fill="#334155" font-size="10.2" font-weight="bold" transform="rotate(-90 54 176)">J(d) / J&#8320;</text>
+
+  <!-- x-axis ticks -->
+  <g fill="#334155" font-size="9.8" text-anchor="middle">
+    <text x="86" y="238">0</text>
+    <text x="146" y="238" fill="#be123c" font-weight="bold">&#948;</text>
+    <text x="206" y="238">2&#948;</text>
+    <text x="266" y="238">3&#948;</text>
+    <text x="326" y="238">4&#948;</text>
+  </g>
+  <text x="206" y="252" text-anchor="middle" fill="#334155" font-size="10.2">depth d below surface</text>
+  <text x="154.0" y="179.7" fill="#be123c" font-size="9.8" font-weight="bold">37% of J&#8320;</text>
+
+  <!-- Footer -->
+  <text x="200" y="278" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="11.6">J(d) = J&#8320; exp(&#8722;d/&#948;),   &#948; &#8733; 1/&#8730;(&#969;&#956;&#963;)</text>
+  <text x="200" y="297" text-anchor="middle" fill="#475569" font-size="10.6">Minimizes interior magnetic energy at high frequency</text>
+
+  <!-- Right Panel: FitzGerald vs Hertz Radiators -->
+  <rect x="400" y="16" width="360" height="304" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="580" y="42" text-anchor="middle" fill="#059669" font-weight="bold" font-size="14">(b) Two Complementary Dipole Radiators</text>
+  <text x="580" y="59" text-anchor="middle" fill="#475569" font-size="11">Both radiate energy at rate P &#8733; &#969;&#8308; &#8733; 1/&#955;&#8308;</text>
+
+  <!-- Sub-box 1: FitzGerald Magnetic Loop (1883) -->
+  <rect x="418" y="76" width="324" height="102" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="434" y="96" fill="#1d4ed8" font-weight="bold" font-size="11.8">FitzGerald Magnetic Oscillator (1883)</text>
+  <!-- Closed circular loop with tiny gap + close parallel capacitor plates -->
+  <path d="M 485,152 A 28,28 0 1,1 505,152" fill="none" stroke="#2563eb" stroke-width="3.2"/>
+  <line x1="485" y1="152" x2="485" y2="167" stroke="#2563eb" stroke-width="2.4"/>
+  <line x1="505" y1="152" x2="505" y2="167" stroke="#2563eb" stroke-width="2.4"/>
+  <line x1="477" y1="167" x2="493" y2="167" stroke="#0f172a" stroke-width="3"/>
+  <line x1="497" y1="167" x2="513" y2="167" stroke="#0f172a" stroke-width="3"/>
+  <!-- Oscillating m vector through loop -->
+  <line x1="495" y1="140" x2="495" y2="108" stroke="#d97706" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <text x="490" y="131" text-anchor="end" fill="#b45309" font-size="9.5" font-weight="bold">m(t)</text>
+  <text x="550" y="116" fill="#334155" font-size="10.4">E field trapped in tight capacitor</text>
+  <text x="550" y="133" fill="#334155" font-size="10.4">Loop current drives magnetic dipole</text>
+  <text x="550" y="153" fill="#1d4ed8" font-size="10.4" font-weight="bold">P = 16&#960;&#8308; A&#178; S&#178; / (3 c&#179; T&#8308;)</text>
+  <text x="550" y="168" fill="#64748b" font-size="9.2">(SA = peak magnetic moment)</text>
+
+  <!-- Sub-box 2: Hertz Electric Dipole (1887-88) -->
+  <rect x="418" y="190" width="324" height="106" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="434" y="210" fill="#be123c" font-weight="bold" font-size="11.8">Hertz Open Electric Dipole (1887-88)</text>
+  <!-- Two widely separated metal sheets connected by rods to central spark gap -->
+  <rect x="436" y="232" width="18" height="44" rx="2" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <rect x="536" y="232" width="18" height="44" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <line x1="454" y1="254" x2="486" y2="254" stroke="#334155" stroke-width="2.6"/>
+  <line x1="504" y1="254" x2="536" y2="254" stroke="#334155" stroke-width="2.6"/>
+  <circle cx="488" cy="254" r="4" fill="#334155"/>
+  <circle cx="502" cy="254" r="4" fill="#334155"/>
+  <!-- Spark zigzag -->
+  <polyline points="492,254 494,248 496,259 498,250 499,254" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <text x="445" y="228" text-anchor="middle" fill="#be123c" font-size="11" font-weight="bold">+</text>
+  <text x="545" y="228" text-anchor="middle" fill="#1d4ed8" font-size="13" font-weight="bold">&#8722;</text>
+  <text x="495" y="274" text-anchor="middle" fill="#b45309" font-size="9">spark gap</text>
+  <text x="566" y="233" fill="#334155" font-size="10.4">Plates opened far apart into air</text>
+  <text x="566" y="250" fill="#334155" font-size="10.4">Alternating E field detaches</text>
+  <text x="566" y="270" fill="#be123c" font-size="10.4" font-weight="bold">P = (1/3) c A&#178; (2&#960;/&#955;)&#8308;</text>
+  <text x="566" y="285" fill="#64748b" font-size="9.2">(A = peak electric dipole moment)</text>
+</svg>

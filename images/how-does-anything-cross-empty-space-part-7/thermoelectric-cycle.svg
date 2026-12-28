@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" font-family="'Segoe UI', Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="ta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e11d48"/>
+    </marker>
+    <marker id="tb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="tk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0f172a"/>
+    </marker>
+    <marker id="to" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect width="780" height="330" rx="12" fill="#ffffff"/>
+
+  <!-- Panel (a): Two-metal thermocouple with Peltier + Thomson heats -->
+  <rect x="18" y="14" width="372" height="302" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="204" y="38" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.5">(a) Thermoelectric Cycle (Thomson, 1851-56)</text>
+
+  <path d="M 96,158 L 96,102 L 312,102 L 312,158" fill="none" stroke="#be123c" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M 96,158 L 96,214 L 312,214 L 312,158" fill="none" stroke="#1d4ed8" stroke-width="7" stroke-linejoin="round"/>
+  <text x="136" y="92" text-anchor="middle" fill="#9f1239" font-weight="bold" font-size="11.5">Metal A</text>
+  <text x="136" y="234" text-anchor="middle" fill="#1e3a8a" font-weight="bold" font-size="11.5">Metal B</text>
+
+  <!-- Current arrows: dark slate shaft & dark arrowhead -->
+  <line x1="176" y1="118" x2="232" y2="118" stroke="#0f172a" stroke-width="2.1" marker-end="url(#tk)"/>
+  <text x="204" y="135" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="11">current i</text>
+  <line x1="232" y1="196" x2="176" y2="196" stroke="#0f172a" stroke-width="2.1" marker-end="url(#tk)"/>
+
+  <!-- Hot junction (left) -->
+  <circle cx="96" cy="158" r="14" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.5"/>
+  <text x="96" y="162" text-anchor="middle" fill="#9f1239" font-weight="bold" font-size="10">HOT</text>
+  <text x="56" y="150" text-anchor="middle" fill="#be123c" font-weight="bold" font-size="11">T + &#948;T</text>
+  <line x1="36" y1="166" x2="77" y2="166" stroke="#e11d48" stroke-width="2.4" marker-end="url(#ta)"/>
+  <text x="64" y="187" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="bold">&#928;<tspan dy="2.6" font-size="76%">B</tspan><tspan dy="-2.6">&#8203;</tspan><tspan dy="-4.5" font-size="72%">A</tspan><tspan dy="4.5">&#8203;</tspan>(T+&#948;T) in</text>
+
+  <!-- Cold junction (right) -->
+  <circle cx="312" cy="158" r="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="312" y="162" text-anchor="middle" fill="#1e3a8a" font-weight="bold" font-size="9.4">COLD</text>
+  <text x="352" y="150" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-size="11">T</text>
+  <line x1="330" y1="166" x2="371" y2="166" stroke="#2563eb" stroke-width="2.4" marker-end="url(#tb)"/>
+  <text x="346" y="187" text-anchor="middle" fill="#1e3a8a" font-size="9.5" font-weight="bold">&#928;<tspan dy="2.6" font-size="76%">B</tspan><tspan dy="-2.6">&#8203;</tspan><tspan dy="-4.5" font-size="72%">A</tspan><tspan dy="4.5">&#8203;</tspan>(T) out</text>
+
+  <!-- Thomson heat arrows with clean non-overlapping labels -->
+  <line x1="204" y1="54" x2="204" y2="92" stroke="#d97706" stroke-width="2.1" marker-end="url(#to)"/>
+  <text x="214" y="75" text-anchor="start" fill="#92400e" font-size="9.7" font-weight="bold">&#8722;S<tspan dy="2.6" font-size="76%">A</tspan><tspan dy="-2.6">&#8203;</tspan>&#948;T (Thomson)</text>
+  <line x1="204" y1="256" x2="204" y2="224" stroke="#d97706" stroke-width="2.1" marker-end="url(#to)"/>
+  <text x="214" y="246" text-anchor="start" fill="#92400e" font-size="9.7" font-weight="bold">+S<tspan dy="2.6" font-size="76%">B</tspan><tspan dy="-2.6">&#8203;</tspan>&#948;T (Thomson)</text>
+
+  <rect x="34" y="266" width="340" height="38" rx="6" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
+  <text x="204" y="283" text-anchor="middle" fill="#065f46" font-weight="bold" font-size="11.2">S<tspan dy="2.6" font-size="76%">A</tspan><tspan dy="-2.6">&#8203;</tspan>(T) = T d/dT { &#928;<tspan dy="2.6" font-size="76%">A</tspan><tspan dy="-2.6">&#8203;</tspan>(T) / T }</text>
+  <text x="204" y="297" text-anchor="middle" fill="#475569" font-size="9.5">2nd Kelvin relation (rigorous proof: Onsager, 1931)</text>
+
+  <!-- Panel (b): Parabolic Seebeck EMF curve (clipped inside frame!) -->
+  <rect x="406" y="14" width="356" height="302" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="584" y="38" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.5">(b) Cumming's Peak &amp; Tait's Parabola (1870)</text>
+  <text x="584" y="55" text-anchor="middle" fill="#475569" font-size="10.4">Illustrative curve: S<tspan dy="2.6" font-size="76%">A</tspan><tspan dy="-2.6">&#8203;</tspan> = &#963;<tspan dy="2.6" font-size="76%">A</tspan><tspan dy="-2.6">&#8203;</tspan>T &#8658; &#928;<tspan dy="2.6" font-size="76%">A</tspan><tspan dy="-2.6">&#8203;</tspan> = &#960;<tspan dy="2.6" font-size="76%">A</tspan><tspan dy="-2.6">&#8203;</tspan>T + &#963;<tspan dy="2.6" font-size="76%">A</tspan><tspan dy="-2.6">&#8203;</tspan>T&#178;</text>
+
+  <rect x="458" y="76" width="282" height="190" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="458" y1="186.0" x2="740" y2="186.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="452" y="190.0" text-anchor="end" fill="#475569" font-size="10">0</text>
+  <text x="452" y="100.0" text-anchor="end" fill="#475569" font-size="9.5">E<tspan dy="2.6" font-size="76%">max</tspan><tspan dy="-2.6">&#8203;</tspan></text>
+  <text x="452" y="240.0" text-anchor="end" fill="#475569" font-size="9.5">&#8722;</text>
+
+  <line x1="575.5" y1="96.0" x2="575.5" y2="186.0" stroke="#059669" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <polyline points="458.0,186.0 460.1,182.8 462.3,179.6 464.4,176.4 466.5,173.4 468.7,170.4 470.8,167.4 473.0,164.5 475.1,161.7 477.2,159.0 479.4,156.2 481.5,153.6 483.6,151.0 485.8,148.5 487.9,146.0 490.0,143.6 492.2,141.3 494.3,139.0 496.5,136.7 498.6,134.6 500.7,132.4 502.9,130.4 505.0,128.4 507.1,126.5 509.3,124.6 511.4,122.8 513.5,121.0 515.7,119.3 517.8,117.7 520.0,116.1 522.1,114.6 524.2,113.1 526.4,111.7 528.5,110.4 530.6,109.1 532.8,107.9 534.9,106.7 537.0,105.6 539.2,104.6 541.3,103.6 543.5,102.7 545.6,101.8 547.7,101.0 549.9,100.3 552.0,99.6 554.1,99.0 556.3,98.4 558.4,97.9 560.5,97.5 562.7,97.1 564.8,96.7 567.0,96.5 569.1,96.3 571.2,96.1 573.4,96.0 575.5,96.0 577.6,96.0 579.8,96.1 581.9,96.3 584.0,96.5 586.2,96.7 588.3,97.1 590.5,97.5 592.6,97.9 594.7,98.4 596.9,99.0 599.0,99.6 601.1,100.3 603.3,101.0 605.4,101.8 607.5,102.7 609.7,103.6 611.8,104.6 614.0,105.6 616.1,106.7 618.2,107.9 620.4,109.1 622.5,110.4 624.6,111.7 626.8,113.1 628.9,114.6 631.0,116.1 633.2,117.7 635.3,119.3 637.5,121.0 639.6,122.8 641.7,124.6 643.9,126.5 646.0,128.4 648.1,130.4 650.3,132.4 652.4,134.6 654.5,136.7 656.7,139.0 658.8,141.3 661.0,143.6 663.1,146.0 665.2,148.5 667.4,151.0 669.5,153.6 671.6,156.2 673.8,159.0 675.9,161.7 678.0,164.5 680.2,167.4 682.3,170.4 684.5,173.4 686.6,176.4 688.7,179.6 690.9,182.8 693.0,186.0 695.1,189.3 697.3,192.7 699.4,196.1 701.5,199.6 703.7,203.1 705.8,206.7 708.0,210.4 710.1,214.1 712.2,217.9 714.4,221.7 716.5,225.6 718.6,229.6 720.8,233.6 722.9,237.6 725.0,241.8 727.2,246.0 729.3,250.2 731.5,254.5 733.6,258.9 735.7,263.4" fill="none" stroke="#7c3aed" stroke-width="2.6"/>
+
+  <circle cx="458.0" cy="186.0" r="4" fill="#2563eb"/>
+  <text x="464.0" y="200.0" fill="#1d4ed8" font-size="9.6" font-weight="bold">T<tspan dy="2.6" font-size="76%">c</tspan><tspan dy="-2.6">&#8203;</tspan></text>
+
+  <circle cx="575.5" cy="96.0" r="4.8" fill="#059669"/>
+  <text x="575.5" y="87.0" text-anchor="middle" fill="#065f46" font-size="10.2" font-weight="bold">T<tspan dy="2.6" font-size="76%">n</tspan><tspan dy="-2.6">&#8203;</tspan> (neutral: dE/dT = 0)</text>
+  <text x="575.5" y="200.0" text-anchor="middle" fill="#065f46" font-size="9.5">275 &#176;C</text>
+
+  <circle cx="693.0" cy="186.0" r="4.8" fill="#e11d48"/>
+  <text x="700.0" y="177.0" text-anchor="start" fill="#9f1239" font-size="10" font-weight="bold">T<tspan dy="2.6" font-size="76%">inv</tspan><tspan dy="-2.6">&#8203;</tspan></text>
+  <text x="684.0" y="200.0" text-anchor="end" fill="#9f1239" font-size="9.5">550 &#176;C</text>
+
+  <text x="599.0" y="282" text-anchor="middle" fill="#475569" font-size="10.5">hot-junction temperature T<tspan dy="2.6" font-size="76%">h</tspan><tspan dy="-2.6">&#8203;</tspan>  (T<tspan dy="2.6" font-size="76%">c</tspan><tspan dy="-2.6">&#8203;</tspan> = 0 &#176;C)</text>
+  <text x="584" y="302" text-anchor="middle" fill="#475569" font-size="10">Without Thomson's effect, &#928; &#8733; T gives a straight line (no peak!)</text>
+</svg>

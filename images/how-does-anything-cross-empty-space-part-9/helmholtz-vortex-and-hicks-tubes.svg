@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 315" font-family="'Segoe UI', Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e11d48"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0d9488"/>
+    </marker>
+  </defs>
+
+  <rect width="780" height="315" rx="12" fill="#ffffff"/>
+
+  <!-- ================= PANEL (a): KELVIN'S VORTEX ATOM (1867) ================= -->
+  <rect x="18" y="16" width="362" height="283" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="199" y="42" text-anchor="middle" fill="#1e3a8a" font-weight="bold" font-size="14">(a) Kelvin's vortex-ring atom (1867)</text>
+  <text x="199" y="59" text-anchor="middle" fill="#475569" font-size="11">Permanent smoke-ring topology in an ideal fluid</text>
+
+  <!-- Torus (elliptical ring drawn with thick band + core cross-section circles) -->
+  <!-- Back half of ring -->
+  <path d="M 110,162 A 89,36 0 0 1 288,162" fill="none" stroke="#93c5fd" stroke-width="26" stroke-linecap="round"/>
+  <path d="M 110,162 A 89,36 0 0 1 288,162" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3"/>
+
+  <!-- Central forward flow through aperture -->
+  <line x1="199" y1="210" x2="199" y2="90" stroke="#0d9488" stroke-width="2.6" marker-end="url(#arr-teal)"/>
+  <text x="199" y="82" text-anchor="middle" fill="#0f766e" font-size="10.8" font-weight="bold">self-propulsion</text>
+
+  <!-- Front half of ring -->
+  <path d="M 110,162 A 89,36 0 0 0 288,162" fill="none" stroke="#3b82f6" stroke-width="26" stroke-linecap="round"/>
+  <!-- Left & right core cross-section circles showing poloidal swirl -->
+  <circle cx="110" cy="162" r="13" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.6"/>
+  <circle cx="288" cy="162" r="13" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.6"/>
+
+  <!-- Poloidal circulation loops around left and right cores -->
+  <!-- Left core: CCW (start top-inner -> outer left -> bottom -> arrowhead points UP-RIGHT into center) -->
+  <path d="M 131,152 A 23.3,23.3 0 1 0 131,172" fill="none" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <!-- Right core: CW (start top-inner -> outer right -> bottom -> arrowhead points UP-LEFT into center) -->
+  <path d="M 267,152 A 23.3,23.3 0 1 1 267,172" fill="none" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+
+  <!-- Dotted free-vibration ellipse mode -->
+  <ellipse cx="199" cy="162" rx="100" ry="26" fill="none" stroke="#e11d48" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <text x="199" y="232" text-anchor="middle" fill="#be123c" font-size="10.5" font-weight="bold">dashed: elastic ring oscillation (spectral lines?)</text>
+
+  <text x="199" y="258" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="bold">Helmholtz: circulation &#915; = &#8750; v&#183;dl is conserved.</text>
+  <text x="199" y="276" text-anchor="middle" fill="#475569" font-size="10.5">Inspired Tait's knot tables, yet failed for real atoms.</text>
+
+  <!-- ================= PANEL (b): HICKS'S HOLLOW VORTEX TUBES (1888) ================= -->
+  <rect x="400" y="16" width="362" height="283" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="581" y="42" text-anchor="middle" fill="#0f766e" font-weight="bold" font-size="14">(b) Hicks's hollow-vortex tubes (1888)</text>
+  <text x="581" y="59" text-anchor="middle" fill="#475569" font-size="11">Electrostatic lines of force as vacuous vortex cores</text>
+
+  <!-- Left plate (+) and Right plate (-) -->
+  <rect x="444" y="92" width="18" height="122" rx="3" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <text x="453" y="84" text-anchor="middle" fill="#be123c" font-size="13" font-weight="bold">+</text>
+  <rect x="700" y="92" width="18" height="122" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="709" y="84" text-anchor="middle" fill="#1d4ed8" font-size="13" font-weight="bold">&#8722;</text>
+
+  <!-- Three intermingled vortex tubes curving like field lines -->
+  <!-- Top curved hollow tube (dashed white center = vacuous p=0) -->
+  <path d="M 462,114 Q 581,82 700,114" fill="none" stroke="#0d9488" stroke-width="9"/>
+  <path d="M 462,114 Q 581,82 700,114" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="6 3"/>
+  <!-- Middle straight solid tube (rotational core) -->
+  <path d="M 462,153 L 700,153" fill="none" stroke="#d97706" stroke-width="9"/>
+  <!-- Bottom curved hollow tube -->
+  <path d="M 462,192 Q 581,224 700,192" fill="none" stroke="#0d9488" stroke-width="9"/>
+  <path d="M 462,192 Q 581,224 700,192" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="6 3"/>
+
+  <!-- Labels -->
+  <text x="581" y="138" text-anchor="middle" fill="#92400e" font-size="10" font-weight="bold">solid core (tension 3/2 &#215; T&#8320;)</text>
+  <text x="581" y="89" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="bold">hollow core (p = 0, tension T&#8320;)</text>
+
+  <!-- Attraction arrows pulling plates together (clean gap around text!) -->
+  <line x1="470" y1="226" x2="510" y2="226" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+  <line x1="692" y1="226" x2="652" y2="226" stroke="#e11d48" stroke-width="2.4" marker-end="url(#arr-rose)"/>
+  <text x="581" y="230" text-anchor="middle" fill="#0f172a" font-size="10.4" font-weight="bold">suction pulls together</text>
+
+  <text x="581" y="258" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="bold">Zero net flow: opposite spins cancel in bulk.</text>
+  <text x="581" y="276" text-anchor="middle" fill="#475569" font-size="10.5">T&#8320; = &#961;&#915;&#178;/(8&#960;); solid Rankine core gives (3/2) T&#8320;.</text>
+</svg>

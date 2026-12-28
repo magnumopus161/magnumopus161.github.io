@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" font-family="'Segoe UI', Arial, sans-serif" font-size="12">
+  <defs>
+    <marker id="arrDark4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0,1 L 9,5 L 0,9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrTeal4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0,1 L 9,5 L 0,9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0,1 L 9,5 L 0,9 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect width="780" height="330" rx="12" fill="#ffffff"/>
+
+  <!-- Panel (a): Faraday Effect Setup (13 Sep 1845) -->
+  <rect x="18" y="16" width="358" height="298" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="197" y="40" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.5">(a) Faraday Effect (13 Sep 1845)</text>
+
+  <!-- Electromagnet bored pole pieces -->
+  <rect x="116" y="88" width="26" height="46" rx="3" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/>
+  <rect x="116" y="166" width="26" height="46" rx="3" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/>
+  <text x="129" y="116" text-anchor="middle" fill="#9f1239" font-size="13" font-weight="bold">N</text>
+  <text x="129" y="194" text-anchor="middle" fill="#9f1239" font-size="13" font-weight="bold">N</text>
+
+  <rect x="252" y="88" width="26" height="46" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <rect x="252" y="166" width="26" height="46" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="265" y="116" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="bold">S</text>
+  <text x="265" y="194" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="bold">S</text>
+
+  <!-- Heavy glass block between poles -->
+  <rect x="150" y="116" width="94" height="68" rx="5" fill="#fef3c7" fill-opacity="0.85" stroke="#d97706" stroke-width="1.8"/>
+  <text x="197" y="131" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="bold">heavy glass</text>
+  <text x="197" y="177" text-anchor="middle" fill="#92400e" font-size="8.6">(lead borosilicate)</text>
+
+  <line x1="142" y1="100" x2="248" y2="100" stroke="#0d9488" stroke-width="2" marker-end="url(#arrTeal4)"/>
+  <text x="197" y="94" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="bold">B (parallel to ray)</text>
+
+  <line x1="36" y1="150" x2="354" y2="150" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrPurple)"/>
+  <text x="48" y="143" fill="#6d28d9" font-size="9.2" font-weight="bold">light</text>
+
+  <!-- Polarizer -->
+  <ellipse cx="78" cy="150" rx="8" ry="34" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.7"/>
+  <line x1="78" y1="122" x2="78" y2="178" stroke="#6d28d9" stroke-width="2.2"/>
+  <text x="78" y="202" text-anchor="middle" fill="#5b21b6" font-size="9.6" font-weight="bold">polarizer</text>
+  <text x="78" y="214" text-anchor="middle" fill="#64748b" font-size="8.6">vertical (0&#176;)</text>
+
+  <!-- Analyzer -->
+  <ellipse cx="316" cy="150" rx="8" ry="34" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.7"/>
+  <line x1="316" y1="122" x2="316" y2="178" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="316" y="202" text-anchor="middle" fill="#5b21b6" font-size="9.6" font-weight="bold">analyzer</text>
+
+  <!-- Rotated vector inset circle -->
+  <circle cx="316" cy="236" r="20" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+  <line x1="316" y1="220" x2="316" y2="252" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <line x1="306" y1="250" x2="326" y2="222" stroke="#7c3aed" stroke-width="2.4"/>
+  <path d="M 316,223 A 13,13 0 0,1 323.5,225.2" fill="none" stroke="#e11d48" stroke-width="1.5"/>
+  <text x="331" y="220" fill="#9f1239" font-size="9.5" font-weight="bold">&#952;</text>
+  <text x="290" y="240" text-anchor="end" fill="#5b21b6" font-size="9">rotated plane</text>
+
+  <!-- Formula box moved left with clean gap before 'rotated plane' -->
+  <rect x="34" y="226" width="168" height="32" rx="6" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.2"/>
+  <text x="118" y="246" text-anchor="middle" fill="#5b21b6" font-size="10.8" font-weight="bold">&#952; = V B L   (V &#8733; 1/&#955;<tspan dy="-4" font-size="74%">2</tspan><tspan dy="4">&#8203;</tspan>)</text>
+
+  <text x="197" y="284" text-anchor="middle" fill="#334155" font-size="10.4">Plane of polarization rotates when polarized light</text>
+  <text x="197" y="300" text-anchor="middle" fill="#334155" font-size="10.4">travels along B through matter (bored pole pieces).</text>
+
+  <!-- Panel (b): Reciprocal vs Non-Reciprocal Round Trip -->
+  <rect x="394" y="16" width="368" height="298" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="578" y="40" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.5">(b) Round-Trip Mirror Test</text>
+
+  <!-- Top box: Natural Optical Activity (Quartz) -->
+  <rect x="412" y="58" width="332" height="106" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="578" y="76" text-anchor="middle" fill="#0f172a" font-size="10.8" font-weight="bold">Natural Activity (Quartz) - MacCullagh (&#8706;<tspan dy="-4" font-size="74%">3</tspan><tspan dy="4">&#8203;</tspan>/&#8706;x<tspan dy="-4" font-size="74%">3</tspan><tspan dy="4">&#8203;</tspan>)</text>
+  <rect x="488" y="88" width="152" height="50" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+  <rect x="678" y="86" width="8" height="54" fill="#64748b"/>
+  <line x1="686" y1="90" x2="694" y2="84" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="686" y1="104" x2="694" y2="98" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="686" y1="118" x2="694" y2="112" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="686" y1="132" x2="694" y2="126" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="428" y1="102" x2="674" y2="102" stroke="#0284c7" stroke-width="2" marker-end="url(#arrDark4)"/>
+  <text x="564" y="99" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="bold">forward: +&#952;</text>
+  <line x1="674" y1="126" x2="428" y2="126" stroke="#0284c7" stroke-width="2" marker-end="url(#arrDark4)"/>
+  <text x="564" y="123" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="bold">return: &#8722;&#952; (reverses)</text>
+  <text x="578" y="155" text-anchor="middle" fill="#0369a1" font-size="10.2" font-weight="bold">Odd in x &#8658; net round trip = 0&#176; (reciprocal)</text>
+
+  <!-- Bottom box: Faraday Effect (B field) -->
+  <rect x="412" y="178" width="332" height="106" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="578" y="195" text-anchor="middle" fill="#5b21b6" font-size="10.8" font-weight="bold">Faraday Effect (B) : Even in x, Odd in t</text>
+  <rect x="488" y="212" width="152" height="48" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+  <!-- B arrow cleanly above glass block, label to the right in open white space -->
+  <line x1="510" y1="205" x2="618" y2="205" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrTeal4)"/>
+  <text x="626" y="208" fill="#0f766e" font-size="9.6" font-weight="bold">B</text>
+  <rect x="678" y="209" width="8" height="54" fill="#64748b"/>
+  <line x1="686" y1="213" x2="694" y2="207" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="686" y1="227" x2="694" y2="221" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="686" y1="241" x2="694" y2="235" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="686" y1="255" x2="694" y2="249" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="428" y1="226" x2="674" y2="226" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrPurple)"/>
+  <text x="564" y="223" text-anchor="middle" fill="#6d28d9" font-size="9.5" font-weight="bold">forward: +&#952; (abs. sense)</text>
+  <line x1="674" y1="249" x2="428" y2="249" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrPurple)"/>
+  <text x="564" y="246" text-anchor="middle" fill="#6d28d9" font-size="9.5" font-weight="bold">return: +&#952; (same abs. sense)</text>
+  <text x="578" y="276" text-anchor="middle" fill="#9f1239" font-size="10.2" font-weight="bold">Even in x &#8658; net round trip = 2&#952; (non-reciprocal)</text>
+
+  <text x="578" y="302" text-anchor="middle" fill="#334155" font-size="10.2">Why Faraday rotators block backreflections in optical isolators.</text>
+</svg>

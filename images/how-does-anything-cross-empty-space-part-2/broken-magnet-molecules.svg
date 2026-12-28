@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 315" font-family="'Segoe UI', Arial, sans-serif" font-size="14">
+  <!-- Full light canvas so diagram stays legible in both light and dark themes -->
+  <rect x="0" y="0" width="780" height="315" rx="12" fill="#ffffff"/>
+
+  <!-- ================= LEFT PANEL: ELECTRIC CHARGES SEPARATE ================= -->
+  <rect x="20" y="18" width="358" height="279" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="199" y="44" text-anchor="middle" fill="#2563eb" font-weight="bold" font-size="14.5">(a) Electricity: Charges can separate</text>
+
+  <!-- Polarized conductor before split -->
+  <text x="199" y="65" text-anchor="middle" fill="#64748b" font-size="10.5" font-weight="bold">polarized conductor</text>
+  <rect x="84" y="72" width="115" height="38" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <rect x="199" y="72" width="115" height="38" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="141.5" y="96" text-anchor="middle" fill="#1e3a8a" font-weight="bold" font-size="14">+  +  +</text>
+  <text x="256.5" y="96" text-anchor="middle" fill="#9f1239" font-weight="bold" font-size="14">−  −  −</text>
+
+  <!-- Scissors / split marker -->
+  <text x="199" y="138" text-anchor="middle" fill="#475569" font-size="12" font-weight="bold">↓ separate the halves ↓</text>
+
+  <!-- Two isolated charges -->
+  <rect x="73" y="158" width="108" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="127" y="185" text-anchor="middle" fill="#1e3a8a" font-weight="bold" font-size="14">net (+)</text>
+
+  <rect x="217" y="158" width="108" height="44" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="271" y="185" text-anchor="middle" fill="#9f1239" font-weight="bold" font-size="14">net (−)</text>
+
+  <!-- Caption -->
+  <text x="199" y="242" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">Charge can move from one body to another.</text>
+  <text x="199" y="264" text-anchor="middle" fill="#475569" font-size="12.5">Isolated (+) and (−) objects are easy to make.</text>
+
+  <!-- ================= RIGHT PANEL: COULOMB'S BROKEN MAGNET ================= -->
+  <rect x="402" y="18" width="358" height="279" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="581" y="44" text-anchor="middle" fill="#e11d48" font-weight="bold" font-size="14.5">(b) Magnetism: Trapped in each molecule</text>
+
+  <!-- Whole magnet built of tiny N|S dipoles -->
+  <rect x="456" y="72" width="250" height="38" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+  <g font-size="10" font-weight="bold" text-anchor="middle">
+    <rect x="466" y="80" width="24" height="22" rx="3" fill="#ffe4e6" stroke="#e11d48" stroke-width="1"/><text x="478" y="95" fill="#9f1239">N</text>
+    <rect x="490" y="80" width="24" height="22" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/><text x="502" y="95" fill="#1e3a8a">S</text>
+
+    <rect x="526" y="80" width="24" height="22" rx="3" fill="#ffe4e6" stroke="#e11d48" stroke-width="1"/><text x="538" y="95" fill="#9f1239">N</text>
+    <rect x="550" y="80" width="24" height="22" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/><text x="562" y="95" fill="#1e3a8a">S</text>
+
+    <rect x="588" y="80" width="24" height="22" rx="3" fill="#ffe4e6" stroke="#e11d48" stroke-width="1"/><text x="600" y="95" fill="#9f1239">N</text>
+    <rect x="612" y="80" width="24" height="22" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/><text x="624" y="95" fill="#1e3a8a">S</text>
+
+    <rect x="648" y="80" width="24" height="22" rx="3" fill="#ffe4e6" stroke="#e11d48" stroke-width="1"/><text x="660" y="95" fill="#9f1239">N</text>
+    <rect x="672" y="80" width="24" height="22" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/><text x="684" y="95" fill="#1e3a8a">S</text>
+  </g>
+  <line x1="581" y1="65" x2="581" y2="117" stroke="#475569" stroke-width="1.6" stroke-dasharray="4 3"/>
+
+  <!-- Split marker -->
+  <text x="581" y="138" text-anchor="middle" fill="#475569" font-size="12" font-weight="bold">↓ break the magnet in half ↓</text>
+
+  <!-- Left half magnet -->
+  <rect x="438" y="158" width="126" height="44" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+  <rect x="448" y="168" width="24" height="24" rx="3" fill="#ffe4e6" stroke="#e11d48" stroke-width="1"/>
+  <text x="460" y="184" text-anchor="middle" fill="#9f1239" font-size="10" font-weight="bold">N</text>
+  <rect x="472" y="168" width="24" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+  <text x="484" y="184" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="bold">S</text>
+  <rect x="506" y="168" width="24" height="24" rx="3" fill="#ffe4e6" stroke="#e11d48" stroke-width="1"/>
+  <text x="518" y="184" text-anchor="middle" fill="#9f1239" font-size="10" font-weight="bold">N</text>
+  <rect x="530" y="168" width="24" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+  <text x="542" y="184" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="bold">S</text>
+
+  <!-- Right half magnet -->
+  <rect x="598" y="158" width="126" height="44" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+  <rect x="608" y="168" width="24" height="24" rx="3" fill="#ffe4e6" stroke="#e11d48" stroke-width="1"/>
+  <text x="620" y="184" text-anchor="middle" fill="#9f1239" font-size="10" font-weight="bold">N</text>
+  <rect x="632" y="168" width="24" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+  <text x="644" y="184" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="bold">S</text>
+  <rect x="666" y="168" width="24" height="24" rx="3" fill="#ffe4e6" stroke="#e11d48" stroke-width="1"/>
+  <text x="678" y="184" text-anchor="middle" fill="#9f1239" font-size="10" font-weight="bold">N</text>
+  <rect x="690" y="168" width="24" height="24" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+  <text x="702" y="184" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="bold">S</text>
+
+  <!-- Tiny pole labels underneath -->
+  <text x="501" y="217" text-anchor="middle" fill="#64748b" font-size="11" font-weight="bold">still N and S</text>
+  <text x="661" y="217" text-anchor="middle" fill="#64748b" font-size="11" font-weight="bold">still N and S</text>
+
+  <!-- Caption -->
+  <text x="581" y="242" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">Magnetic fluids cannot cross between molecules.</text>
+  <text x="581" y="264" text-anchor="middle" fill="#475569" font-size="12.5">No isolated north or south pole ever appears.</text>
+</svg>

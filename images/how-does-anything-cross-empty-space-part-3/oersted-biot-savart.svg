@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 356" font-family="'Segoe UI', Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="o3r" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.2,5 L0,9 z" fill="#e11d48"/></marker>
+    <marker id="o3b" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.2,5 L0,9 z" fill="#2563eb"/></marker>
+    <marker id="o3g" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9.2,5 L0,9 z" fill="#059669"/></marker>
+    <marker id="o3s" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9.2,5 L0,9 z" fill="#334155"/></marker>
+  </defs>
+  <rect width="780" height="356" rx="12" fill="#ffffff"/>
+
+  <!-- Panel (a): Oersted 1820 -->
+  <rect x="18" y="16" width="374" height="324" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="205" y="42" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.8">(a) &#216;rsted's Discovery (April 1820)</text>
+  <text x="205" y="60" text-anchor="middle" fill="#475569" font-size="10.6">Circular "electric conflict" around a wire carrying current S &#8594; N.</text>
+
+  <!-- Sub-view 1: Side / top-down wire ABOVE compass -->
+  <rect x="34" y="76" width="164" height="176" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="116" y="96" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="11.2">Compass BELOW wire</text>
+  <text x="116" y="110" text-anchor="middle" fill="#64748b" font-size="9.5">(top view; wire on top)</text>
+  <!-- Compass dial -->
+  <circle cx="116" cy="176" r="46" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="116" y="126" text-anchor="middle" fill="#64748b" font-size="9.2" font-weight="bold">N</text>
+  <text x="116" y="233" text-anchor="middle" fill="#64748b" font-size="9.2">S</text>
+  <text x="61" y="179" text-anchor="middle" fill="#64748b" font-size="9.2">W</text>
+  <text x="171" y="179" text-anchor="middle" fill="#64748b" font-size="9.2">E</text>
+  <!-- Deflected needle (N-pole turns WEST = left!) -->
+  <g transform="translate(116,176) rotate(-52)">
+    <polygon points="0,-29 5.5,0 -5.5,0" fill="#e11d48"/>
+    <polygon points="0,29 5.5,0 -5.5,0" fill="#2563eb"/>
+    <text x="0" y="-33" text-anchor="middle" fill="#be123c" font-size="8.6" font-weight="bold">N</text>
+  </g>
+  <circle cx="116" cy="176" r="3" fill="#0f172a"/>
+  <!-- Wire on TOP running South -> North -->
+  <line x1="116" y1="226" x2="116" y2="128" stroke="#b45309" stroke-width="4" opacity="0.88"/>
+  <line x1="116" y1="158" x2="116" y2="136" stroke="#78350f" stroke-width="2" marker-end="url(#o3s)"/>
+  <text x="116" y="244" text-anchor="middle" fill="#be123c" font-size="9.8" font-weight="bold">N-pole swings WEST</text>
+
+  <!-- Sub-view 2: Compass ABOVE wire -->
+  <rect x="212" y="76" width="164" height="176" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="294" y="96" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="11.2">Compass ABOVE wire</text>
+  <text x="294" y="110" text-anchor="middle" fill="#64748b" font-size="9.5">(top view; wire underneath)</text>
+  <!-- Wire UNDERNEATH (dashed orange behind dial) -->
+  <line x1="294" y1="226" x2="294" y2="128" stroke="#b45309" stroke-width="4" stroke-dasharray="6 4" opacity="0.75"/>
+  <!-- Compass dial -->
+  <circle cx="294" cy="176" r="46" fill="#f1f5f9" fill-opacity="0.82" stroke="#94a3b8" stroke-width="1.4"/>
+  <line x1="294" y1="158" x2="294" y2="136" stroke="#78350f" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#o3s)"/>
+  <text x="294" y="126" text-anchor="middle" fill="#64748b" font-size="9.2" font-weight="bold">N</text>
+  <text x="294" y="233" text-anchor="middle" fill="#64748b" font-size="9.2">S</text>
+  <text x="239" y="179" text-anchor="middle" fill="#64748b" font-size="9.2">W</text>
+  <text x="349" y="179" text-anchor="middle" fill="#64748b" font-size="9.2">E</text>
+  <!-- Deflected needle (N-pole turns EAST = right!) -->
+  <g transform="translate(294,176) rotate(52)">
+    <polygon points="0,-29 5.5,0 -5.5,0" fill="#e11d48"/>
+    <polygon points="0,29 5.5,0 -5.5,0" fill="#2563eb"/>
+    <text x="0" y="-33" text-anchor="middle" fill="#be123c" font-size="8.6" font-weight="bold">N</text>
+  </g>
+  <circle cx="294" cy="176" r="3" fill="#0f172a"/>
+  <text x="294" y="244" text-anchor="middle" fill="#be123c" font-size="9.8" font-weight="bold">N-pole swings EAST</text>
+
+  <!-- End-on view strip (Right-hand rule looking North) -->
+  <rect x="34" y="264" width="342" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <circle cx="96" cy="295" r="22" fill="none" stroke="#059669" stroke-width="1.8"/>
+  <!-- Clockwise circle looking North (into page) -->
+  <path d="M 96,273 L 103,273" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#o3g)"/>
+  <path d="M 96,317 L 89,317" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#o3g)"/>
+  <!-- Wire cross-section: current INTO page (X) -->
+  <circle cx="96" cy="295" r="7.5" fill="#fed7aa" stroke="#b45309" stroke-width="1.6"/>
+  <line x1="92" y1="291" x2="100" y2="299" stroke="#78350f" stroke-width="1.6"/>
+  <line x1="100" y1="291" x2="92" y2="299" stroke="#78350f" stroke-width="1.6"/>
+  <text x="134" y="286" fill="#0f172a" font-size="10.4" font-weight="bold">End-on view (looking North; I into page &#8855;)</text>
+  <text x="134" y="302" fill="#065f46" font-size="9.8">Right-hand rule: field B curls clockwise</text>
+  <text x="134" y="316" fill="#475569" font-size="9.5">East on top, West underneath, strength &#8733; 1/d.</text>
+
+  <!-- Panel (b): Biot-Savart-Laplace (1820) -->
+  <rect x="408" y="16" width="354" height="324" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="585" y="42" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.8">(b) Biot-Savart-Laplace Law (Oct. 1820)</text>
+  <text x="585" y="60" text-anchor="middle" fill="#475569" font-size="10.6">Each element ds adds dB perpendicular to both ds and r.</text>
+
+  <!-- Shaded plane spanned by ds and r -->
+  <polygon points="452.1,250.1 646.1,250.1 704.4,202.4 510.4,202.4" fill="#dbeafe" fill-opacity="0.55" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="640" y="246" fill="#1e40af" font-size="9.4">plane of (ds, r)</text>
+
+  <!-- Curved wire through Q -->
+  <path d="M 509.7,181.7 Q 510.5,201.5 508.0,224.0 Q 505.5,246.5 507.2,267.2" fill="none" stroke="#92400e" stroke-width="3.6" opacity="0.55"/>
+  <text x="517.2" y="269.2" fill="#92400e" font-size="10.5" font-weight="bold">current i</text>
+
+  <!-- Angle theta arc -->
+  <polyline points="505.2,241.9 509.9,241.0 514.6,239.9 519.2,238.8 523.8,237.5 528.1,236.1 532.4,234.5 536.4,232.9 540.1,231.2 543.6,229.5 546.7,227.7 549.5,225.9 552.0,224.0" fill="none" stroke="#475569" stroke-width="1.4"/>
+  <text x="539.2" y="241.4" fill="#0f172a" font-size="11.5" font-weight="bold">&#952;</text>
+
+  <!-- Vector ds -->
+  <line x1="509.9" y1="211.8" x2="504.5" y2="246.5" stroke="#e11d48" stroke-width="3" marker-end="url(#o3r)"/>
+  <text x="492.5" y="260.5" text-anchor="end" fill="#be123c" font-size="11.5" font-weight="bold">i ds</text>
+
+  <!-- Vector r from Q to P -->
+  <line x1="508.0" y1="224.0" x2="656.0" y2="224.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#o3b)"/>
+  <text x="582.0" y="214.0" text-anchor="middle" fill="#1d4ed8" font-size="11.8" font-weight="bold">r</text>
+  <circle cx="508.0" cy="224.0" r="3.5" fill="#0f172a"/>
+  <circle cx="656.0" cy="224.0" r="4" fill="#0f172a"/>
+  <text x="666.0" y="228.0" fill="#0f172a" font-size="11.5" font-weight="bold">P</text>
+
+  <!-- Right-angle box at P -->
+  <polyline points="656.0,210.0 642.0,210.0 642.0,224.0" fill="none" stroke="#059669" stroke-width="1.4"/>
+
+  <!-- Vector dB straight UP (+Z = ds x r) -->
+  <line x1="656.0" y1="224.0" x2="656.0" y2="132.0" stroke="#059669" stroke-width="3.2" marker-end="url(#o3g)"/>
+  <text x="666.0" y="148.0" fill="#065f46" font-size="12" font-weight="bold">dB &#8869; plane</text>
+  <text x="666.0" y="162.0" fill="#065f46" font-size="9.7">(right-hand rule)</text>
+
+  <!-- Formula box -->
+  <rect x="424" y="274" width="322" height="52" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="585" y="294" text-anchor="middle" fill="#0f172a" font-size="11.2" font-weight="bold">dB = (i / r<tspan dy="-4" font-size="74%">3</tspan><tspan dy="4">&#8203;</tspan>)(ds &#215; r)   |   |dB| = i ds sin&#952; / r<tspan dy="-4" font-size="74%">2</tspan><tspan dy="4">&#8203;</tspan></text>
+  <text x="585" y="313" text-anchor="middle" fill="#475569" font-size="9.6">cgs-emu units (SI adds &#956;<tspan dy="3" font-size="76%">0</tspan><tspan dy="-3">&#8203;</tspan>/4&#960;). Infinite wire integrates to B &#8733; 1/d.</text>
+</svg>

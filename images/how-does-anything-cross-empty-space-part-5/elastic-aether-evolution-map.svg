@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 442" font-family="'Segoe UI', Arial, sans-serif" font-size="13">
+  <rect width="820" height="442" rx="12" fill="#ffffff"/>
+  <rect x="14" y="14" width="792" height="414" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="410" y="39" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="15.5">Forty-Five Years of Elastic-Solid Aethers: A Side-by-Side Map</text>
+
+  <!-- Column headers -->
+  <text x="42" y="74" fill="#475569" font-weight="bold" font-size="11">THEORY / YEAR</text>
+  <text x="208" y="74" fill="#475569" font-weight="bold" font-size="11">LONGITUDINAL WAVE</text>
+  <text x="364" y="74" fill="#475569" font-weight="bold" font-size="11">VIBRATION</text>
+  <text x="466" y="74" fill="#475569" font-weight="bold" font-size="11">REFRACTION CAUSE</text>
+  <text x="614" y="74" fill="#475569" font-weight="bold" font-size="11">VERDICT / LEGACY</text>
+  <line x1="26" y1="82" x2="794" y2="82" stroke="#94a3b8" stroke-width="1.3"/>
+
+    <rect x="26" y="92" width="768" height="40" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+  <rect x="26" y="92" width="6" height="40" rx="3" fill="#64748b"/>
+  <text x="42" y="116" fill="#0f172a" font-weight="bold" font-size="11.2">Navier (1821/27)</text>
+  <text x="208" y="116" fill="#334155" font-size="10.7">k = 5n/3, v<tspan dy='2' font-size='76%'>L</tspan><tspan dy='-2'>&#8203;</tspan> = &#8730;3 v<tspan dy='2' font-size='76%'>T</tspan><tspan dy='-2'>&#8203;</tspan></text>
+  <text x="364" y="116" fill="#334155" font-size="10.7" font-weight="bold">Not specified</text>
+  <text x="466" y="116" fill="#334155" font-size="10.6">Central forces (&#957;=1/4)</text>
+  <text x="614" y="116" fill="#0f172a" font-size="10.5">Too restrictive; fails rubber &amp; metals</text>  <rect x="26" y="138" width="768" height="40" rx="6" fill="#fff7ed" stroke="#d97706" stroke-width="1.3"/>
+  <rect x="26" y="138" width="6" height="40" rx="3" fill="#d97706"/>
+  <text x="42" y="162" fill="#0f172a" font-weight="bold" font-size="11.2">Cauchy I &amp; II (1828-36)</text>
+  <text x="208" y="162" fill="#334155" font-size="10.7">v<tspan dy='2' font-size='76%'>L</tspan><tspan dy='-2'>&#8203;</tspan> finite (3rd wave)</text>
+  <text x="364" y="162" fill="#334155" font-size="10.7" font-weight="bold">I: &#8741; &#160;|&#160; II: &#8869;</text>
+  <text x="466" y="162" fill="#334155" font-size="10.6">I: n &#160;|&#160; II: &#961; &amp; n</text>
+  <text x="614" y="162" fill="#0f172a" font-size="10.5">Ad hoc BCs; unwanted 3rd wave</text>  <rect x="26" y="184" width="768" height="40" rx="6" fill="#fef2f2" stroke="#e11d48" stroke-width="1.3"/>
+  <rect x="26" y="184" width="6" height="40" rx="3" fill="#e11d48"/>
+  <text x="42" y="208" fill="#0f172a" font-weight="bold" font-size="11.2">Green (1837/39)</text>
+  <text x="208" y="208" fill="#334155" font-size="10.7">k &#8594; &#8734; (evanescent)</text>
+  <text x="364" y="208" fill="#334155" font-size="10.7" font-weight="bold">I: &#8741; &#160;|&#160; II: &#8869;</text>
+  <text x="466" y="208" fill="#334155" font-size="10.6">Constant n, varying &#961;</text>
+  <text x="614" y="208" fill="#0f172a" font-size="10.5">Exact dynamics; fails tangent law</text>  <rect x="26" y="230" width="768" height="40" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.3"/>
+  <rect x="26" y="230" width="6" height="40" rx="3" fill="#059669"/>
+  <text x="42" y="254" fill="#0f172a" font-weight="bold" font-size="11.2">MacCullagh (1839)</text>
+  <text x="208" y="254" fill="#334155" font-size="10.7">None (div e = 0)</text>
+  <text x="364" y="254" fill="#334155" font-size="10.7" font-weight="bold">&#8741; (e&#775; &#8596; H)</text>
+  <text x="466" y="254" fill="#334155" font-size="10.6">Constant &#961;, varying &#956;</text>
+  <text x="614" y="254" fill="#0f172a" font-size="10.5">Exact Fresnel + EM dual (1891)!</text>  <rect x="26" y="276" width="768" height="40" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+  <rect x="26" y="276" width="6" height="40" rx="3" fill="#2563eb"/>
+  <text x="42" y="300" fill="#0f172a" font-weight="bold" font-size="11.2">Labile (1839 / 1888)</text>
+  <text x="208" y="300" fill="#334155" font-size="10.7">k = &#8722;4n/3 (v<tspan dy='2' font-size='76%'>L</tspan><tspan dy='-2'>&#8203;</tspan> &#8594; 0)</text>
+  <text x="364" y="300" fill="#334155" font-size="10.7" font-weight="bold">&#8869; (e &#8596; E)</text>
+  <text x="466" y="300" fill="#334155" font-size="10.6">Constant n, varying &#961;</text>
+  <text x="614" y="300" fill="#0f172a" font-size="10.5">Exact Fresnel; odd foam medium</text>  <rect x="26" y="322" width="768" height="40" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+  <rect x="26" y="322" width="6" height="40" rx="3" fill="#7c3aed"/>
+  <text x="42" y="346" fill="#0f172a" font-weight="bold" font-size="11.2">Glazebrook (1888)</text>
+  <text x="208" y="346" fill="#334155" font-size="10.7">v<tspan dy='2' font-size='76%'>L</tspan><tspan dy='-2'>&#8203;</tspan> &#8594; 0 (labile)</text>
+  <text x="364" y="346" fill="#334155" font-size="10.7" font-weight="bold">&#8869; (&#8869; to ray)</text>
+  <text x="466" y="346" fill="#334155" font-size="10.6">Aeolotropic &#961;<tspan dy='2' font-size='76%'>i</tspan><tspan dy='-2'>&#8203;</tspan>, same n</text>
+  <text x="614" y="346" fill="#0f172a" font-size="10.5">Exact crystal Fresnel + EM map!</text>  <rect x="26" y="368" width="768" height="40" rx="6" fill="#ecfeff" stroke="#0e7490" stroke-width="1.3"/>
+  <rect x="26" y="368" width="6" height="40" rx="3" fill="#0e7490"/>
+  <text x="42" y="392" fill="#0f172a" font-weight="bold" font-size="11.2">Boussinesq (1867/68)</text>
+  <text x="208" y="392" fill="#334155" font-size="10.7">Separable free aether</text>
+  <text x="364" y="392" fill="#334155" font-size="10.7" font-weight="bold">&#8869; (e &#8596; E)</text>
+  <text x="466" y="392" fill="#334155" font-size="10.6">Same aether + matter eq.</text>
+  <text x="614" y="392" fill="#0f172a" font-size="10.5">Fresnel drag; anticipates Lorentz!</text>
+
+  <text x="410" y="421" text-anchor="middle" fill="#475569" font-size="10.8">Notice the twist: by 1867-1888, the surviving elastic-solid equations converged straight toward Maxwell&#39;s fields and Lorentz&#39;s matter response.</text>
+</svg>

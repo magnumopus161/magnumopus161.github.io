@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" font-family="'Segoe UI', Arial, sans-serif" font-size="12">
+  <defs>
+    <marker id="arrTeal5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0,1 L 9,5 L 0,9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrPurple5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0,1 L 9,5 L 0,9 z" fill="#7c3aed"/>
+    </marker>
+    <radialGradient id="forceGlow1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e11d48" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#e11d48" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="forceGlow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="780" height="330" rx="12" fill="#ffffff"/>
+
+  <!-- Panel (a): Displaced Spherical Wave-Surfaces -->
+  <rect x="18" y="16" width="358" height="298" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="197" y="40" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.5">(a) Displaced Wave-Surfaces (Verdet &amp; Cornu)</text>
+
+  <line x1="60" y1="162" x2="342" y2="162" stroke="#0d9488" stroke-width="1.7" marker-end="url(#arrTeal5)"/>
+  <text x="351" y="166" fill="#0f766e" font-size="11.5" font-weight="bold">B</text>
+  <!-- Vertical axis starts BELOW label at y=84 -->
+  <line x1="198" y1="84" x2="198" y2="250" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4 3"/>
+
+  <circle cx="198" cy="162" r="68" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <circle cx="180" cy="162" r="68" fill="#dbeafe" fill-opacity="0.18" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="216" cy="162" r="68" fill="#ffe4e6" fill-opacity="0.18" stroke="#e11d48" stroke-width="2"/>
+
+  <circle cx="198" cy="162" r="3.5" fill="#0f172a"/>
+  <text x="192" y="177" text-anchor="end" fill="#0f172a" font-size="9.5" font-weight="bold">O</text>
+
+  <circle cx="180" cy="162" r="2.2" fill="#2563eb"/>
+  <circle cx="216" cy="162" r="2.2" fill="#e11d48"/>
+  <text x="116" y="101" text-anchor="middle" fill="#1e3a8a" font-size="10.2" font-weight="bold">LCP (&#8722;&#948;)</text>
+  <text x="280" y="101" text-anchor="middle" fill="#9f1239" font-size="10.2" font-weight="bold">RCP (+&#948;)</text>
+
+  <!-- Speed markers placed cleanly below the B-axis with leader ticks -->
+  <circle cx="248" cy="162" r="3.2" fill="#2563eb"/>
+  <line x1="248" y1="165" x2="239" y2="174" stroke="#2563eb" stroke-width="1"/>
+  <text x="234" y="185" text-anchor="middle" fill="#1e3a8a" font-size="9.6" font-weight="bold">v<tspan dy="3" font-size="76%">&#8722;</tspan><tspan dy="-3">&#8203;</tspan></text>
+
+  <circle cx="284" cy="162" r="3.2" fill="#e11d48"/>
+  <line x1="284" y1="165" x2="288" y2="174" stroke="#e11d48" stroke-width="1"/>
+  <text x="292" y="184" text-anchor="middle" fill="#9f1239" font-size="9.6" font-weight="bold">v<tspan dy="3" font-size="76%">+</tspan><tspan dy="-3">&#8203;</tspan></text>
+
+  <!-- Top intersection label cleanly above the dashed vertical line -->
+  <circle cx="198" cy="96.4" r="3.2" fill="#0f172a"/>
+  <text x="198" y="74" text-anchor="middle" fill="#334155" font-size="9.6" font-weight="bold">&#945; = 90&#176;: v<tspan dy="3" font-size="76%">+</tspan><tspan dy="-3">&#8203;</tspan> = v<tspan dy="3" font-size="76%">&#8722;</tspan><tspan dy="-3">&#8203;</tspan> &#8776; v<tspan dy="3" font-size="76%">0</tspan><tspan dy="-3">&#8203;</tspan></text>
+
+  <text x="197" y="264" text-anchor="middle" fill="#64748b" font-size="9.4" font-style="italic">(displacement &#948; &#8733; B, greatly exaggerated)</text>
+  <text x="197" y="286" text-anchor="middle" fill="#334155" font-size="10.5">v<tspan dy="3" font-size="76%">&#177;</tspan><tspan dy="-3">&#8203;</tspan> = v<tspan dy="3" font-size="76%">0</tspan><tspan dy="-3">&#8203;</tspan> &#177; &#948; cos &#945; : mean speed equals v<tspan dy="3" font-size="76%">0</tspan><tspan dy="-3">&#8203;</tspan>.</text>
+  <text x="197" y="302" text-anchor="middle" fill="#334155" font-size="10.5">Two identical spheres shifted along the field B.</text>
+
+  <!-- Panel (b): Faraday's Thoughts on Ray-Vibrations (1846) -->
+  <rect x="394" y="16" width="368" height="298" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="578" y="40" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.5">(b) "Thoughts on Ray-Vibrations" (1846)</text>
+
+  <circle cx="468" cy="162" r="56" fill="url(#forceGlow1)"/>
+  <circle cx="686" cy="162" r="56" fill="url(#forceGlow2)"/>
+  <line x1="468" y1="162" x2="509.6" y2="186.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/><line x1="468" y1="162" x2="492.0" y2="203.6" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/><line x1="468" y1="162" x2="468.0" y2="210.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/><line x1="468" y1="162" x2="444.0" y2="203.6" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/><line x1="468" y1="162" x2="426.4" y2="186.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/><line x1="468" y1="162" x2="420.0" y2="162.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/><line x1="468" y1="162" x2="426.4" y2="138.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/><line x1="468" y1="162" x2="444.0" y2="120.4" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/><line x1="468" y1="162" x2="468.0" y2="114.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/><line x1="468" y1="162" x2="492.0" y2="120.4" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/><line x1="468" y1="162" x2="509.6" y2="138.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+  <line x1="686" y1="162" x2="734.0" y2="162.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/><line x1="686" y1="162" x2="727.6" y2="186.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/><line x1="686" y1="162" x2="710.0" y2="203.6" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/><line x1="686" y1="162" x2="686.0" y2="210.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/><line x1="686" y1="162" x2="662.0" y2="203.6" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/><line x1="686" y1="162" x2="644.4" y2="186.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/><line x1="686" y1="162" x2="644.4" y2="138.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/><line x1="686" y1="162" x2="662.0" y2="120.4" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/><line x1="686" y1="162" x2="686.0" y2="114.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/><line x1="686" y1="162" x2="710.0" y2="120.4" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/><line x1="686" y1="162" x2="727.6" y2="138.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+
+  <line x1="468" y1="162" x2="686" y2="162" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <path d="M 468.0,162.0 L 471.7,161.0 L 475.4,159.0 L 479.1,156.6 L 482.8,154.3 L 486.5,152.6 L 490.2,152.0 L 493.9,152.7 L 497.6,154.9 L 501.3,158.3 L 504.9,162.8 L 508.6,167.8 L 512.3,172.7 L 516.0,176.9 L 519.7,179.8 L 523.4,180.9 L 527.1,180.1 L 530.8,177.3 L 534.5,172.6 L 538.2,166.5 L 541.9,159.7 L 545.6,152.8 L 549.3,146.6 L 553.0,141.9 L 556.7,139.1 L 560.4,138.7 L 564.1,140.7 L 567.8,144.9 L 571.5,151.0 L 575.2,158.2 L 578.8,165.8 L 582.5,173.0 L 586.2,179.1 L 589.9,183.3 L 593.6,185.3 L 597.3,184.9 L 601.0,182.1 L 604.7,177.4 L 608.4,171.2 L 612.1,164.3 L 615.8,157.5 L 619.5,151.4 L 623.2,146.7 L 626.9,143.9 L 630.6,143.1 L 634.3,144.2 L 638.0,147.1 L 641.7,151.3 L 645.4,156.2 L 649.1,161.2 L 652.7,165.7 L 656.4,169.1 L 660.1,171.3 L 663.8,172.0 L 667.5,171.4 L 671.2,169.7 L 674.9,167.4 L 678.6,165.0 L 682.3,163.0 L 686.0,162.0" fill="none" stroke="#7c3aed" stroke-width="2.6" stroke-linejoin="round"/>
+  <line x1="538" y1="108" x2="616" y2="108" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arrPurple5)"/>
+  <text x="577" y="100" text-anchor="middle" fill="#5b21b6" font-size="9.8" font-weight="bold">wave travels along line</text>
+
+  <line x1="577" y1="142" x2="577" y2="182" stroke="#e11d48" stroke-width="1.5"/>
+  <polygon points="577,138 574,144 580,144" fill="#e11d48"/>
+  <polygon points="577,186 574,180 580,180" fill="#e11d48"/>
+  <text x="577" y="203" text-anchor="middle" fill="#9f1239" font-size="9.2" font-weight="bold">transverse shake</text>
+
+  <circle cx="468" cy="162" r="5.5" fill="#e11d48"/>
+  <circle cx="686" cy="162" r="5.5" fill="#2563eb"/>
+  <text x="468" y="232" text-anchor="middle" fill="#9f1239" font-size="10" font-weight="bold">point center A</text>
+  <text x="468" y="245" text-anchor="middle" fill="#64748b" font-size="8.8">(Michell-Boscovich)</text>
+  <text x="686" y="232" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="bold">point center B</text>
+  <text x="686" y="245" text-anchor="middle" fill="#64748b" font-size="8.8">(no hard shell)</text>
+
+  <rect x="416" y="256" width="324" height="44" rx="6" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.1"/>
+  <text x="578" y="274" text-anchor="middle" fill="#5b21b6" font-size="10.2" font-weight="bold">Light &amp; radiant heat = vibrations of lines of force</text>
+  <text x="578" y="290" text-anchor="middle" fill="#475569" font-size="9.6">Proposed to "dismiss the aether" - seed of EM light theory.</text>
+</svg>

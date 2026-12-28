@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 370" font-family="'Segoe UI', Arial, sans-serif" font-size="13">
+  <defs>
+    <linearGradient id="heatGrad" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+    <linearGradient id="voltGrad" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#ffe4e6"/>
+      <stop offset="50%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <marker id="h6r" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.2,5 L0,9 z" fill="#0f172a"/></marker>
+    <marker id="h6b" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.2,5 L0,9 z" fill="#2563eb"/></marker>
+    <marker id="h6g" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.2,5 L0,9 z" fill="#059669"/></marker>
+  </defs>
+  <rect width="780" height="370" rx="12" fill="#ffffff"/>
+
+  <!-- Panel (a): Fourier's heat rod (1822) -->
+  <rect x="18" y="16" width="358" height="338" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="197" y="42" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.8">(a) Fourier's Heat Flow (1822)</text>
+  <text x="197" y="60" text-anchor="middle" fill="#475569" font-size="10.5">Neighbor-to-neighbor flow driven by temperature difference.</text>
+
+  <!-- Rod -->
+  <rect x="58" y="102" width="278" height="44" rx="5" fill="url(#heatGrad)" stroke="#475569" stroke-width="1.8"/>
+  <text x="58" y="93" text-anchor="middle" fill="#be123c" font-weight="bold" font-size="11">Hot (T<tspan dy="3" font-size="76%">1</tspan><tspan dy="-3">&#8203;</tspan>)</text>
+  <text x="336" y="93" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-size="11">Cold (T<tspan dy="3" font-size="76%">2</tspan><tspan dy="-3">&#8203;</tspan>)</text>
+  <!-- Heat flux arrow -->
+  <line x1="126" y1="124" x2="262" y2="124" stroke="#0f172a" stroke-width="2.6" marker-end="url(#h6r)"/>
+  <text x="197" y="118" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="10.5">heat flux q</text>
+
+  <!-- Linear T(x) graph -->
+  <rect x="58" y="172" width="278" height="96" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="78" y1="252" x2="322" y2="252" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="78" y1="252" x2="78" y2="184" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="78" y1="192" x2="314" y2="242" stroke="#e11d48" stroke-width="2.8"/>
+  <circle cx="78" cy="192" r="3.6" fill="#e11d48"/>
+  <circle cx="314" cy="242" r="3.6" fill="#2563eb"/>
+  <text x="68" y="196" text-anchor="end" fill="#be123c" font-size="10" font-weight="bold">T<tspan dy="3" font-size="76%">1</tspan><tspan dy="-3">&#8203;</tspan></text>
+  <text x="322" y="245" fill="#1d4ed8" font-size="10" font-weight="bold">T<tspan dy="3" font-size="76%">2</tspan><tspan dy="-3">&#8203;</tspan></text>
+  <text x="198" y="264" text-anchor="middle" fill="#475569" font-size="9.5">position x along rod (length &#8467;, area A)</text>
+  <text x="148" y="196" fill="#9f1239" font-size="9.8" font-weight="bold">steady linear T(x)</text>
+
+  <!-- Formula box -->
+  <rect x="38" y="284" width="318" height="54" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="197" y="305" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">q = (k A / &#8467;) (T<tspan dy="3" font-size="76%">1</tspan><tspan dy="-3">&#8203;</tspan> - T<tspan dy="3" font-size="76%">2</tspan><tspan dy="-3">&#8203;</tspan>)</text>
+  <text x="197" y="324" text-anchor="middle" fill="#475569" font-size="9.6">k = thermal conductivity; driven locally by -&#8711;T.</text>
+
+  <!-- Panel (b): Ohm's galvanic wire (1826-1827) -->
+  <rect x="394" y="16" width="368" height="338" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="578" y="42" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.8">(b) Ohm's Law in a Wire (1826-1827)</text>
+  <text x="578" y="60" text-anchor="middle" fill="#475569" font-size="10.4">Ohm's "electroscopic force" = electrostatic potential V.</text>
+
+  <!-- Wire with surface charge gradient (+ + +   0   - - -) -->
+  <rect x="434" y="102" width="286" height="44" rx="5" fill="url(#voltGrad)" stroke="#475569" stroke-width="1.8"/>
+  <!-- Surface charges top and bottom (gradually thinning to zero then negative!) -->
+  <g font-size="10.5" font-weight="bold" text-anchor="middle">
+    <text x="448" y="99" fill="#be123c">+</text>
+    <text x="470" y="99" fill="#be123c">+</text>
+    <text x="498" y="99" fill="#e11d48">+</text>
+    <text x="534" y="99" fill="#fb7185">+</text>
+    <text x="620" y="99" fill="#60a5fa">-</text>
+    <text x="656" y="99" fill="#2563eb">-</text>
+    <text x="684" y="99" fill="#1d4ed8">-</text>
+    <text x="706" y="99" fill="#1d4ed8">-</text>
+    <text x="448" y="156" fill="#be123c">+</text>
+    <text x="470" y="156" fill="#be123c">+</text>
+    <text x="498" y="156" fill="#e11d48">+</text>
+    <text x="534" y="156" fill="#fb7185">+</text>
+    <text x="620" y="156" fill="#60a5fa">-</text>
+    <text x="656" y="156" fill="#2563eb">-</text>
+    <text x="684" y="156" fill="#1d4ed8">-</text>
+    <text x="706" y="156" fill="#1d4ed8">-</text>
+  </g>
+  <!-- Current arrow inside bulk -->
+  <line x1="498" y1="124" x2="652" y2="124" stroke="#059669" stroke-width="2.8" marker-end="url(#h6g)"/>
+  <text x="578" y="118" text-anchor="middle" fill="#065f46" font-weight="bold" font-size="10.2">bulk current S (&#961;<tspan dy="3" font-size="76%">in</tspan><tspan dy="-3">&#8203;</tspan> &#8776; 0)</text>
+  <text x="578" y="139" text-anchor="middle" fill="#334155" font-size="9">surface charge gradient sets uniform E</text>
+
+  <!-- Linear V(x) graph -->
+  <rect x="434" y="172" width="286" height="96" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="454" y1="252" x2="706" y2="252" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="454" y1="252" x2="454" y2="184" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="454" y1="192" x2="696" y2="242" stroke="#2563eb" stroke-width="2.8"/>
+  <circle cx="454" cy="192" r="3.6" fill="#e11d48"/>
+  <circle cx="696" cy="242" r="3.6" fill="#2563eb"/>
+  <text x="446" y="196" text-anchor="end" fill="#be123c" font-size="10" font-weight="bold">V<tspan dy="3" font-size="76%">1</tspan><tspan dy="-3">&#8203;</tspan></text>
+  <text x="703" y="245" fill="#1d4ed8" font-size="10" font-weight="bold">V<tspan dy="3" font-size="76%">2</tspan><tspan dy="-3">&#8203;</tspan></text>
+  <text x="578" y="264" text-anchor="middle" fill="#475569" font-size="9.5">position x (E = V<tspan dy="3" font-size="76%">1</tspan><tspan dy="-3">&#8203;</tspan> - V<tspan dy="3" font-size="76%">2</tspan><tspan dy="-3">&#8203;</tspan>)</text>
+  <!-- Mini parallel wires inset (Davy's law from Ohm!) -->
+  <g transform="translate(596,179)">
+    <rect x="0" y="0" width="114" height="36" rx="4" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+    <line x1="8" y1="9" x2="54" y2="9" stroke="#059669" stroke-width="2"/>
+    <line x1="8" y1="16" x2="54" y2="16" stroke="#059669" stroke-width="2"/>
+    <line x1="8" y1="23" x2="54" y2="23" stroke="#059669" stroke-width="2"/>
+    <text x="61" y="15" fill="#065f46" font-size="8.6" font-weight="bold">n wires</text>
+    <text x="61" y="26" fill="#065f46" font-size="8.6">A &#8594; nA &#8658; nS</text>
+  </g>
+
+  <!-- Formula box -->
+  <rect x="414" y="284" width="328" height="54" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="578" y="305" text-anchor="middle" fill="#0f172a" font-size="11.6" font-weight="bold">S = &#947; E   where  &#947; = &#963; A / &#8467;,  E = V<tspan dy="3" font-size="76%">1</tspan><tspan dy="-3">&#8203;</tspan> - V<tspan dy="3" font-size="76%">2</tspan><tspan dy="-3">&#8203;</tspan></text>
+  <text x="578" y="324" text-anchor="middle" fill="#475569" font-size="9.4">Modern form: I = &#916;V / R. Surface charge (not bulk &#961;) drives E!</text>
+</svg>

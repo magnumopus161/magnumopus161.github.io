@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 390" font-family="'Segoe UI', Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="p1b" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.2,5 L0,9 z" fill="#2563eb"/></marker>
+    <marker id="p1r" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.2,5 L0,9 z" fill="#e11d48"/></marker>
+    <marker id="p1g" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,1 L9.2,5 L0,9 z" fill="#059669"/></marker>
+  </defs>
+  <rect width="780" height="390" rx="12" fill="#ffffff"/>
+
+  <!-- Panel (a) -->
+  <rect x="18" y="16" width="322" height="358" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="179" y="42" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="14">(a) Volta's Pile (March 1800)</text>
+  <text x="179" y="60" text-anchor="middle" fill="#475569" font-size="11">Order bottom to top: Cu, Zn, wet, Cu, Zn, ...</text>
+
+  <!-- Insulating glass base -->
+  <rect x="96" y="266" width="176" height="14" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="1.2"/>
+  <text x="184" y="294" text-anchor="middle" fill="#475569" font-size="10.2">insulating support</text>
+
+  <!-- Stacked plates -->
+    <rect x="112" y="247" width="144" height="19" rx="3" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>
+  <text x="184" y="260.5" text-anchor="middle" fill="#9a3412" font-weight="bold" font-size="11">Cu</text>
+  <rect x="112" y="228" width="144" height="19" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+  <text x="184" y="241.5" text-anchor="middle" fill="#1e293b" font-weight="bold" font-size="11">Zn</text>
+  <rect x="112" y="213" width="144" height="15" rx="3" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="184" y="224.5" text-anchor="middle" fill="#1e40af" font-weight="bold" font-size="11">Brine / cloth</text>
+  <rect x="112" y="194" width="144" height="19" rx="3" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>
+  <text x="184" y="207.5" text-anchor="middle" fill="#9a3412" font-weight="bold" font-size="11">Cu</text>
+  <rect x="112" y="175" width="144" height="19" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+  <text x="184" y="188.5" text-anchor="middle" fill="#1e293b" font-weight="bold" font-size="11">Zn</text>
+  <rect x="112" y="160" width="144" height="15" rx="3" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="184" y="171.5" text-anchor="middle" fill="#1e40af" font-weight="bold" font-size="11">Brine / cloth</text>
+  <rect x="112" y="141" width="144" height="19" rx="3" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>
+  <text x="184" y="154.5" text-anchor="middle" fill="#9a3412" font-weight="bold" font-size="11">Cu</text>
+  <rect x="112" y="122" width="144" height="19" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+  <text x="184" y="135.5" text-anchor="middle" fill="#1e293b" font-weight="bold" font-size="11">Zn</text>
+
+  <!-- External wire loop on left -->
+  <path d="M 112,132 L 54,132 L 54,256 L 112,256" fill="none" stroke="#334155" stroke-width="2.2"/>
+  <!-- Conventional current arrow DOWN external wire (from + Zn top to - Cu bottom) -->
+  <line x1="54" y1="164" x2="54" y2="218" stroke="#e11d48" stroke-width="2.6" marker-end="url(#p1r)"/>
+  <text x="46" y="190" text-anchor="end" fill="#be123c" font-weight="bold" font-size="10.5">I</text>
+  <text x="46" y="203" text-anchor="end" fill="#be123c" font-size="9.2">(conv.)</text>
+
+  <!-- Terminal polarity badges on right -->
+  <circle cx="274" cy="132" r="11" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/>
+  <text x="274" y="136.5" text-anchor="middle" fill="#be123c" font-weight="bold" font-size="14">+</text>
+  <text x="291" y="136" fill="#be123c" font-size="9.8" font-weight="bold">top Zn</text>
+
+  <circle cx="274" cy="256" r="11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="274" y="260.5" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-size="15">-</text>
+  <text x="291" y="260" fill="#1d4ed8" font-size="9.8" font-weight="bold">bot Cu</text>
+
+  <!-- Internal active cell bracket: encloses Zn (228..247) | wet (213..228) | Cu (194..213) -->
+  <path d="M 262,239 L 270,239 L 270,202 L 262,202" fill="none" stroke="#059669" stroke-width="1.6"/>
+  <text x="275" y="217" fill="#065f46" font-size="9.4" font-weight="bold">active cell</text>
+  <text x="275" y="229" fill="#065f46" font-size="9.0">Zn | wet | Cu</text>
+
+  <!-- Bottom note inside Panel (a) -->
+  <rect x="30" y="306" width="298" height="56" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="179" y="324" text-anchor="middle" fill="#0f172a" font-size="10.1" font-weight="bold">Why is the outer Zn end (+) and Cu end (-)?</text>
+  <text x="179" y="340" text-anchor="middle" fill="#475569" font-size="9.5">The end disks sit dry outside the brine: top Zn backs</text>
+  <text x="179" y="353" text-anchor="middle" fill="#475569" font-size="9.5">the cathode Cu; bottom Cu backs the anode Zn.</text>
+
+  <!-- Panel (b) -->
+  <rect x="358" y="16" width="404" height="358" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="560" y="42" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="14">(b) Biot's 1801 "Tension" Ladder (Open Circuit)</text>
+  <text x="560" y="60" text-anchor="middle" fill="#475569" font-size="10.8">Assumes Cu-Zn contact jump = 1 unit; wet pasteboard equalizes tension.</text>
+
+  <text x="416" y="90" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="11.2">1 pair</text>
+  <text x="416" y="105" text-anchor="middle" fill="#64748b" font-size="9.8">sum = 0</text>
+  <rect x="378.0" y="258" width="76" height="10" rx="2" fill="#94a3b8"/>
+  <rect x="383.0" y="236" width="66" height="22" rx="2" fill="#fed7aa" stroke="#c2410c" stroke-width="1.3"/>
+  <text x="416" y="251" text-anchor="middle" fill="#9a3412" font-weight="bold" font-size="10.2">Cu: -1/2</text>
+  <rect x="383.0" y="214" width="66" height="22" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1.3"/>
+  <text x="416" y="229" text-anchor="middle" fill="#1e293b" font-weight="bold" font-size="10.2">Zn: +1/2</text>
+  <text x="504" y="90" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="11.2">+ wet + Cu</text>
+  <text x="504" y="105" text-anchor="middle" fill="#64748b" font-size="9.8">sum = 0</text>
+  <rect x="466.0" y="258" width="76" height="10" rx="2" fill="#94a3b8"/>
+  <rect x="471.0" y="236" width="66" height="22" rx="2" fill="#fed7aa" stroke="#c2410c" stroke-width="1.3"/>
+  <text x="504" y="251" text-anchor="middle" fill="#9a3412" font-weight="bold" font-size="10.2">Cu: -2/3</text>
+  <rect x="471.0" y="214" width="66" height="22" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1.3"/>
+  <text x="504" y="229" text-anchor="middle" fill="#1e293b" font-weight="bold" font-size="10.2">Zn: +1/3</text>
+  <rect x="471.0" y="201" width="66" height="13" rx="2" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="504" y="211" text-anchor="middle" fill="#1e40af" font-size="8.8">wet</text>
+  <rect x="471.0" y="179" width="66" height="22" rx="2" fill="#fed7aa" stroke="#c2410c" stroke-width="1.3"/>
+  <text x="504" y="194" text-anchor="middle" fill="#9a3412" font-weight="bold" font-size="10.2">Cu: +1/3</text>
+  <text x="592" y="90" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="11.2">2 pairs</text>
+  <text x="592" y="105" text-anchor="middle" fill="#64748b" font-size="9.8">sum = 0</text>
+  <rect x="554.0" y="258" width="76" height="10" rx="2" fill="#94a3b8"/>
+  <rect x="559.0" y="236" width="66" height="22" rx="2" fill="#fed7aa" stroke="#c2410c" stroke-width="1.3"/>
+  <text x="592" y="251" text-anchor="middle" fill="#9a3412" font-weight="bold" font-size="10.2">Cu: -1</text>
+  <rect x="559.0" y="214" width="66" height="22" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1.3"/>
+  <text x="592" y="229" text-anchor="middle" fill="#1e293b" font-weight="bold" font-size="10.2">Zn: 0</text>
+  <rect x="559.0" y="201" width="66" height="13" rx="2" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="592" y="211" text-anchor="middle" fill="#1e40af" font-size="8.8">wet</text>
+  <rect x="559.0" y="179" width="66" height="22" rx="2" fill="#fed7aa" stroke="#c2410c" stroke-width="1.3"/>
+  <text x="592" y="194" text-anchor="middle" fill="#9a3412" font-weight="bold" font-size="10.2">Cu: 0</text>
+  <rect x="559.0" y="157" width="66" height="22" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1.3"/>
+  <text x="592" y="172" text-anchor="middle" fill="#1e293b" font-weight="bold" font-size="10.2">Zn: +1</text>
+  <text x="680" y="90" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="11.2">Grounded</text>
+  <text x="680" y="105" text-anchor="middle" fill="#64748b" font-size="9.8">base = 0</text>
+  <rect x="642.0" y="258" width="76" height="10" rx="2" fill="#94a3b8"/>
+  <rect x="647.0" y="236" width="66" height="22" rx="2" fill="#fed7aa" stroke="#c2410c" stroke-width="1.3"/>
+  <text x="680" y="251" text-anchor="middle" fill="#9a3412" font-weight="bold" font-size="10.2">Cu: 0</text>
+  <rect x="647.0" y="214" width="66" height="22" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1.3"/>
+  <text x="680" y="229" text-anchor="middle" fill="#1e293b" font-weight="bold" font-size="10.2">Zn: +1</text>
+  <rect x="647.0" y="201" width="66" height="13" rx="2" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="680" y="211" text-anchor="middle" fill="#1e40af" font-size="8.8">wet</text>
+  <rect x="647.0" y="179" width="66" height="22" rx="2" fill="#fed7aa" stroke="#c2410c" stroke-width="1.3"/>
+  <text x="680" y="194" text-anchor="middle" fill="#9a3412" font-weight="bold" font-size="10.2">Cu: +1</text>
+  <rect x="647.0" y="157" width="66" height="22" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1.3"/>
+  <text x="680" y="172" text-anchor="middle" fill="#1e293b" font-weight="bold" font-size="10.2">Zn: +2</text>
+  <line x1="680" y1="268" x2="680" y2="279" stroke="#334155" stroke-width="1.6"/><line x1="668" y1="279" x2="692" y2="279" stroke="#334155" stroke-width="1.6"/><line x1="672" y1="284" x2="688" y2="284" stroke="#334155" stroke-width="1.4"/><line x1="676" y1="289" x2="684" y2="289" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- Progression arrows -->
+  <line x1="454" y1="226" x2="467" y2="226" stroke="#64748b" stroke-width="1.4" marker-end="url(#p1b)"/>
+  <line x1="542" y1="226" x2="555" y2="226" stroke="#64748b" stroke-width="1.4" marker-end="url(#p1b)"/>
+  <line x1="630" y1="226" x2="643" y2="226" stroke="#64748b" stroke-width="1.4" marker-end="url(#p1b)"/>
+
+  <!-- Bottom note inside Panel (b) -->
+  <rect x="374" y="302" width="372" height="60" rx="6" fill="#fff1f2" stroke="#fda4af" stroke-width="1.2"/>
+  <text x="560" y="320" text-anchor="middle" fill="#9f1239" font-size="10.4" font-weight="bold">Modern correction: contact voltage cannot run a perpetual current</text>
+  <text x="560" y="336" text-anchor="middle" fill="#475569" font-size="9.7">Dry Cu-Zn contact leaves Zn slightly (+) (lower work function), yet Biot's</text>
+  <text x="560" y="350" text-anchor="middle" fill="#475569" font-size="9.7">"tension" blurs charge and potential. Continuous current is paid for by Zn oxidation.</text>
+</svg>

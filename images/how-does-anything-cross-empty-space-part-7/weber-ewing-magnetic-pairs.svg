@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" font-family="'Segoe UI', Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="eb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="er" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e11d48"/>
+    </marker>
+    <marker id="eg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#059669"/>
+    </marker>
+    <marker id="ea" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect width="780" height="340" rx="12" fill="#ffffff"/>
+
+  <!-- Panel (a): Diamagnetism vs Paramagnetism -->
+  <rect x="18" y="14" width="320" height="312" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="178" y="38" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.5">(a) Weber's Molecular Currents (1847-52)</text>
+
+  <rect x="34" y="54" width="288" height="120" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="178" y="73" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-size="12">Diamagnetism (all matter)</text>
+  <line x1="62" y1="150" x2="62" y2="86" stroke="#059669" stroke-width="2.1" marker-end="url(#eg)"/>
+  <text x="62" y="164" text-anchor="middle" fill="#065f46" font-weight="bold" font-size="10.5">H&#8593;</text>
+  <ellipse cx="170" cy="116" rx="52" ry="18" fill="#dbeafe" fill-opacity="0.45" stroke="#2563eb" stroke-width="2.4"/>
+  <line x1="184" y1="134" x2="156" y2="134" stroke="#2563eb" stroke-width="2.4" marker-end="url(#eb)"/>
+  <line x1="170" y1="108" x2="170" y2="152" stroke="#e11d48" stroke-width="2.6" marker-end="url(#er)"/>
+  <text x="180" y="158" fill="#be123c" font-weight="bold" font-size="10.5">m<tspan dy="2.6" font-size="76%">ind</tspan><tspan dy="-2.6">&#8203;</tspan> &#8595;</text>
+  <text x="273" y="106" text-anchor="middle" fill="#475569" font-size="10">Zero-resistance</text>
+  <text x="273" y="119" text-anchor="middle" fill="#475569" font-size="10">loop; induced</text>
+  <text x="273" y="132" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-size="10">opposes H (&#967; &lt; 0)</text>
+  <text x="273" y="147" text-anchor="middle" fill="#64748b" font-size="9.6">T-independent</text>
+
+  <rect x="34" y="186" width="288" height="122" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="178" y="205" text-anchor="middle" fill="#be123c" font-weight="bold" font-size="12">Paramagnetism (masks diamagnetism)</text>
+  <line x1="62" y1="286" x2="62" y2="218" stroke="#059669" stroke-width="2.1" marker-end="url(#eg)"/>
+  <text x="62" y="298" text-anchor="middle" fill="#065f46" font-weight="bold" font-size="10.5">H&#8593;</text>
+  <ellipse cx="170" cy="256" rx="52" ry="18" fill="#ffe4e6" fill-opacity="0.45" stroke="#e11d48" stroke-width="2.4"/>
+  <line x1="156" y1="274" x2="184" y2="274" stroke="#e11d48" stroke-width="2.4" marker-end="url(#er)"/>
+  <line x1="170" y1="262" x2="170" y2="216" stroke="#059669" stroke-width="2.6" marker-end="url(#eg)"/>
+  <text x="180" y="226" fill="#065f46" font-weight="bold" font-size="10.5">m<tspan dy="2.6" font-size="76%">perm</tspan><tspan dy="-2.6">&#8203;</tspan> &#8593;</text>
+  <text x="273" y="241" text-anchor="middle" fill="#475569" font-size="10">Pre-existing</text>
+  <text x="273" y="254" text-anchor="middle" fill="#475569" font-size="10">current aligns</text>
+  <text x="273" y="267" text-anchor="middle" fill="#be123c" font-weight="bold" font-size="10">with H (&#967; &gt; 0)</text>
+  <text x="273" y="282" text-anchor="middle" fill="#64748b" font-size="9.6">Curie 1895: &#967; &#8733; 1/T</text>
+
+  <!-- Panel (b): Ewing / Gallop two-dipole pair -->
+  <rect x="354" y="14" width="408" height="312" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="558" y="38" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13.5">(b) Ewing-Gallop Two-Dipole Model (1890 / 1897)</text>
+
+  <rect x="370" y="54" width="376" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="382" y="72" fill="#0f172a" font-weight="bold" font-size="11.2">1. H = 0 (equilibrium along bond c)</text>
+  <line x1="418" y1="98" x2="546" y2="98" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="426.0" y1="98.0" x2="448.0" y2="98.0" stroke="#2563eb" stroke-width="5.2" stroke-linecap="round"/>
+  <line x1="448.0" y1="98.0" x2="470.0" y2="98.0" stroke="#e11d48" stroke-width="5.2" stroke-linecap="round"/>
+  <polygon points="477.0,98.0 467.0,102.8 467.0,93.2" fill="#e11d48"/>
+  <circle cx="448.0" cy="98.0" r="3.2" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+
+  <line x1="504.0" y1="98.0" x2="526.0" y2="98.0" stroke="#2563eb" stroke-width="5.2" stroke-linecap="round"/>
+  <line x1="526.0" y1="98.0" x2="548.0" y2="98.0" stroke="#e11d48" stroke-width="5.2" stroke-linecap="round"/>
+  <polygon points="555.0,98.0 545.0,102.8 545.0,93.2" fill="#e11d48"/>
+  <circle cx="526.0" cy="98.0" r="3.2" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+
+  <text x="487" y="119" text-anchor="middle" fill="#475569" font-size="10">spacing c, moments m</text>
+  <text x="658" y="94" text-anchor="middle" fill="#475569" font-size="10.4">Mutual torque locks</text>
+  <text x="658" y="109" text-anchor="middle" fill="#475569" font-size="10.4">head-to-tail alignment</text>
+
+  <rect x="370" y="138" width="376" height="86" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="382" y="156" fill="#1d4ed8" font-weight="bold" font-size="11.2">2. Transverse H&#8593;: sin &#952; = H / (3m/c&#179;)</text>
+  <line x1="396" y1="210" x2="396" y2="168" stroke="#059669" stroke-width="2.1" marker-end="url(#eg)"/>
+  <text x="396" y="220" text-anchor="middle" fill="#065f46" font-weight="bold" font-size="9.5">H</text>
+  <line x1="418" y1="191" x2="554" y2="191" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="448" y1="191" x2="448" y2="166" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 2"/>
+  <line x1="526" y1="191" x2="526" y2="166" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 2"/>
+  <!-- Angle arc for theta=30 deg on left dipole -->
+  <path d="M 476,191 A 28,28 0 0,0 472.2,177.0" fill="none" stroke="#1e3a8a" stroke-width="1.1"/>
+  <line x1="428.9" y1="202.0" x2="448.0" y2="191.0" stroke="#2563eb" stroke-width="5.2" stroke-linecap="round"/>
+  <line x1="448.0" y1="191.0" x2="467.1" y2="180.0" stroke="#e11d48" stroke-width="5.2" stroke-linecap="round"/>
+  <polygon points="473.1,176.5 466.9,185.7 462.1,177.3" fill="#e11d48"/>
+  <circle cx="448.0" cy="191.0" r="3.2" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+
+  <line x1="506.9" y1="202.0" x2="526.0" y2="191.0" stroke="#2563eb" stroke-width="5.2" stroke-linecap="round"/>
+  <line x1="526.0" y1="191.0" x2="545.1" y2="180.0" stroke="#e11d48" stroke-width="5.2" stroke-linecap="round"/>
+  <polygon points="551.1,176.5 544.9,185.7 540.1,177.3" fill="#e11d48"/>
+  <circle cx="526.0" cy="191.0" r="3.2" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+
+  <text x="481" y="185" fill="#1e3a8a" font-size="10" font-weight="bold">&#952;</text>
+  <text x="658" y="177" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-size="10.5">Saturates at H = 3m/c&#179;</text>
+  <text x="658" y="192" text-anchor="middle" fill="#475569" font-size="10">(&#952; = 90&#176;; drawn at &#952; = 30&#176;)</text>
+  <text x="658" y="206" text-anchor="middle" fill="#64748b" font-size="9.6">Refutes Poisson's linear fluids</text>
+
+  <rect x="370" y="236" width="376" height="74" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="382" y="254" fill="#be123c" font-weight="bold" font-size="11.2">3. Opposing &#8592;H: buckles past H = m/c&#179;</text>
+  <line x1="420" y1="268" x2="386" y2="268" stroke="#d97706" stroke-width="2.1" marker-end="url(#ea)"/>
+  <text x="403" y="281" text-anchor="middle" fill="#92400e" font-weight="bold" font-size="9.5">H</text>
+  <line x1="418" y1="283" x2="554" y2="283" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="428.8" y1="291.5" x2="448.0" y2="283.0" stroke="#2563eb" stroke-width="5.2" stroke-linecap="round"/>
+  <line x1="448.0" y1="283.0" x2="467.2" y2="274.5" stroke="#e11d48" stroke-width="5.2" stroke-linecap="round"/>
+  <polygon points="473.6,271.6 466.4,280.1 462.5,271.3" fill="#e11d48"/>
+  <circle cx="448.0" cy="283.0" r="3.2" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+
+  <line x1="506.8" y1="274.5" x2="526.0" y2="283.0" stroke="#2563eb" stroke-width="5.2" stroke-linecap="round"/>
+  <line x1="526.0" y1="283.0" x2="545.2" y2="291.5" stroke="#e11d48" stroke-width="5.2" stroke-linecap="round"/>
+  <polygon points="551.6,294.4 540.5,294.7 544.4,285.9" fill="#e11d48"/>
+  <circle cx="526.0" cy="283.0" r="3.2" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+
+  <text x="658" y="269" text-anchor="middle" fill="#be123c" font-weight="bold" font-size="10.4">Antisymmetric flip (&#949;, &#8722;&#949;)</text>
+  <text x="658" y="284" text-anchor="middle" fill="#475569" font-size="10">Snaps to &#8592; &#8592; (residual</text>
+  <text x="658" y="297" text-anchor="middle" fill="#475569" font-size="10">magnetism &amp; hysteresis heat)</text>
+</svg>
